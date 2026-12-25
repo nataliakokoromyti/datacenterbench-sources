@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="en-US">
+	<head>
+		<meta charset="UTF-8">
+		<link rel="profile" href="http://gmpg.org/xfn/11">
+		<title>Incident Report:  August 5 Service Disruption to BUR Datacenter &#8211; WordPress VIP Customer Hub</title>
+<script type="text/html" id="tmpl-bb-link-preview">
+<% if ( link_scrapping ) { %>
+	<% if ( link_loading ) { %>
+		<span class="bb-url-scrapper-loading bb-ajax-loader"><i class="bb-icon-l bb-icon-spinner animate-spin"></i>Loading preview...</span>
+	<% } %>
+	<% if ( link_success || link_error ) { %>
+		<a title="Cancel Preview" href="#" id="bb-close-link-suggestion">Remove Preview</a>
+		<div class="bb-link-preview-container">
+
+			<% if ( link_images && link_images.length && link_success && ! link_error && '' !== link_image_index ) { %>
+				<div id="bb-url-scrapper-img-holder">
+					<div class="bb-link-preview-image">
+						<div class="bb-link-preview-image-cover">
+							<img src="<%= link_images[link_image_index] %>"/>
+						</div>
+						<div class="bb-link-preview-icons">
+							<%
+							if ( link_images.length > 1 ) { %>
+								<a data-bp-tooltip-pos="up" data-bp-tooltip="Change image" href="#" class="icon-exchange toolbar-button bp-tooltip" id="icon-exchange"><i class="bb-icon-l bb-icon-exchange"></i></a>
+							<% } %>
+							<% if ( link_images.length ) { %>
+								<a data-bp-tooltip-pos="up" data-bp-tooltip="Remove image" href="#" class="icon-image-slash toolbar-button bp-tooltip" id="bb-link-preview-remove-image"><i class="bb-icon-l bb-icon-image-slash"></i></a>
+							<% } %>
+							<a data-bp-tooltip-pos="up" data-bp-tooltip="Confirm" class="toolbar-button bp-tooltip" href="#" id="bb-link-preview-select-image">
+								<i class="bb-icon-check bb-icon-l"></i>
+							</a>
+						</div>
+					</div>
+					<% if ( link_images.length > 1 ) { %>
+						<div class="bb-url-thumb-nav">
+							<button type="button" id="bb-url-prevPicButton"><span class="bb-icon-l bb-icon-angle-left"></span></button>
+							<button type="button" id="bb-url-nextPicButton"><span class="bb-icon-l bb-icon-angle-right"></span></button>
+							<div id="bb-url-scrapper-img-count">
+								Image <%= link_image_index + 1 %>&nbsp;of&nbsp;<%= link_images.length %>
+							</div>
+						</div>
+					<% } %>
+				</div>
+			<% } %>
+
+			<% if ( link_success && ! link_error && link_url ) { %>
+				<div class="bb-link-preview-info">
+					<% var a = document.createElement('a');
+						a.href = link_url;
+						var hostname = a.hostname;
+						var domainName = hostname.replace('www.', '' );
+					%>
+
+					<% if ( 'undefined' !== typeof link_title && link_title.trim() && link_description ) { %>
+						<p class="bb-link-preview-link-name"><%= domainName %></p>
+					<% } %>
+
+					<% if ( link_success && ! link_error ) { %>
+						<p class="bb-link-preview-title"><%= link_title %></p>
+					<% } %>
+
+					<% if ( link_success && ! link_error ) { %>
+						<div class="bb-link-preview-excerpt"><p><%= link_description %></p></div>
+					<% } %>
+				</div>
+			<% } %>
+			<% if ( link_error && ! link_success ) { %>
+				<div id="bb-url-error" class="bb-url-error"><%= link_error_msg %></div>
+			<% } %>
+		</div>
+	<% } %>
+<% } %>
+</script>
+<script type="text/html" id="tmpl-profile-card-popup">
+	<div id="profile-card" class="bb-profile-card bb-popup-card" data-bp-item-id="" data-bp-item-component="members">
+
+		<div class="skeleton-card">
+			<div class="skeleton-card-body">
+				<div class="skeleton-card-avatar bb-loading-bg"></div>
+				<div class="skeleton-card-entity">
+					<div class="skeleton-card-type bb-loading-bg"></div>
+					<div class="skeleton-card-heading bb-loading-bg"></div>
+					<div class="skeleton-card-meta bb-loading-bg"></div>
+				</div>
+			</div>
+						<div class="skeleton-card-footer skeleton-footer-plain">
+				<div class="skeleton-card-button bb-loading-bg"></div>
+				<div class="skeleton-card-button bb-loading-bg"></div>
+				<div class="skeleton-card-button bb-loading-bg"></div>
+			</div>
+		</div>
+
+		<div class="bb-card-content">
+			<div class="bb-card-body">
+				<div class="bb-card-avatar">
+					<span class="card-profile-status"></span>
+					<img src="" alt="">
+				</div>
+				<div class="bb-card-entity">
+					<div class="bb-card-profile-type"></div>
+					<h4 class="bb-card-heading"></h4>
+					<div class="bb-card-meta">
+						<span class="card-meta-item card-meta-joined">Joined <span></span></span>
+						<span class="card-meta-item card-meta-last-active"></span>
+													<span class="card-meta-item card-meta-followers"></span>
+												</div>
+				</div>
+			</div>
+			<div class="bb-card-footer">
+								<div class="bb-card-action bb-card-action-outline">
+					<a href="" class="card-button card-button-profile">View Profile</a>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</script>
+<script type="text/html" id="tmpl-group-card-popup">
+	<div id="group-card" class="bb-group-card bb-popup-card" data-bp-item-id="" data-bp-item-component="groups">
+
+		<div class="skeleton-card">
+			<div class="skeleton-card-body">
+				<div class="skeleton-card-avatar bb-loading-bg"></div>
+				<div class="skeleton-card-entity">
+					<div class="skeleton-card-heading bb-loading-bg"></div>
+					<div class="skeleton-card-meta bb-loading-bg"></div>
+				</div>
+			</div>
+						<div class="skeleton-card-footer skeleton-footer-plain">
+				<div class="skeleton-card-button bb-loading-bg"></div>
+				<div class="skeleton-card-button bb-loading-bg"></div>
+			</div>
+		</div>
+
+		<div class="bb-card-content">
+			<div class="bb-card-body">
+				<div class="bb-card-avatar">
+					<img src="" alt="">
+				</div>
+				<div class="bb-card-entity">
+					<h4 class="bb-card-heading"></h4>
+					<div class="bb-card-meta">
+						<span class="card-meta-item card-meta-status"></span>
+						<span class="card-meta-item card-meta-type"></span>
+						<span class="card-meta-item card-meta-last-active"></span>
+					</div>
+					<div class="card-group-members">
+						<span class="bs-group-members"></span>
+					</div>
+				</div>
+			</div>
+			<div class="bb-card-footer">
+								<div class="bb-card-action bb-card-action-outline">
+					<a href="" class="card-button card-button-group">View Group</a>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</script>
+<meta name='robots' content='max-image-preview:large' />
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NNDL3V53');</script>
+<!-- End Google Tag Manager -->
+	<script id="cookieyes" type="text/javascript" nitro-exclude src="https://cdn-cookieyes.com/client_data/58e8a9405b256354376195a3358a2436/script.js"></script><link rel='dns-prefetch' href='//js.hs-scripts.com' />
+<link rel='dns-prefetch' href='//widgets.wp.com' />
+<link rel='dns-prefetch' href='//s0.wp.com' />
+<link rel='dns-prefetch' href='//0.gravatar.com' />
+<link rel='dns-prefetch' href='//1.gravatar.com' />
+<link rel='dns-prefetch' href='//2.gravatar.com' />
+<link rel="alternate" type="application/rss+xml" title="WordPress VIP Customer Hub &raquo; Feed" href="https://customerhub.wpvip.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="WordPress VIP Customer Hub &raquo; Comments Feed" href="https://customerhub.wpvip.com/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="WordPress VIP Customer Hub &raquo; Incident Report:  August 5 Service Disruption to BUR Datacenter Comments Feed" href="https://customerhub.wpvip.com/lobby/2021/08/05/service-disruption-to-bur-datacenter-2/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://customerhub.wpvip.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcustomerhub.wpvip.com%2Flobby%2F2021%2F08%2F05%2Fservice-disruption-to-bur-datacenter-2%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://customerhub.wpvip.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcustomerhub.wpvip.com%2Flobby%2F2021%2F08%2F05%2Fservice-disruption-to-bur-datacenter-2%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='wpvip-community-icons-css' href='https://customerhub.wpvip.com/wp-content/themes/wpvip-community/icons.css?ver=1770333379' media='all' />
+<link rel='stylesheet' id='bp-nouveau-icons-map-css' href='https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-templates/bp-nouveau/icons/css/icons-map.min.css?ver=3.8.3' media='all' />
+<link rel='stylesheet' id='bp-nouveau-bb-icons-css' href='https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-templates/bp-nouveau/icons/css/bb-icons.min.css?ver=1.0.11' media='all' />
+<link rel='stylesheet' id='dashicons-css' href='https://customerhub.wpvip.com/wp-includes/css/dashicons.min.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='bp-nouveau-css' href='https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-templates/bp-nouveau/css/buddypress.min.css?ver=3.8.3' media='all' />
+<style id="bp-nouveau-inline-css">
+.list-wrap .bs-group-cover a:before{ background:unset; }
+body .bp-member-type.bb-current-member-wordpress-vip {background-color:#13191e !important;}body .bp-member-type.bb-current-member-wordpress-vip {color:#ffffff !important;}body .bp-member-type.bb-current-member-parse-ly-customer {background-color:#5ba745 !important;}body .bp-member-type.bb-current-member-parse-ly-customer {color:#000000 !important;}body .bp-member-type.bb-current-member-exploring-wpvip {background-color:#a8abad !important;}body .bp-member-type.bb-current-member-exploring-wpvip {color:#13191E !important;}body .bp-member-type.bb-current-member-wpvip-cms-parse-ly-customer {background-color:#13191e !important;}body .bp-member-type.bb-current-member-wpvip-cms-parse-ly-customer {color:#a66915 !important;}body .bp-member-type.bb-current-member-customer {background-color:#d8a45f !important;}body .bp-member-type.bb-current-member-customer {color:#13191E !important;}body .bp-member-type.bb-current-member-partner {background-color:#f5f2f1 !important;}body .bp-member-type.bb-current-member-partner {color:#13191e !important;}
+/*# sourceURL=bp-nouveau-inline-css */
+</style>
+<link rel='stylesheet' id='buddyboss_legacy-css' href='https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/inc/plugins/buddyboss-menu-icons/vendor/kucrut/icon-picker/css/types/buddyboss_legacy.css?ver=1.0' media='all' />
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="wp-block-button-inline-css">
+.wp-block-button__link{align-content:center;box-sizing:border-box;cursor:pointer;display:inline-block;height:100%;overflow-wrap:anywhere;text-align:center;word-break:normal}.wp-block-button__link.aligncenter{text-align:center}.wp-block-button__link.alignright{text-align:right}:where(.wp-block-button__link){border-radius:9999px;box-shadow:none;padding:calc(.667em + 2px) calc(1.333em + 2px);text-decoration:none}.wp-block-button[style*=text-decoration] .wp-block-button__link{text-decoration:inherit}.wp-block-buttons>.wp-block-button.has-custom-width{max-width:none}.wp-block-buttons>.wp-block-button.has-custom-width .wp-block-button__link{width:100%}.wp-block-buttons>.wp-block-button.has-custom-font-size .wp-block-button__link{font-size:inherit}.wp-block-buttons>.wp-block-button[class*=wp-block-button__width]{width:calc(var(--wp--block-button--width)*1% - var(--wp--style--block-gap, .5em)*(1 - var(--wp--block-button--width)/100))}.wp-block-buttons>.wp-block-button.wp-block-button__width-25{width:calc(25% - var(--wp--style--block-gap, .5em)*.75)}.wp-block-buttons>.wp-block-button.wp-block-button__width-50{width:calc(50% - var(--wp--style--block-gap, .5em)*.5)}.wp-block-buttons>.wp-block-button.wp-block-button__width-75{width:calc(75% - var(--wp--style--block-gap, .5em)*.25)}.wp-block-buttons>.wp-block-button.wp-block-button__width-100{flex-basis:100%;width:100%}.wp-block-buttons.is-vertical>.wp-block-button[class*=wp-block-button__width]{width:calc(var(--wp--block-button--width)*1%)}.wp-block-buttons.is-vertical>.wp-block-button.wp-block-button__width-25{width:25%}.wp-block-buttons.is-vertical>.wp-block-button.wp-block-button__width-50{width:50%}.wp-block-buttons.is-vertical>.wp-block-button.wp-block-button__width-75{width:75%}.wp-block-button.is-style-squared,.wp-block-button__link.wp-block-button.is-style-squared{border-radius:0}.wp-block-button.no-border-radius,.wp-block-button__link.no-border-radius{border-radius:0!important}:root :where(.wp-block-button .wp-block-button__link.is-style-outline),:root :where(.wp-block-button.is-style-outline>.wp-block-button__link){border:2px solid;padding:.667em 1.333em}:root :where(.wp-block-button .wp-block-button__link.is-style-outline:not(.has-text-color)),:root :where(.wp-block-button.is-style-outline>.wp-block-button__link:not(.has-text-color)){color:currentColor}:root :where(.wp-block-button .wp-block-button__link.is-style-outline:not(.has-background)),:root :where(.wp-block-button.is-style-outline>.wp-block-button__link:not(.has-background)){background-color:transparent;background-image:none}
+/*# sourceURL=https://customerhub.wpvip.com/wp-includes/blocks/button/style.min.css */
+</style>
+<style id="wp-block-heading-inline-css">
+h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-background,h3:where(.wp-block-heading).has-background,h4:where(.wp-block-heading).has-background,h5:where(.wp-block-heading).has-background,h6:where(.wp-block-heading).has-background{padding:var(--wp--style--block-background-padding,1.25em 2.375em)}h1.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h1.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h2.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h2.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h3.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h3.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h4.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h4.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h5.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h5.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h6.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]){rotate:180deg}
+/*# sourceURL=https://customerhub.wpvip.com/wp-includes/blocks/heading/style.min.css */
+</style>
+<style id="wp-block-list-inline-css">
+ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}
+/*# sourceURL=https://customerhub.wpvip.com/wp-includes/blocks/list/style.min.css */
+</style>
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=https://customerhub.wpvip.com/wp-includes/blocks/paragraph/style.min.css */
+</style>
+<style id="wp-block-buttons-inline-css">
+.wp-block-buttons{box-sizing:border-box}.wp-block-buttons.is-vertical{flex-direction:column}.wp-block-buttons.is-vertical>.wp-block-button:last-child{margin-bottom:0}.wp-block-buttons>.wp-block-button{display:inline-block;margin:0}.wp-block-buttons.is-content-justification-left{justify-content:flex-start}.wp-block-buttons.is-content-justification-left.is-vertical{align-items:flex-start}.wp-block-buttons.is-content-justification-center{justify-content:center}.wp-block-buttons.is-content-justification-center.is-vertical{align-items:center}.wp-block-buttons.is-content-justification-right{justify-content:flex-end}.wp-block-buttons.is-content-justification-right.is-vertical{align-items:flex-end}.wp-block-buttons.is-content-justification-space-between{justify-content:space-between}.wp-block-buttons.aligncenter{text-align:center}.wp-block-buttons:not(.is-content-justification-space-between,.is-content-justification-right,.is-content-justification-left,.is-content-justification-center) .wp-block-button.aligncenter{margin-left:auto;margin-right:auto;width:100%}.wp-block-buttons[style*=text-decoration] .wp-block-button,.wp-block-buttons[style*=text-decoration] .wp-block-button__link{text-decoration:inherit}.wp-block-buttons.has-custom-font-size .wp-block-button__link{font-size:inherit}.wp-block-buttons .wp-block-button__link{width:100%}.wp-block-button.aligncenter{text-align:center}
+/*# sourceURL=https://customerhub.wpvip.com/wp-includes/blocks/buttons/style.min.css */
+</style>
+<style id="wp-block-search-inline-css">
+.wp-block-search__button{margin-left:10px;word-break:normal}.wp-block-search__button.has-icon{line-height:0}.wp-block-search__button svg{fill:currentColor;height:1.25em;min-height:24px;min-width:24px;vertical-align:text-bottom;width:1.25em}:where(.wp-block-search__button){border:1px solid #ccc;padding:6px 10px}.wp-block-search__inside-wrapper{display:flex;flex:auto;flex-wrap:nowrap;max-width:100%}:where(.wp-block-search__label){width:100%}.wp-block-search.wp-block-search__button-only .wp-block-search__button{box-sizing:border-box;display:flex;flex-shrink:0;justify-content:center;margin-left:0;max-width:100%}.wp-block-search.wp-block-search__button-only .wp-block-search__inside-wrapper{min-width:0!important;transition-property:width}.wp-block-search.wp-block-search__button-only .wp-block-search__input{flex-basis:100%;transition-duration:.3s}.wp-block-search.wp-block-search__button-only.wp-block-search__searchfield-hidden,.wp-block-search.wp-block-search__button-only.wp-block-search__searchfield-hidden .wp-block-search__inside-wrapper{overflow:hidden}.wp-block-search.wp-block-search__button-only.wp-block-search__searchfield-hidden .wp-block-search__input{border-left-width:0!important;border-right-width:0!important;flex-basis:0;flex-grow:0;margin:0;min-width:0!important;padding-left:0!important;padding-right:0!important;width:0!important}.wp-block-search.wp-block-search__button-only.wp-block-search__searchfield-hidden:focus-within{overflow:visible}.wp-block-search.wp-block-search__button-only.wp-block-search__searchfield-hidden:focus-within .wp-block-search__inside-wrapper{overflow:visible}:where(.wp-block-search__input){appearance:none;border:1px solid #949494;flex-grow:1;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin-left:0;margin-right:0;min-width:3rem;padding:8px;text-decoration:unset!important;text-transform:inherit}:where(.wp-block-search__button-inside .wp-block-search__inside-wrapper){background-color:#fff;border:1px solid #949494;box-sizing:border-box;padding:4px}:where(.wp-block-search__button-inside .wp-block-search__inside-wrapper) .wp-block-search__input{border:none;border-radius:0;padding:0 4px}:where(.wp-block-search__button-inside .wp-block-search__inside-wrapper) .wp-block-search__input:focus{outline:none}:where(.wp-block-search__button-inside .wp-block-search__inside-wrapper) :where(.wp-block-search__button){padding:4px 8px}.wp-block-search.aligncenter .wp-block-search__inside-wrapper{margin:auto}.wp-block[data-align=right] .wp-block-search.wp-block-search__button-only .wp-block-search__inside-wrapper{float:right}
+/*# sourceURL=https://customerhub.wpvip.com/wp-includes/blocks/search/style.min.css */
+</style>
+<style id="wp-block-group-inline-css">
+.wp-block-group{box-sizing:border-box}:where(.wp-block-group.wp-block-group-is-layout-constrained){position:relative}
+/*# sourceURL=https://customerhub.wpvip.com/wp-includes/blocks/group/style.min.css */
+</style>
+
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #FFFFFF;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--body: #13191E;--wp--preset--color--text-alt: #2B3035;--wp--preset--color--text-alt-2: #626875;--wp--preset--color--border: #D3D0CF;--wp--preset--color--background-alt: #EAE7E6;--wp--preset--color--background: #F5F2F1;--wp--preset--color--accent-dark: #9A6014;--wp--preset--color--accent-darker: #7a4909;--wp--preset--color--accent-light: #DA9A45;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--gradient--gradient-button: linear-gradient(55deg, #DA9A45 10%, #DFC39E 90%);--wp--preset--gradient--gradient-button-hover: linear-gradient(55deg, #8C5407 10%, var(--wp--preset--color--accent-light) 90%);--wp--preset--font-size--small: clamp(0.9375rem, 0.938rem + ((1vw - 0.3rem) * 0.165), 1rem);--wp--preset--font-size--medium: clamp(1rem, 1rem + ((1vw - 0.3rem) * 0.333), 1.125rem);--wp--preset--font-size--large: clamp(1.25rem, 1.25rem + ((1vw - 0.3rem) * 0.333), 1.375rem);--wp--preset--font-size--x-large: clamp(25.014px, 1.563rem + ((1vw - 4.8px) * 2.831), 42px);--wp--preset--font-size--heading-1: clamp(2.25rem, 2.25rem + ((1vw - 0.3rem) * 0.667), 2.5rem);--wp--preset--font-size--heading-2: clamp(1.75rem, 1.75rem + ((1vw - 0.3rem) * 0.333), 1.875rem);--wp--preset--font-size--heading-3: clamp(1.375rem, 1.375rem + ((1vw - 0.3rem) * 0.333), 1.5rem);--wp--preset--font-size--heading-4: clamp(1.125rem, 1.125rem + ((1vw - 0.3rem) * 0.333), 1.25rem);--wp--preset--font-size--heading-5: 1.125rem;--wp--preset--font-size--heading-6: 1rem;--wp--preset--font-size--x-small: clamp(0.75rem, 0.75rem + ((1vw - 0.3rem) * 0.333), 0.875rem);--wp--preset--font-family--aktiv-grotesk: "Aktiv Grotesk VF", sans-serif;--wp--preset--font-family--aktiv-grotesk-ex: "Aktiv Grotesk EX", sans-serif;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--spacing--tiny: 0.625rem;--wp--preset--spacing--x-small: 1rem;--wp--preset--spacing--small: 1.25rem;--wp--preset--spacing--regular: 1.5rem;--wp--preset--spacing--medium: clamp(1.5rem, 1.1rem + 1.333vw, 2rem);--wp--preset--spacing--large: clamp(2rem, 1.6rem + 1.333vw, 2.5rem);--wp--preset--spacing--x-large: clamp(2.5rem, 2.1rem + 1.333vw, 3rem);--wp--preset--spacing--xx-large: clamp(3rem, 2.2rem + 2.667vw, 4rem);--wp--preset--spacing--xx-large-alt: clamp(1.5rem, -0.5rem + 6.667vw, 4rem);--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 1180px;--wp--style--global--wide-size: 1180px; }:where(body) { margin: 0; }.wp-site-blocks { padding-top: var(--wp--style--root--padding-top); padding-bottom: var(--wp--style--root--padding-bottom); }.has-global-padding { padding-right: var(--wp--style--root--padding-right); padding-left: var(--wp--style--root--padding-left); }.has-global-padding > .alignfull { margin-right: calc(var(--wp--style--root--padding-right) * -1); margin-left: calc(var(--wp--style--root--padding-left) * -1); }.has-global-padding :where(:not(.alignfull.is-layout-flow) > .has-global-padding:not(.wp-block-block, .alignfull)) { padding-right: 0; padding-left: 0; }.has-global-padding :where(:not(.alignfull.is-layout-flow) > .has-global-padding:not(.wp-block-block, .alignfull)) > .alignfull { margin-left: 0; margin-right: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.wp-site-blocks) > * { margin-block-start: var(--vip--spacing--block-gap, 0); margin-block-end: 0; }:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }:root { --wp--style--block-gap: var(--vip--spacing--block-gap, 0); }:root :where(.is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.is-layout-flow) > *{margin-block-start: var(--vip--spacing--block-gap, 0);margin-block-end: 0;}:root :where(.is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.is-layout-constrained) > *{margin-block-start: var(--vip--spacing--block-gap, 0);margin-block-end: 0;}:root :where(.is-layout-flex){gap: var(--vip--spacing--block-gap, 0);}:root :where(.is-layout-grid){gap: var(--vip--spacing--block-gap, 0);}.is-layout-flow > .alignleft{float: left;margin-left: 0;margin-right: 2em;}.is-layout-flow > .alignright{float: right;margin-left: 2em;margin-right: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-left: 0;margin-right: 2em;}.is-layout-constrained > .alignright{float: right;margin-left: 2em;margin-right: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{background-color: var(--wp--preset--color--background);color: var(--wp--preset--color--body);--wp--style--root--padding-top: 0px;--wp--style--root--padding-right: 1rem;--wp--style--root--padding-bottom: 0px;--wp--style--root--padding-left: 1rem;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-body-color{color: var(--wp--preset--color--body) !important;}.has-text-alt-color{color: var(--wp--preset--color--text-alt) !important;}.has-text-alt-2-color{color: var(--wp--preset--color--text-alt-2) !important;}.has-border-color{color: var(--wp--preset--color--border) !important;}.has-background-alt-color{color: var(--wp--preset--color--background-alt) !important;}.has-background-color{color: var(--wp--preset--color--background) !important;}.has-accent-dark-color{color: var(--wp--preset--color--accent-dark) !important;}.has-accent-darker-color{color: var(--wp--preset--color--accent-darker) !important;}.has-accent-light-color{color: var(--wp--preset--color--accent-light) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-body-background-color{background-color: var(--wp--preset--color--body) !important;}.has-text-alt-background-color{background-color: var(--wp--preset--color--text-alt) !important;}.has-text-alt-2-background-color{background-color: var(--wp--preset--color--text-alt-2) !important;}.has-border-background-color{background-color: var(--wp--preset--color--border) !important;}.has-background-alt-background-color{background-color: var(--wp--preset--color--background-alt) !important;}.has-background-background-color{background-color: var(--wp--preset--color--background) !important;}.has-accent-dark-background-color{background-color: var(--wp--preset--color--accent-dark) !important;}.has-accent-darker-background-color{background-color: var(--wp--preset--color--accent-darker) !important;}.has-accent-light-background-color{background-color: var(--wp--preset--color--accent-light) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-body-border-color{border-color: var(--wp--preset--color--body) !important;}.has-text-alt-border-color{border-color: var(--wp--preset--color--text-alt) !important;}.has-text-alt-2-border-color{border-color: var(--wp--preset--color--text-alt-2) !important;}.has-border-border-color{border-color: var(--wp--preset--color--border) !important;}.has-background-alt-border-color{border-color: var(--wp--preset--color--background-alt) !important;}.has-background-border-color{border-color: var(--wp--preset--color--background) !important;}.has-accent-dark-border-color{border-color: var(--wp--preset--color--accent-dark) !important;}.has-accent-darker-border-color{border-color: var(--wp--preset--color--accent-darker) !important;}.has-accent-light-border-color{border-color: var(--wp--preset--color--accent-light) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-gradient-button-gradient-background{background: var(--wp--preset--gradient--gradient-button) !important;}.has-gradient-button-hover-gradient-background{background: var(--wp--preset--gradient--gradient-button-hover) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-heading-1-font-size{font-size: var(--wp--preset--font-size--heading-1) !important;}.has-heading-2-font-size{font-size: var(--wp--preset--font-size--heading-2) !important;}.has-heading-3-font-size{font-size: var(--wp--preset--font-size--heading-3) !important;}.has-heading-4-font-size{font-size: var(--wp--preset--font-size--heading-4) !important;}.has-heading-5-font-size{font-size: var(--wp--preset--font-size--heading-5) !important;}.has-heading-6-font-size{font-size: var(--wp--preset--font-size--heading-6) !important;}.has-x-small-font-size{font-size: var(--wp--preset--font-size--x-small) !important;}.has-aktiv-grotesk-font-family{font-family: var(--wp--preset--font-family--aktiv-grotesk) !important;}.has-aktiv-grotesk-ex-font-family{font-family: var(--wp--preset--font-family--aktiv-grotesk-ex) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='bb-addons-video-css' href='https://customerhub.wpvip.com/wp-content/plugins/buddyboss-addons/addons/video/assets/css/video.min.css?ver=1.3.7' media='all' />
+<link rel='stylesheet' id='bb-pro-enqueue-scripts-css' href='https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/assets/css/index.min.css?ver=3.4.6' media='all' />
+<link rel='stylesheet' id='bb-access-control-css' href='https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/access-control/assets/css/bb-access-control.min.css?ver=3.4.6' media='all' />
+<link rel='stylesheet' id='bb-schedule-posts-css' href='https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/schedule-posts/assets/css/bb-schedule-posts.min.css?ver=3.4.6' media='all' />
+<link rel='stylesheet' id='bb-activity-post-feature-image-css' href='https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/platform-settings/activity/post-feature-image/assets/css/bb-activity-post-feature-image.min.css?ver=3.4.6' media='all' />
+<link rel='stylesheet' id='bb-cropper-css-css' href='https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/css/vendor/cropper.min.css?ver=3.8.3' media='all' />
+<link rel='stylesheet' id='bb-polls-style-css' href='https://customerhub.wpvip.com/wp-content/plugins/buddyboss-addons/addons/polls/assets/css/bb-polls.min.css?ver=1.3.7' media='all' />
+<link rel='stylesheet' id='bb-meprlms-frontend-css' href='https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/integrations/meprlms/assets/css/meprlms-frontend.min.css?ver=3.8.3' media='all' />
+<link rel='stylesheet' id='bb-tutorlms-admin-css' href='https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/integrations/tutorlms/assets/css/bb-tutorlms-admin.min.css?ver=3.8.3' media='all' />
+<link rel='stylesheet' id='bb-gm-frontend-css' href='https://customerhub.wpvip.com/wp-content/plugins/buddyboss-gamification/assets/css/bb-gm-frontend.css?ver=2.2.4' media='all' />
+<style id="plvt-view-transitions-inline-css">
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {::view-transition-group(*) { animation-duration: 0.25s; }}
+/*# sourceURL=plvt-view-transitions-inline-css */
+</style>
+<link rel='stylesheet' id='pmpro_frontend_base-css' href='https://customerhub.wpvip.com/wp-content/plugins/paid-memberships-pro/css/frontend/base.css?ver=3.9' media='all' />
+<link rel='stylesheet' id='pmpro_frontend_variation_1-css' href='https://customerhub.wpvip.com/wp-content/plugins/paid-memberships-pro/css/frontend/variation_1.css?ver=3.9' media='all' />
+<style id="jetpack-stats-inline-css">
+img#wpstats{display:none}
+/*# sourceURL=jetpack-stats-inline-css */
+</style>
+<link rel='stylesheet' id='buddyboss-theme-fonts-css' href='https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/fonts/fonts.css?ver=2.19.0' media='all' />
+<style id="jetpack_likes-inline-css">
+#jp-post-flair{padding-top:.5em}#content div.sharedaddy,#main div.sharedaddy,div.sharedaddy{clear:both}div.sharedaddy h3.sd-title{display:inline-block;font-size:9pt;font-weight:700;line-height:1.2;margin:0 0 1em}div.sharedaddy h3.sd-title:before{border-top:1px solid #dcdcde;content:"";display:block;margin-bottom:1em;min-width:30px;width:100%}div.jetpack-likes-widget-wrapper{min-height:50px;position:relative;width:100%}div.jetpack-likes-widget-wrapper .sd-link-color{font-size:12px}div.jetpack-comment-likes-widget-wrapper{min-height:31px;position:relative;width:100%}div.jetpack-comment-likes-widget-wrapper iframe{margin-bottom:0}#likes-other-gravatars{background-color:#fff;border:1px solid #dcdcde;border-radius:4px;box-shadow:none;display:none;height:auto;max-height:240px;min-width:220px;overflow:auto;padding:9px 12px 10px;position:absolute;z-index:1000}#likes-other-gravatars *{line-height:normal}#likes-other-gravatars .likes-text{color:#101517;font-size:12px;font-weight:500;padding-bottom:8px}#likes-other-gravatars :is(li,ul){list-style-type:none;margin:0;padding:0;text-indent:0}#likes-other-gravatars li:before{content:""}#likes-other-gravatars ul.wpl-avatars{display:block;max-height:190px;overflow:auto}#likes-other-gravatars ul.wpl-avatars li{float:none;height:28px;margin:0 0 4px;width:196px}#likes-other-gravatars ul.wpl-avatars li a{align-items:center;border-bottom:none!important;display:flex;gap:8px;margin:0 2px 0 0;text-decoration:none}#likes-other-gravatars ul.wpl-avatars li a span{color:#2c3338;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#likes-other-gravatars ul.wpl-avatars li.wpl-likes-remaining{align-items:center;color:#646970;display:flex;font-size:12px}#likes-other-gravatars ul.wpl-avatars li a img{background:none;border:none;border-radius:50%;box-sizing:border-box;margin:0!important;padding:1px!important;position:static}div.sd-box{border-top:1px solid #00000021}.jetpack-likes-widget-loaded iframe,.jetpack-likes-widget-loading .likes-widget-placeholder,.jetpack-likes-widget-unloaded .likes-widget-placeholder{display:block}.jetpack-likes-widget-loaded .likes-widget-placeholder,.jetpack-likes-widget-loading iframe,.jetpack-likes-widget-unloaded iframe{display:none}.comment-likes-widget,.entry-content .post-likes-widget,.post-likes-widget{border-width:0;margin:0}.comment-likes-widget-placeholder,.post-likes-widget-placeholder{border-width:0;margin:0;position:relative}.comment-likes-widget-placeholder{display:flex;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;height:18px;position:absolute}.comment-likes-widget-placeholder:before{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' d='M0 0h24v24H0z'/%3E%3Cpath fill='%232ea2cc' d='m12 2 2.582 6.953L22 9.257l-5.822 4.602L18.18 21 12 16.89 5.82 21l2.002-7.14L2 9.256l7.418-.304'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:16px 16px;color:#2ea2cc;content:"";display:inline-block;height:16px;padding-right:5px;position:relative;top:3px;width:16px}.post-likes-widget-placeholder .button{display:none}:is(.comment-likes-widget-placeholder,.post-likes-widget-placeholder) .loading{color:#999;font-size:12px}.comment-likes-widget-placeholder .loading{align-self:center;color:#4e4e4e;margin-top:4px;padding-left:5px}div.sharedaddy.sd-like-enabled .sd-like h3{display:none}div.sharedaddy.sd-like-enabled .sd-like .post-likes-widget{float:none;position:absolute;top:0;width:100%}.comment-likes-widget{width:100%}.cs-rating,.pd-rating{display:block!important}.sd-gplus .sd-title{display:none}@media print{.jetpack-likes-widget-wrapper{display:none}}
+/*# sourceURL=https://customerhub.wpvip.com/wp-content/mu-host-plugins/jetpack/_inc/build/likes/style.min.css */
+</style>
+<link rel='stylesheet' id='bp-zoom-css' href='https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/integrations/zoom/assets/css/bp-zoom.min.css?ver=3.4.6' media='all' />
+<link rel='stylesheet' id='buddyboss-theme-magnific-popup-css-css' href='https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/css/vendors/magnific-popup.min.css?ver=2.19.0' media='all' />
+<link rel='stylesheet' id='buddyboss-theme-select2-css-css' href='https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/css/vendors/select2.min.css?ver=2.19.0' media='all' />
+<link rel='stylesheet' id='buddyboss-theme-css-css' href='https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/css/theme.min.css?ver=2.19.0' media='all' />
+<link rel='stylesheet' id='buddyboss-theme-template-css' href='https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/css/template-v2.min.css?ver=2.19.0' media='all' />
+<link rel='stylesheet' id='buddyboss-theme-buddypress-css' href='https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/css/buddypress.min.css?ver=2.19.0' media='all' />
+<link rel='stylesheet' id='buddyboss-theme-pmpro-css' href='https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/css/pmpro.min.css?ver=2.19.0' media='all' />
+<link rel='stylesheet' id='wpvip-community-css-css' href='https://customerhub.wpvip.com/wp-content/themes/wpvip-community/assets/css/build/style.css?ver=1794443426' media='all' />
+<style id="wpvip-community-css-inline-css">
+:root {--buddyboss--header-height: 84px}
+/*# sourceURL=wpvip-community-css-inline-css */
+</style>
+<link rel='stylesheet' id='sharedaddy-css' href='https://customerhub.wpvip.com/wp-content/mu-host-plugins/jetpack/modules/sharedaddy/sharing.css?ver=16.5' media='all' />
+<link rel='stylesheet' id='social-logos-css' href='https://customerhub.wpvip.com/wp-content/mu-host-plugins/jetpack/_inc/build/social-logos/social-logos.css?ver=16.5' media='all' />
+<script type="text/javascript">
+            window._bbssoDOMReady = function (callback) {
+                if ( document.readyState === "complete" || document.readyState === "interactive" ) {
+                    callback();
+                } else {
+                    document.addEventListener( "DOMContentLoaded", callback );
+                }
+            };
+            </script><script id="bb-twemoji-js-extra">
+var bbemojiSettings = {"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg"};
+//# sourceURL=bb-twemoji-js-extra
+</script>
+<script id="bb-twemoji-js" src="https://customerhub.wpvip.com/wp-includes/js/twemoji.min.js?ver=3.8.3"></script>
+<script id="bb-emoji-loader-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/bb-emoji-loader.min.js?ver=3.8.3"></script>
+<script id="jquery-core-js" src="https://customerhub.wpvip.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://customerhub.wpvip.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0"></script>
+<script id="bp-widget-members-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/widget-members.min.js?ver=3.8.3"></script>
+<script id="bp-jquery-query-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/jquery-query.min.js?ver=3.8.3"></script>
+<script id="bp-jquery-cookie-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/vendor/jquery-cookie.min.js?ver=3.8.3"></script>
+<script id="bp-jquery-scroll-to-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/vendor/jquery-scroll-to.min.js?ver=3.8.3"></script>
+<script id="bp-media-dropzone-js-extra">
+var bp_media_dropzone = {"dictDefaultMessage":"Drop files here to upload","dictFallbackMessage":"Your browser does not support drag'n'drop file uploads.","dictFallbackText":"Please use the fallback form below to upload your files like in the olden days.","dictFileTooBig":"Sorry, file size is too big ({{filesize}} MB). Max file size limit: {{maxFilesize}} MB.","dictInvalidFileType":"You can't upload files of this type.","dictResponseError":"Server responded with {{statusCode}} code.","dictCancelUpload":"Cancel upload","dictUploadCanceled":"Upload canceled.","dictCancelUploadConfirmation":"Are you sure you want to cancel this upload?","dictRemoveFile":"Remove file","dictMaxFilesExceeded":"You cannot upload more than 10 files at a time."};
+//# sourceURL=bp-media-dropzone-js-extra
+</script>
+<script id="bp-media-dropzone-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/vendor/dropzone.min.js?ver=3.8.3"></script>
+<script id="bb-meprlms-frontend-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/integrations/meprlms/assets/js/bb-meprlms-frontend.min.js?ver=3.8.3"></script>
+<script id="bb-tutorlms-admin-js-extra">
+var bbTutorLMSVars = {"ajax_url":"https://customerhub.wpvip.com/wp-admin/admin-ajax.php","select_course_placeholder":"Start typing a course name to associate with this group."};
+//# sourceURL=bb-tutorlms-admin-js-extra
+</script>
+<script id="bb-tutorlms-admin-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/integrations/tutorlms/assets/js/bb-tutorlms-admin.min.js?ver=3.8.3"></script>
+<script id="bp-exif-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/vendor/exif.js?ver=3.8.3"></script>
+<script id="groups_widget_groups_list-js-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-groups/js/widget-groups.min.js?ver=3.8.3"></script>
+<script id="plvt-view-transitions-js-after">
+window.plvtInitViewTransitions=n=>{if(!window.navigation||!("CSSViewTransitionRule"in window))return void window.console.warn("View transitions not loaded as the browser is lacking support.");const t=(t,i,o)=>{const e=n.animations||{};return[...e[t].useGlobalTransitionNames?Object.entries(n.globalTransitionNames||{}).map(([n,t])=>[i.querySelector(n),t]):[],...e[t].usePostTransitionNames&&o?Object.entries(n.postTransitionNames||{}).map(([n,t])=>[o.querySelector(n),t]):[]]},i=n=>{const t=()=>{};n.ready.catch(t),n.finished.catch(t)},o=async(n,t)=>{for(const[t,i]of n)t&&(t.style.viewTransitionName=i);await t;for(const[t]of n)t&&(t.style.viewTransitionName="")},e=()=>n.postSelector?document.querySelector(n.postSelector):null,s=t=>{if(!n.postSelector)return null;const i=(o=n.postSelector,e='a[href="'+t+'"]',o.split(",").map(n=>n.trim()+" "+e).join(","));var o,e;const s=document.querySelector(i);return s?s.closest(n.postSelector):null};window.addEventListener("pageswap",n=>{if(n.viewTransition){const a="default";let r;i(n.viewTransition),n.viewTransition.types.add(a),document.body.classList.contains("single")?r=t(a,document.body,e()):(document.body.classList.contains("home")||document.body.classList.contains("blog")||document.body.classList.contains("archive"))&&n.activation?.entry.url&&(r=t(a,document.body,s(n.activation.entry.url))),r&&o(r,n.viewTransition.finished)}}),window.addEventListener("pagereveal",n=>{if(n.viewTransition){const a="default";let r;i(n.viewTransition),n.viewTransition.types.add(a),document.body.classList.contains("single")?r=t(a,document.body,e()):(document.body.classList.contains("home")||document.body.classList.contains("archive"))&&(r=t(a,document.body,window.navigation?.activation?.from?.url?s(window.navigation.activation.from.url):null)),r&&o(r,n.viewTransition.ready)}})};
+plvtInitViewTransitions( {"postSelector":".wp-block-post.post, article.post, body.single main","globalTransitionNames":{"header":"header","main":"main"},"postTransitionNames":{".wp-block-post-title, .entry-title":"post-title",".wp-post-image":"post-thumbnail",".wp-block-post-content, .entry-content":"post-content"},"animations":{"default":{"useGlobalTransitionNames":true,"usePostTransitionNames":true}}} )
+//# sourceURL=plvt-view-transitions-js-after
+</script>
+<link rel="https://api.w.org/" href="https://customerhub.wpvip.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://customerhub.wpvip.com/wp-json/wp/v2/lobbies/15427" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://customerhub.wpvip.com/xmlrpc.php?rsd" />
+
+<link rel="canonical" href="https://customerhub.wpvip.com/lobby/2021/08/05/service-disruption-to-bur-datacenter-2/" />
+
+	<script>var ajaxurl = 'https://customerhub.wpvip.com/wp-admin/admin-ajax.php';</script>
+
+	<meta name="generator" content="view-transitions 1.2.1">
+			<!-- DO NOT COPY THIS SNIPPET! Start of Page Analytics Tracking for HubSpot WordPress plugin v11.3.85-->
+			<script class="hsq-set-content-id" data-content-id="blog-post">
+				var _hsq = _hsq || [];
+				_hsq.push(["setContentType", "blog-post"]);
+			</script>
+			<!-- DO NOT COPY THIS SNIPPET! End of Page Analytics Tracking for HubSpot WordPress plugin -->
+					<script type="text/javascript">
+			(function(c, l, a, r, i, t, y) {
+				c[a] = c[a] || function() {
+					(c[a].q = c[a].q || []).push(arguments)
+				};
+				t = l.createElement(r);
+				t.async = 1;
+				t.src = "https://www.clarity.ms/tag/" + i + "?ref=wordpress";
+				y = l.getElementsByTagName(r)[0];
+				y.parentNode.insertBefore(t, y);
+			})(window, document, "clarity", "script", "vnexq0g6f0");
+		</script>
+	<style id="pmpro_colors">:root {
+	--pmpro--color--base: #ffffff;
+	--pmpro--color--contrast: #13191e;
+	--pmpro--color--accent: #9a6014;
+	--pmpro--color--accent--variation: hsl( 34,77%,51% );
+	--pmpro--color--border--variation: hsl( 0,0%,91% );
+}</style><meta name="parsely-title" content="Incident Report:  August 5 Service Disruption to BUR Datacenter" />
+<meta name="parsely-link" content="https://customerhub.wpvip.com/lobby/2021/08/05/service-disruption-to-bur-datacenter-2/" />
+<meta name="parsely-type" content="post" />
+<meta name="parsely-pub-date" content="2021-08-05T19:58:07Z" />
+<meta name="parsely-section" content="WordPress.com VIP Archive" />
+<meta name="parsely-author" content="VIP Customer Hub Team" />
+	<link rel="apple-touch-icon" size="60x60" href="https://customerhub.wpvip.com/wp-content/images/apple-touch-icon-iphone-60x60.png">
+	<link rel="apple-touch-icon" sizes="76x76" href="https://customerhub.wpvip.com/wp-content/images/apple-touch-icon-ipad-76x76.png">
+	<link rel="apple-touch-icon" sizes="120x120" href="https://customerhub.wpvip.com/wp-content/images/apple-touch-icon-iphone-retina-120x120.png">
+	<link rel="apple-touch-icon" sizes="152x152" href="https://customerhub.wpvip.com/wp-content/images/apple-touch-icon-ipad-retina-152x152.png">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=1" />
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Incident Report:  August 5 Service Disruption to BUR Datacenter" />
+<meta property="og:url" content="https://customerhub.wpvip.com/lobby/2021/08/05/service-disruption-to-bur-datacenter-2/" />
+<meta property="og:description" content="On August 5, 2021, from approximately 7:21 PM &#8211; 9:03 PM UTC, multiple sites hosted on our BUR datacenter experienced a service disruption resulting in an increase to status codes in the 500&amp;#…" />
+<meta property="article:published_time" content="2021-08-05T19:58:07+00:00" />
+<meta property="article:modified_time" content="2026-01-28T23:19:24+00:00" />
+<meta property="og:site_name" content="WordPress VIP Customer Hub" />
+<meta property="og:image" content="https://s0.wp.com/_si/?t=eyJpbWciOiJodHRwczpcL1wvY3VzdG9tZXJodWIud3B2aXAuY29tXC93cC1jb250ZW50XC91cGxvYWRzXC8yMDI2XC8wM1wvY3JvcHBlZC1Xb3JkUHJlc3MtVklQLUZhdmljb24tR29sZC5wbmciLCJ0eHQiOiJXb3JkUHJlc3MgVklQIEN1c3RvbWVyIEh1YiIsInRlbXBsYXRlIjoiZWRnZSIsImZvbnQiOiIiLCJibG9nX2lkIjoyNDMxNTU3NzV9.9_AEoxtvZL_sc7ogGz6INJ-qc30i5VeqA83qpbJHT5cMQ" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:text:title" content="Incident Report:  August 5 Service Disruption to BUR Datacenter" />
+<meta name="twitter:image" content="https://s0.wp.com/_si/?t=eyJpbWciOiJodHRwczpcL1wvY3VzdG9tZXJodWIud3B2aXAuY29tXC93cC1jb250ZW50XC91cGxvYWRzXC8yMDI2XC8wM1wvY3JvcHBlZC1Xb3JkUHJlc3MtVklQLUZhdmljb24tR29sZC5wbmciLCJ0eHQiOiJXb3JkUHJlc3MgVklQIEN1c3RvbWVyIEh1YiIsInRlbXBsYXRlIjoiZWRnZSIsImZvbnQiOiIiLCJibG9nX2lkIjoyNDMxNTU3NzV9.9_AEoxtvZL_sc7ogGz6INJ-qc30i5VeqA83qpbJHT5cMQ" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- End Jetpack Open Graph Tags -->
+<style class="wp-fonts-local">
+@font-face{font-family:"Aktiv Grotesk VF";font-style:normal;font-weight:100 900;font-display:fallback;src:url('https://customerhub.wpvip.com/wp-content/themes/wpvip-community/assets/fonts/AktivGroteskVF_W_Wght.woff2') format('woff2');font-stretch:normal;}
+@font-face{font-family:"Aktiv Grotesk EX";font-style:normal;font-weight:500;font-display:fallback;src:url('https://customerhub.wpvip.com/wp-content/themes/wpvip-community/assets/fonts/AktivGroteskEx_W_Bd.woff2') format('woff2');}
+</style>
+<link rel="icon" href="https://customerhub.wpvip.com/wp-content/uploads/2026/03/cropped-WordPress-VIP-Favicon-Gold-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://customerhub.wpvip.com/wp-content/uploads/2026/03/cropped-WordPress-VIP-Favicon-Gold-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://customerhub.wpvip.com/wp-content/uploads/2026/03/cropped-WordPress-VIP-Favicon-Gold-180x180.png" />
+<meta name="msapplication-TileImage" content="https://customerhub.wpvip.com/wp-content/uploads/2026/03/cropped-WordPress-VIP-Favicon-Gold-270x270.png" />
+<style id="buddyboss_theme-style">:root{--bb-primary-color:#9A6014;--bb-primary-color-rgb:154, 96, 20;--bb-body-background-color:#F5F2F1;--bb-body-background-color-rgb:245, 242, 241;--bb-content-background-color:#FFFFFF;--bb-content-alternate-background-color:#EAE7E6;--bb-content-border-color:#D3D3D3;--bb-content-border-color-rgb:211, 211, 211;--bb-cover-image-background-color:#FFFFFF;--bb-headings-color:#13191E;--bb-headings-color-rgb:19, 25, 30;--bb-body-text-color:#13191E;--bb-body-text-color-rgb:19, 25, 30;--bb-alternate-text-color:#626875;--bb-alternate-text-color-rgb:98, 104, 117;--bb-primary-button-background-regular:#13191E;--bb-primary-button-background-hover:#4B5055;--bb-primary-button-border-regular:#13191E;--bb-primary-button-border-hover:#4B5055;--bb-primary-button-text-regular:#FFFFFF;--bb-primary-button-text-regular-rgb:255, 255, 255;--bb-primary-button-text-hover:#FFFFFF;--bb-primary-button-text-hover-rgb:255, 255, 255;--bb-secondary-button-background-regular:#FFFFFF;--bb-secondary-button-background-hover:#FFFFFF;--bb-secondary-button-border-regular:#13191E;--bb-secondary-button-border-hover:#7A4909;--bb-secondary-button-text-regular:#13191E;--bb-secondary-button-text-hover:#7A4909;--bb-header-background:#13191E;--bb-header-alternate-background:#9A6014;--bb-header-links:#FFFFFF;--bb-header-links-hover:#D8A45F;--bb-header-mobile-logo-size:170px;--bb-header-height:84px;--bb-sidenav-background:#FFFFFF;--bb-sidenav-text-regular:#13191E;--bb-sidenav-text-hover:#DA9A45;--bb-sidenav-text-active:#DA9A45;--bb-sidenav-menu-background-color-regular:#FFFFFF;--bb-sidenav-menu-background-color-hover:#FFFFFF;--bb-sidenav-menu-background-color-active:#FFFFFF;--bb-sidenav-count-text-color-regular:#13191E;--bb-sidenav-count-text-color-hover:#FFFFFF;--bb-sidenav-count-text-color-active:#FFFFFF;--bb-sidenav-count-background-color-regular:#F2F4F5;--bb-sidenav-count-background-color-hover:#9A6014;--bb-sidenav-count-background-color-active:#FFFFFF;--bb-footer-background:#13191E;--bb-footer-widget-background:#FAFBFD;--bb-footer-text-color:#FFFFFF;--bb-footer-menu-link-color-regular:#D8A45F;--bb-footer-menu-link-color-hover:#FFFFFF;--bb-footer-menu-link-color-active:#D8A45F;--bb-admin-screen-bgr-color:#FFFFFF;--bb-admin-screen-txt-color:#13191E;--bb-login-register-link-color-regular:#5A5A5A;--bb-login-register-link-color-hover:#9A6014;--bb-login-register-button-background-color-regular:#D8A45F;--bb-login-register-button-background-color-hover:#DFC39E;--bb-login-register-button-border-color-regular:#D8A45F;--bb-login-register-button-border-color-hover:#DFC39E;--bb-login-register-button-text-color-regular:#13191E;--bb-login-register-button-text-color-hover:#363B40;--bb-label-background-color:#DFC39E;--bb-label-text-color:#13191E;--bb-tooltip-background:#13191E;--bb-tooltip-background-rgb:19, 25, 30;--bb-tooltip-color:#FFFFFF;--bb-default-notice-color:#9A6014;--bb-default-notice-color-rgb:154, 96, 20;--bb-success-color:#DA9A45;--bb-success-color-rgb:218, 154, 69;--bb-warning-color:#EA7000;--bb-warning-color-rgb:234, 112, 0;--bb-danger-color:#902D30;--bb-danger-color-rgb:144, 45, 48;--bb-login-custom-heading-color:#FFFFFF;--bb-button-radius:6px;--bb-block-radius:10px;--bb-option-radius:5px;--bb-block-radius-inner:6px;--bb-input-radius:6px;--bb-label-type-radius:6px;--bb-checkbox-radius:5.4px;--bb-primary-button-focus-shadow:0px 0px 1px 2px rgba(0, 0, 0, 0.05), inset 0px 0px 0px 2px rgba(0, 0, 0, 0.08);--bb-secondary-button-focus-shadow:0px 0px 1px 2px rgba(0, 0, 0, 0.05), inset 0px 0px 0px 2px rgba(0, 0, 0, 0.08);--bb-outline-button-focus-shadow:0px 0px 1px 2px rgba(0, 0, 0, 0.05), inset 0px 0px 0px 2px rgba(0, 0, 0, 0.08);--bb-input-focus-shadow:0px 0px 0px 2px rgba(var(--bb-primary-color-rgb), 0.1);--bb-input-focus-border-color:var(--bb-primary-color);--bb-widget-title-text-transform:none;}.bb-style-primary-bgr-color {background-color:#9A6014;}.bb-style-border-radius {border-radius:6px;}#site-logo .site-title img {max-height:inherit;}.site-header-container .site-branding {min-width:170px;}#site-logo .site-title .bb-logo img,#site-logo .site-title img.bb-logo,.buddypanel .site-title img {width:170px;}.site-title img.bb-mobile-logo {width:170px;}.site-header-container #site-logo .bb-logo img,.site-header-container #site-logo .site-title img.bb-logo,.site-title img.bb-mobile-logo {max-height:84px}.sticky-header .site-content,body.buddypress.sticky-header .site-content,.bb-buddypanel.sticky-header .site-content,.single-sfwd-quiz.bb-buddypanel.sticky-header .site-content,.single-sfwd-lessons.bb-buddypanel.sticky-header .site-content,.single-sfwd-topic.bb-buddypanel.sticky-header .site-content {padding-top:84px}.site-header .site-header-container,.header-search-wrap,.header-search-wrap input.search-field,.header-search-wrap form.search-form {height:84px;}.sticky-header .bp-feedback.bp-sitewide-notice {top:84px;}@media screen and (max-width:767px) {.bb-mobile-header {height:84px;}#learndash-content .lms-topic-sidebar-wrapper .lms-topic-sidebar-data,.lifter-topic-sidebar-wrapper .lifter-topic-sidebar-data {height:calc(90vh - 84px);}}[data-balloon]:after,[data-bp-tooltip]:after {background-color:rgba( 19,25,30,1 );box-shadow:none;}[data-balloon]:before,[data-bp-tooltip]:before {background:no-repeat url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2236px%22%20height%3D%2212px%22%3E%3Cpath%20fill%3D%22rgba( 19,25,30,1 )%22%20transform%3D%22rotate(0)%22%20d%3D%22M2.658,0.000%20C-13.615,0.000%2050.938,0.000%2034.662,0.000%20C28.662,0.000%2023.035,12.002%2018.660,12.002%20C14.285,12.002%208.594,0.000%202.658,0.000%20Z%22/%3E%3C/svg%3E");background-size:100% auto;}[data-bp-tooltip][data-bp-tooltip-pos="right"]:before,[data-balloon][data-balloon-pos='right']:before {background:no-repeat url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2212px%22%20height%3D%2236px%22%3E%3Cpath%20fill%3D%22rgba( 19,25,30,1 )%22%20transform%3D%22rotate(90 6 6)%22%20d%3D%22M2.658,0.000%20C-13.615,0.000%2050.938,0.000%2034.662,0.000%20C28.662,0.000%2023.035,12.002%2018.660,12.002%20C14.285,12.002%208.594,0.000%202.658,0.000%20Z%22/%3E%3C/svg%3E");background-size:100% auto;}[data-bp-tooltip][data-bp-tooltip-pos="left"]:before,[data-balloon][data-balloon-pos='left']:before {background:no-repeat url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2212px%22%20height%3D%2236px%22%3E%3Cpath%20fill%3D%22rgba( 19,25,30,1 )%22%20transform%3D%22rotate(-90 18 18)%22%20d%3D%22M2.658,0.000%20C-13.615,0.000%2050.938,0.000%2034.662,0.000%20C28.662,0.000%2023.035,12.002%2018.660,12.002%20C14.285,12.002%208.594,0.000%202.658,0.000%20Z%22/%3E%3C/svg%3E");background-size:100% auto;}[data-bp-tooltip][data-bp-tooltip-pos="down-left"]:before,[data-bp-tooltip][data-bp-tooltip-pos="down"]:before,[data-balloon][data-balloon-pos='down']:before {background:no-repeat url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2236px%22%20height%3D%2212px%22%3E%3Cpath%20fill%3D%22rgba( 19,25,30,1 )%22%20transform%3D%22rotate(180 18 6)%22%20d%3D%22M2.658,0.000%20C-13.615,0.000%2050.938,0.000%2034.662,0.000%20C28.662,0.000%2023.035,12.002%2018.660,12.002%20C14.285,12.002%208.594,0.000%202.658,0.000%20Z%22/%3E%3C/svg%3E");background-size:100% auto;}</style>
+            <style id="buddyboss_theme-bp-style">
+                #buddypress #header-cover-image.has-default,#buddypress #header-cover-image.has-default .guillotine-window img,.bs-group-cover.has-default a {background-color:#FFFFFF;}.login-split {background-image:url(https://customerhub.wpvip.com/wp-content/uploads/2025/07/login-bg.png);background-size:cover;background-position:50% 50%;}body.buddypress.register.login-split-page .login-split .split-overlay,body.buddypress.activation.login-split-page .login-split .split-overlay {opacity:0.5;}body.buddypress.register .register-section-logo img,body.buddypress.activation .activate-section-logo img {width:170px;}
+            </style>
+            
+		<style id="buddyboss_theme-custom-style">
+
+		a.bb-close-panel i {top:21px;}
+		</style>
+		<style id="wp-custom-css">
+.vip-videopress-card {
+	min-height: 100%;
+}
+.hbspt-form p {
+    font-size: inherit !important;
+	    text-align: left !important;
+}
+.hbspt-form img {
+    max-width: 15% !important;
+	    margin-left: 0px !important;
+}
+.submitted-message.hs-main-font-element {
+    padding-bottom: 10px;
+}
+.buddyboss-share-dropdown .share-dropdown-item[data-share-type="feed"] {
+    display: none;
+}
+
+form.wp-block-search__no-button.is-bbpress-search-form.wp-block-search.wp-container-content-9cfa9a5a {
+    margin-bottom: 0px;
+}
+input.search, input[name=bbp_search], input[type=search] {
+    padding-left: 2.2rem;
+	background-size: 18px
+}
+input#wp-block-search__input-2 {
+    border: none;
+    font-size: 1.1rem;
+}
+form.wp-block-search__no-button.is-bbpress-search-form.wp-block-search.wp-container-content-9cfa9a5a {
+    padding: 18px 11px;
+    margin-top: 15px;
+}
+</style>
+
+	<style id="core-block-supports-inline-css">
+.wp-container-content-9cfa9a5a{flex-grow:1;}
+/*# sourceURL=core-block-supports-inline-css */
+</style>
+
+</head>
+
+	<body class="pmpro-variation_1 bp-nouveau wp-singular lobby-template-default single single-lobby postid-15427 wp-theme-buddyboss-theme wp-child-theme-wpvip-community pmpro-body-has-access bb-reactions-mode country-US buddyboss-theme bb-template-v2 buddypanel-logo-off default-fi  header-style-3  menu-style-standard sticky-header bp-search no-js">
+
+        <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NNDL3V53"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+	<script id='jetpack-search-theme-token-sampler'>(function(){try{var c=getComputedStyle(document.body),r=document.documentElement,ink=c.color,bg=c.backgroundColor;if(ink){r.style.setProperty('--jp-search-page-ink',ink);}if(bg&&bg!==ink&&bg!=='rgba(0, 0, 0, 0)'&&bg!=='transparent'){r.style.setProperty('--jp-search-page-surface',bg);}}catch(e){}})();</script>		<div><a href="#main" class="screen-reader-text">Skip to content</a></div>
+	
+		
+		<div id="page" class="site">
+
+			
+			<header id="masthead" class="site-header site-header--bb">
+				<div class="container site-header-container flex default-header header-3">
+	<a href="#" class="bb-toggle-panel">
+		<i class="bb-icon-l bb-icon-sidebar"></i>
+		<span class="screen-reader-text">Toggle Side Panel</span>
+	</a>
+	
+<div id="site-logo" class="site-branding ">
+	<div class="site-title">
+		<a href="https://customerhub.wpvip.com/" rel="home" aria-label="Go to WordPress VIP Customer Hub homepage">
+			<img width="1428" height="196" src="https://customerhub.wpvip.com/wp-content/uploads/2026/01/wpvip-customer-hub-white.png" class="bb-logo" alt="WordPress VIP Customer Hub" decoding="async" fetchpriority="high" />		</a>
+	</div>
+</div>	<nav id="site-navigation" class="main-navigation" data-menu-space="120" data-parsely-slot="top-nav">
+		<div id="primary-navbar">
+			<ul id="primary-menu" class="primary-menu bb-primary-overflow"><li id="menu-item-1189" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-1189 no-icon"><a href="https://customerhub.wpvip.com/resources/"><span>Resources</span></a>
+<div class='wrapper ab-submenu'><ul class='bb-sub-menu'>
+	<li id="menu-item-1192" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1192 no-icon"><a target="_blank" rel="noopener noreferrer" href="https://docs.wpvip.com/"><span>Documentation</span></a></li>
+	<li id="menu-item-1193" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1193 no-icon"><a target="_blank" rel="noopener noreferrer" href="https://docs.wpvip.com/changelog/"><span>Changelog</span></a></li>
+	<li id="menu-item-1194" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1194 no-icon"><a target="_blank" rel="noopener noreferrer" href="https://wpvipstatus.com/"><span>Status</span></a></li>
+	<li id="menu-item-1195" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1195 no-icon"><a target="_blank" rel="noopener noreferrer" href="https://learn.wpvip.com/"><span>Learn</span></a></li>
+	<li id="menu-item-617436" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-617436 no-icon"><a href="https://learn.wpvip.com/certification/"><span>Certification</span></a></li>
+	<li id="menu-item-1196" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1196 no-icon"><a href="https://customerhub.wpvip.com/events"><span>Events</span></a></li>
+</ul></div>
+</li>
+<li id="menu-item-1197" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1197 no-icon"><a target="_blank" rel="noopener noreferrer" href="https://dashboard.wpvip.com/"><span>Dashboard</span></a></li>
+<li id="menu-item-1680" class="menu-item menu-item-type-post_type_archive menu-item-object-lobby menu-item-1680 no-icon"><a href="https://customerhub.wpvip.com/lobby/"><span>Lobby</span></a></li>
+<li id="menu-item-1199" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1199 no-icon"><a target="_blank" rel="noopener noreferrer" href="https://wordpressvip.zendesk.com/auth/v2/login/"><span>Support</span></a></li>
+<li id="menu-item-617223" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-617223 no-icon"><a href="https://customerhub.wpvip.com/activity/"><span>Activity</span></a></li>
+</ul>			<div id="navbar-collapse">
+				<a class="more-button" href="#">
+					<i class="bb-icon-f bb-icon-ellipsis-h"></i>
+					<span class="screen-reader-text">More options</span>
+				</a>
+				<div class="sub-menu">
+					<div class="wrapper">
+						<ul id="navbar-extend" class="sub-menu-inner"></ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</nav>
+		
+<div id="header-aside" class="header-aside avatar" data-parsely-slot="header-utilities">
+	<div class="header-aside-inner">
+
+		
+							<a href="#" class="header-search-link" data-balloon-pos="down" data-balloon="Search" aria-label="Search"><i class="bb-icon-l bb-icon-search"></i></a>
+				<span class="search-separator bb-separator"></span>
+								<div class="bb-header-buttons">
+					<a href="https://customerhub.wpvip.com/login/" class="button small outline signin-button link">Sign in</a>
+
+											<a href="https://customerhub.wpvip.com/register/" class="button small signup">Sign up</a>
+									</div>
+			
+	</div><!-- .header-aside-inner -->
+</div><!-- #header-aside -->
+</div>
+
+<div class="bb-mobile-header-wrapper bb-single-icon" data-parsely-slot="mobile-header">
+	<div class="bb-mobile-header flex align-items-center">
+		<div class="flex-1 mobile-logo-wrapper">
+			
+			<div class="site-title">
+
+				<a href="https://customerhub.wpvip.com/" rel="home">
+					<img alt="" class="bb-mobile-logo" height="196" src="https://customerhub.wpvip.com/wp-content/uploads/2026/01/wpvip-customer-hub-white.png" width="1428">				</a>
+
+			</div>
+		</div>
+
+		<div class="bb-left-panel-icon-wrap">
+			<div class="header-aside header-aside-mobile">
+							</div>
+			<a href="#" class="push-left bb-left-panel-mobile" aria-label="Open Menu"><i class="bb-icon-l bb-icon-bars"></i></a>
+		</div>
+	</div>
+</div>
+
+<div class="bb-mobile-panel-wrapper left light closed" data-parsely-slot="mobile-nav">
+	<div class="bb-mobile-panel-inner">
+		<div class="bb-mobile-panel-header">
+							<div class="logo-wrap">
+					<a href="https://customerhub.wpvip.com/" rel="home">
+						<img alt="" class="bb-mobile-logo" height="196" src="https://customerhub.wpvip.com/wp-content/uploads/2026/01/wpvip-customer-hub-white.png" width="1428">					</a>
+				</div>
+						<a href="#" class="bb-close-panel" aria-label="Close Menu"><i class="bb-icon-l bb-icon-times"></i></a>
+		</div>
+
+		<nav class="main-navigation" data-menu-space="120">
+			<ul id="menu-header-for-logged-out-users" class="bb-primary-menu mobile-menu buddypanel-menu side-panel-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-1189"><a href="https://customerhub.wpvip.com/resources/"><i class='bb-icon-file'></i><span class='link-text'>Resources</span></a>
+<ul class="sub-menu">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1192"><a target="_blank" href="https://docs.wpvip.com/"><i class='bb-icon-file'></i><span class='link-text'>Documentation</span></a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1193"><a target="_blank" href="https://docs.wpvip.com/changelog/"><i class='bb-icon-file'></i><span class='link-text'>Changelog</span></a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1194"><a target="_blank" href="https://wpvipstatus.com/"><i class='bb-icon-file'></i><span class='link-text'>Status</span></a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1195"><a target="_blank" href="https://learn.wpvip.com/"><i class='bb-icon-file'></i><span class='link-text'>Learn</span></a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-617436"><a href="https://learn.wpvip.com/certification/"><i class='bb-icon-file'></i><span class='link-text'>Certification</span></a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1196"><a href="https://customerhub.wpvip.com/events"><i class='bb-icon-file'></i><span class='link-text'>Events</span></a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1197"><a target="_blank" href="https://dashboard.wpvip.com/"><i class='bb-icon-file'></i><span class='link-text'>Dashboard</span></a></li>
+<li class="menu-item menu-item-type-post_type_archive menu-item-object-lobby menu-item-1680"><a href="https://customerhub.wpvip.com/lobby/"><i class='bb-icon-file'></i><span class='link-text'>Lobby</span></a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1199"><a target="_blank" href="https://wordpressvip.zendesk.com/auth/v2/login/"><i class='bb-icon-file'></i><span class='link-text'>Support</span></a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-617223"><a href="https://customerhub.wpvip.com/activity/"><i class='bb-icon-file'></i><span class='link-text'>Activity</span></a></li>
+</ul>			<div class="bb-mobile-header-search-wrap">
+			
+<form role="search" method="get" class="search-form" action="https://customerhub.wpvip.com/">
+	<label>
+		<span class="screen-reader-text">Search forsss:</span>
+				<input type="search" class="search-field-top" placeholder="Search..." value="" name="s" />
+	</label>
+	<input type="hidden" name="bp_search" value="1">
+	<input type="hidden" name="view" value="content">
+</form>
+						<div class="bb-mobile-header-buttons wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+				<div class="wp-block-button is-style-vip-outline-small">
+					<a href="https://customerhub.wpvip.com/login/?redirect_to=https%3A%2F%2Fcustomerhub.wpvip.com%2Flobby%2F2021%2F08%2F05%2Fservice-disruption-to-bur-datacenter-2%2F" class="wp-block-button__link wp-element-button">Sign in</a>
+				</div>
+								<div class="wp-block-button is-style-vip-primary-small">
+					<a href="https://customerhub.wpvip.com/register/" class="wp-block-button__link wp-element-button">Sign up</a>
+				</div>
+							</div>
+						</div>
+		</nav>
+
+	</div>
+</div>
+<div class="header-search-wrap">
+	<div class="container">
+		
+<form role="search" method="get" class="search-form" action="https://customerhub.wpvip.com/">
+	<label>
+		<span class="screen-reader-text">Search forsss:</span>
+				<input type="search" class="search-field-top" placeholder="Search..." value="" name="s" />
+	</label>
+	<input type="hidden" name="bp_search" value="1">
+	<input type="hidden" name="view" value="content">
+</form>
+		<a href="#" class="close-search">
+			<i class="bb-icon-l bb-icon-times"></i>
+			<span class="screen-reader-text">Close search</span>
+		</a>
+	</div>
+</div>
+			</header>
+
+			
+			
+			<div id="content" class="site-content">
+
+				<header class="page-header vip-page-header">
+	<div class="page-header-inner-top">
+		<h1 class="page-title">Incident Report:  August 5 Service Disruption to BUR Datacenter</h1>
+			</div>
+		</header><!-- .page-header -->
+
+				<div class="container">
+					<div class="bb-grid site-content-grid">	<div id="primary" class="content-area">
+		<main id="main" class="site-main">
+
+			<article id="post-15427" class="post-15427 lobby type-lobby status-publish hentry lobby-category-wpvip-archive pmpro-has-access default-fi">
+
+	<div class="entry-content-wrap primary-entry-content">
+		<div class="entry-meta">
+	<div class="bb-user-avatar-wrap">
+		<div class="avatar-wrap">
+			<a href="https://customerhub.wpvip.com/author/wpvip-community-team/">
+							<img alt='wpvip-community-team' src='https://customerhub.wpvip.com/wp-content/uploads/avatars/71/699e8f0323571-bpthumb.png' srcset='https://customerhub.wpvip.com/wp-content/uploads/avatars/71/699e8f0323571-bpthumb.png 2x' class='avatar avatar-80 photo' height='80' width='80' />						</a>
+		</div>
+		<div class="meta-wrap">
+			<a class="post-author" href="https://customerhub.wpvip.com/author/wpvip-community-team/">
+				VIP Customer Hub Team			</a>
+			<span class="post-date" ><a href="https://customerhub.wpvip.com/lobby/2021/08/05/service-disruption-to-bur-datacenter-2/">August 5, 2021</a></span>
+		</div>
+	</div>
+	<!-- Category list -->
+		<div class="badge-container">
+									<ul class="badge-category-list">
+					<li class="badge-category-list-parent">
+						<a href="https://customerhub.wpvip.com/lobby-category/wpvip-archive/">
+							Archive						</a>
+					</li>
+				</ul>
+						</div>
+	</div>
+
+		
+		<div class="entry-content">
+		
+<p class="wp-block-paragraph">On August 5, 2021, from approximately 7:21 PM &#8211; 9:03 PM UTC, multiple sites hosted on our BUR datacenter experienced a service disruption resulting in an increase to status codes in the 500&#8217;s and slow response times. As of 9:03 PM UTC, our service was fully restored.</p>
+
+
+
+<h2 class="wp-block-heading">Chronology of Events</h2>
+
+
+
+<p class="wp-block-paragraph">Times are in UTC.</p>
+
+
+
+<ul class="wp-block-list"><li><strong>7:21 PM</strong> &#8211; Our monitoring system discovers rising temperature levels at our Los Angeles Datacenter. Work to simultaneously alleviate and reroute traffic to decrease CPU load and discover the physical cause of the temperature increase begins.</li><li><strong>7:26 PM</strong> &#8211; First alert received.</li><li><strong>7:55 PM</strong> &#8211; Datacenter confirms with VIP that a power issue caused a temperature increase.</li><li><strong>7:58 PM</strong> &#8211; VIP releases our initial Lobby Post concerning the incident.</li><li><strong>8:02 PM</strong> &#8211; We begin to see some cooling recovery.</li><li><strong>8:10 PM</strong> &#8211; Another rise in temperature in the datacenter is detected.</li><li><strong>8:17 PM</strong> &#8211; VIP identifies a cooling issue within the affected datacenter and works toward resolution with on-premises staff. Work continues to offload CPU usage from the Datacenter while working towards a physical fix.</li><li><strong>8:33 PM</strong> &#8211; VIP receives notice that cooling has returned and the datacenter temperature is decreasing.</li><li><strong>8:42 PM</strong> &#8211; We start to see cooler temperatures within the datacenter. The resolution is still in progress and we continue to monitor.</li><li><strong>8:47 PM</strong> &#8211; Datacenter transfers load back to utility power, temperatures continue to decrease.</li><li><strong>9:03 PM</strong> &#8211; We now see full recovery of service disruption for affected applications hosted in the Los Angeles Datacenter.</li></ul>
+
+
+
+<h2 class="wp-block-heading">Business Impact</h2>
+
+
+
+<p class="wp-block-paragraph">This service disruption event caused elevated levels of status codes in the 500s as well as sporadic instances of increased loading times. This event affected applications served from our Los Angeles Datacenter.</p>
+
+
+
+<ul class="wp-block-list"><li>The elevated levels of 5xx responses lasted approximately 70 minutes, starting around 19:20 UTC and returning to normal levels around 20:30 UTC, August 5, 2021.</li></ul>
+
+
+
+<ul class="wp-block-list"><li>Some customers also experienced longer response times during this event.</li></ul>
+
+
+
+<h2 class="wp-block-heading">Root Cause Analysis</h2>
+
+
+
+<h3 class="wp-block-heading">Why did this happen?</h3>
+
+
+
+<p class="wp-block-paragraph">Servers in the BUR datacenter started throttling CPUs to lower frequencies due to an excessive increase in temperatures. This resulted in sites hosted in the BUR datacenter returning 5xx errors. The increase in temperatures at the datacenter were related to the datacenter suffering power loss, including loss of backup power. When the datacenter regained utility power, the temperatures dropped and resolved the outage.</p>
+
+
+
+<p class="wp-block-paragraph">The process of the BUR going slightly offline due to the server cooling issue is not outside of expected mitigation procedure, and VIP did not experience a cascading outage of sites outside of this datacenter were impacted.</p>
+
+
+
+<p class="wp-block-paragraph">VIP does not support an origin datacenter failover. There are multiple POP locations around the globe for edge traffic, but an issue at the origin datacenter cannot be fully mitigated when the core issue is outside of the control of VIP.</p>
+
+
+
+<h3 class="wp-block-heading">Corrective Actions</h3>
+
+
+
+<h4 class="wp-block-heading">Immediate Fix</h4>
+
+
+
+<ul class="wp-block-list"><li>When temperature increases started, a line of communication with the physical datacenter location was opened as technications worked on the cooling issue.</li><li>VIP rerouted some traffic from the datacenter to decrease the CPU load and decrease the core temperatures.</li><li>The datacenter technicians were able to remedy the power issue that was causing the ineffective cooling.</li><li>Replicas for several big sites were in the progress of being spun up, however temperatures dropped before they were needed.</li></ul>
+
+
+
+<h3 class="wp-block-heading">Preventative Actions</h3>
+
+
+
+<h4 class="wp-block-heading">Communications &amp; Process Improvements</h4>
+
+
+
+<ul class="wp-block-list"><li>VIP is updating the Outage Protocol to increase the speed of external alerts.</li><li>VIP is working with datacenter management to receive additional incident details which will then be applied to future risk mitigation.</li></ul>
+
+
+
+<h4 class="wp-block-heading">Technology Improvements</h4>
+
+
+
+<ul class="wp-block-list"><li>We are investigating systems-related service failover to our alternate datacenters.</li></ul>
+		</div><!-- .entry-content -->
+
+		<footer class="entry-footer">
+	<div>
+	<div class='sharedaddy sd-block sd-like jetpack-likes-widget-wrapper jetpack-likes-widget-unloaded' id='like-post-wrapper-243155775-15427-6b2dafcfa3a14' data-src='https://widgets.wp.com/likes/?ver=16.5#blog_id=243155775&amp;post_id=15427&amp;origin=customerhub.wpvip.com&amp;obj_id=243155775-15427-6b2dafcfa3a14' data-name='like-post-frame-243155775-15427-6b2dafcfa3a14' data-title='Like or Reblog'><h3 class="sd-title">Like this:</h3><div class='likes-widget-placeholder post-likes-widget-placeholder' style='height: 55px;'><span class='button'><span>Like</span></span> <span class="loading"><svg class="jetpack-spinner" width="18" height="18" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="46" fill="none" stroke="#ddd" stroke-width="8"/><path d="M 50 4 A 46 46 0 0 1 96 50" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" dur="1.4s" from="0 50 50" to="360 50 50" repeatCount="indefinite"/></path></svg><span class="screen-reader-text">Loading…</span></span></div><span class='sd-text-color'></span><a class='sd-link-color'></a></div>	</div>
+	<div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-icon-text sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-email"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-email-15427"
+				class="share-email sd-button share-icon"
+				href="mailto:?subject=%5BShared%20Post%5D%20Incident%20Report%3A%20%20August%205%20Service%20Disruption%20to%20BUR%20Datacenter&#038;body=https%3A%2F%2Fcustomerhub.wpvip.com%2Flobby%2F2021%2F08%2F05%2Fservice-disruption-to-bur-datacenter-2%2F&#038;share=email"
+				target="_blank"
+				aria-labelledby="sharing-email-15427"
+				data-email-share-error-title="Do you have email set up?" data-email-share-error-text="If you&#039;re having problems sharing via email, you might not have email set up for your browser. You may need to create a new email yourself." data-email-share-nonce="2b08633eac" data-email-share-track-url="https://customerhub.wpvip.com/lobby/2021/08/05/service-disruption-to-bur-datacenter-2/?share=email">
+				<span id="sharing-email-15427" hidden>Email a link to a friend (Opens in new window)</span>
+				<span>Email</span>
+			</a></li><li class="share-linkedin"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-linkedin-15427"
+				class="share-linkedin sd-button share-icon"
+				href="https://customerhub.wpvip.com/lobby/2021/08/05/service-disruption-to-bur-datacenter-2/?share=linkedin"
+				target="_blank"
+				aria-labelledby="sharing-linkedin-15427"
+				>
+				<span id="sharing-linkedin-15427" hidden>Share on LinkedIn (Opens in new window)</span>
+				<span>LinkedIn</span>
+			</a></li><li class="share-x"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-x-15427"
+				class="share-x sd-button share-icon"
+				href="https://customerhub.wpvip.com/lobby/2021/08/05/service-disruption-to-bur-datacenter-2/?share=x"
+				target="_blank"
+				aria-labelledby="sharing-x-15427"
+				>
+				<span id="sharing-x-15427" hidden>Share on X (Opens in new window)</span>
+				<span>X</span>
+			</a></li><li class="share-end"></li></ul></div></div></div></footer>
+	</div><!-- .entry-content-wrap -->
+
+</article><!-- #post-15427 -->
+
+<div id="comments" class="comments-area">
+
+	<!-- .comments-title -->
+	<h4 class="comments-title">Responses</h4>
+
+		<div id="respond" class="comment-respond">
+		<div id="reply-title" class="comment-reply-title"> <small></small></div><form action="https://customerhub.wpvip.com/wp-comments-post.php" method="post" id="commentform" class="comment-form"><p class="comment-notes"><span id="email-notes">Your email address will not be published.</span> <span class="required-field-message">Required fields are marked <span class="required">*</span></span></p><p class="comment-form-comment"><textarea id="comment" name="comment" cols="45" rows="8" aria-required="true" placeholder="Write a response..."></textarea></p><p class="comment-form-author"><label for="author">Name <span class="required">*</span></label> <input id="author" name="author" type="text" value="" size="30" maxlength="245" autocomplete="name" required /></p>
+<p class="comment-form-email"><label for="email">Email <span class="required">*</span></label> <input id="email" name="email" type="email" value="" size="30" maxlength="100" aria-describedby="email-notes" autocomplete="email" required /></p>
+<p class="comment-form-url"><label for="url">Website</label> <input id="url" name="url" type="url" value="" size="30" maxlength="200" autocomplete="url" /></p>
+<p class="comment-form-cookies-consent"><input id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" type="checkbox" value="yes" /> <label for="wp-comment-cookies-consent">Save my name, email, and website in this browser for the next time I comment.</label></p>
+<p class="form-submit"> <small><a rel="nofollow" id="cancel-comment-reply-link" href="/lobby/2021/08/05/service-disruption-to-bur-datacenter-2/#respond" style="display:none;">Cancel reply</a></small><input name="submit" type="submit" id="submit" class="submit button small" value="Publish" /> <input type='hidden' name='comment_post_ID' value='15427' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='0' />
+</p><p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="fd823e37fa" /></p><p style="display: none !important;" class="akismet-fields-container" data-prefix="ak_"><label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_1" name="ak_js" value="164"/><script>
+document.getElementById( "ak_js_1" ).setAttribute( "value", ( new Date() ).getTime() );
+</script>
+</p></form>	</div><!-- #respond -->
+	
+	<script>
+		// Disable 'submit comment' until we have something in the field
+		if ( jQuery( '#submit' ).length ){
+			jQuery( '#submit' ).prop( 'disabled', true );
+
+			jQuery( '#comment' ).keyup( function() {
+				if ( jQuery.trim( jQuery( '#comment' ).val().length ) > 0 ) {
+					jQuery( '#submit' ).prop( 'disabled', false );
+				} else {
+					jQuery( '#submit' ).prop( 'disabled', true );
+				}
+			});
+		}
+	</script>
+
+</div><!-- #comments -->
+		</main><!-- #main -->
+	</div><!-- #primary -->
+
+<aside id="secondary" class="widget-area sm-grid-1-1" role="complementary" aria-labelledby="sidebar-lobby-heading">
+	<h2 id="sidebar-lobby-heading" class="screen-reader-text">Lobby resources</h2>
+	<section id="block-19" class="widget widget_block" aria-labelledby="block-19-title">
+<div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+<h3 id="block-19-title" class="wp-block-heading is-style-vip-widget-title screen-reader-text">Search the Lobby</h3>
+
+
+<form role="search" method="get" action="https://customerhub.wpvip.com/" class="wp-block-search__no-button is-lobby-search-form wp-block-search wp-container-content-9cfa9a5a" ><label class="wp-block-search__label screen-reader-text" for="wp-block-search__input-1" >Search the Lobby</label><div class="wp-block-search__inside-wrapper"  style="width: 100%"><input class="wp-block-search__input" id="wp-block-search__input-1" placeholder="Search the Lobby" value="" type="search" name="s" required /><input type="hidden" name="post_type" value="lobby" /></div></form></div>
+</section><section aria-labelledby="wpvip_status_widget-2-title" class="widget vip-status-widget" id="wpvip_status_widget-2"><h3 class="widget-title" id="wpvip_status_widget-2-title">WPVIP Status</h3><statusiq-status-widget src="https://wpvipstatus.com" widget-type="basic"></statusiq-status-widget></section><section id="block-13" class="widget widget_block" aria-labelledby="block-13-title">
+<div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+<h3 id="block-13-title" class="wp-block-heading is-style-vip-widget-title">Subscribe to Lobby email updates</h3>
+
+
+
+<script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></script>
+<script>
+  hbspt.forms.create({
+    portalId: "24337018",
+    formId: "54ff1697-9203-4e5e-9324-1ba9e3c581b2",
+    region: "na1",
+    onFormReady: function($form) {
+      // Change the submit button text
+      $form.find('input[type="submit"]').val('Subscribe');
+    }    
+  });
+</script>
+</div>
+</section><section id="block-17" class="widget widget_block" aria-labelledby="block-17-title">
+<div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+<h3 id="block-17-title" class="wp-block-heading is-style-vip-widget-title">Platform (Major) Release Schedule</h3>
+
+
+
+<p class="wp-block-paragraph">Check for updates on the <a href="https://customerhub.wpvip.com/platform-release-schedule">Platform (Major) Release Schedule here.</a></p>
+</div>
+</section><section id="block-11" class="widget widget_block" aria-labelledby="block-11-title">
+<div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+<h3 id="block-11-title" class="wp-block-heading is-style-vip-widget-title">Categories</h3>
+
+
+<p><ul class="wpvip-comm-category-list">
+			<li class="wpvip-comm-category-list-item">
+			<a href="https://customerhub.wpvip.com/lobby-category/feature-releases/">
+				Feature Releases			</a>
+							<ul class="wpvip-comm-category-list-children">
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/feature-releases/performance/">
+								Performance							</a>
+						</li>
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/feature-releases/tooling/">
+								Tooling							</a>
+						</li>
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/feature-releases/editorial/">
+								Editorial							</a>
+						</li>
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/feature-releases/parsely-feature-releases/">
+								Parse.ly							</a>
+						</li>
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/feature-releases/security-feature-releases/">
+								Security							</a>
+						</li>
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/feature-releases/integrations/">
+								Integrations							</a>
+						</li>
+									</ul>
+					</li>
+			<li class="wpvip-comm-category-list-item">
+			<a href="https://customerhub.wpvip.com/lobby-category/software-updates/">
+				Software Updates			</a>
+							<ul class="wpvip-comm-category-list-children">
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/software-updates/security/">
+								Security							</a>
+						</li>
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/software-updates/php/">
+								PHP							</a>
+						</li>
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/software-updates/wordpress/">
+								WordPress							</a>
+						</li>
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/software-updates/parsely-software-updates/">
+								Parse.ly							</a>
+						</li>
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/software-updates/jetpack/">
+								Jetpack							</a>
+						</li>
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/software-updates/enterprise-search/">
+								Enterprise Search							</a>
+						</li>
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/software-updates/node-js/">
+								Node.js							</a>
+						</li>
+									</ul>
+					</li>
+			<li class="wpvip-comm-category-list-item">
+			<a href="https://customerhub.wpvip.com/lobby-category/customerhub-programs/">
+				Customer Hub &amp; Programs			</a>
+							<ul class="wpvip-comm-category-list-children">
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/customerhub-programs/featured-partner-program/">
+								Featured Partner Program							</a>
+						</li>
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/customerhub-programs/meetups/">
+								Meetups							</a>
+						</li>
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/customerhub-programs/events-training/">
+								Events &amp; Training							</a>
+						</li>
+											<li class="wpvip-comm-category-list-child-item">
+							<a href="https://customerhub.wpvip.com/lobby-category/customerhub-programs/customerhub-updates/">
+								Customer Hub Updates							</a>
+						</li>
+									</ul>
+					</li>
+			<li class="wpvip-comm-category-list-item">
+			<a href="https://customerhub.wpvip.com/lobby-category/wpvip-archive/">
+				Archive			</a>
+					</li>
+	</ul></p>
+</div>
+</section><section id="block-12" class="widget widget_block" aria-labelledby="block-12-title">
+<div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+<h3 id="block-12-title" class="wp-block-heading is-style-vip-widget-title"><em>The Brief</em> by WordPress VIP</h3>
+
+
+
+<p class="wp-block-paragraph">Subscribe to our biweekly newsletter for practical insights on keeping platforms secure, scalable, and trustworthy in an AI-driven world.</p>
+
+
+
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-vip-primary-small has-icon has-icon-on-right has-icon-arrow-up-right"><a class="wp-block-button__link wp-element-button" href="http://wpvip.com/newsletter-signup?utm_source=hs_email&amp;utm_medium=email&amp;utm_campaign=2026_blog_newsletter&amp;utm_content=customer_hub_cta" target="_blank" rel="noreferrer noopener">Get The Brief</a></div>
+</div>
+</div>
+</section><section id="block-20" class="widget widget_block" aria-labelledby="block-20-title">
+<div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+<h3 id="block-12-title" class="wp-block-heading is-style-vip-widget-title">WordPress VIP News Blog</h3>
+
+
+
+<p class="wp-block-paragraph">Keep up with the latest from the WordPress ecosystem, WordPress VIP, and our Partner network.</p>
+
+
+
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-vip-primary-small has-icon has-icon-on-right has-icon-arrow-up-right"><a class="wp-block-button__link wp-element-button" href="https://wpvip.com/blog/">WordPress VIP Blog</a></div>
+</div>
+</div>
+</section></aside><!-- #secondary -->
+
+
+
+</div><!-- .bb-grid -->
+</div><!-- .container -->
+</div><!-- #content -->
+
+
+<footer class="site-footer" role="contentinfo" data-parsely-slot="footer">
+	<section class="container site-footer-top">
+		<p class="copyright">© 2026 WordPress VIP</p>
+		<ul id="menu-footer-secondary" class="footer-menu secondary"><li id="menu-item-1188" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1188"><a target="_blank" href="https://wpvip.com/"><i class='bb-icon-file'></i><span class='link-text'>WordPress VIP</span></a></li>
+<li id="menu-item-498" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-498"><a href="https://customerhub.wpvip.com/terms-of-service/"><i class='bb-icon-file'></i><span class='link-text'>Terms of Service</span></a></li>
+<li id="menu-item-309" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-309"><a target="_blank" href="https://wpvip.com/privacy/"><i class='bb-icon-file'></i><span class='link-text'>Privacy Policy</span></a></li>
+<li id="menu-item-1066" class="do-not-sell-preferences menu-item menu-item-type-custom menu-item-object-custom menu-item-1066"><a href="#do-not-sell-preferences"><i class='bb-icon-file'></i><span class='link-text'>Do not sell or share my personal information</span></a></li>
+<li id="menu-item-497" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-497"><a target="_blank" href="https://wpvip.com/privacy/#h-your-rights"><i class='bb-icon-file'></i><span class='link-text'>Privacy Notice for California Users</span></a></li>
+</ul>	</section>
+	<section class="container site-footer-bottom">
+		<div class="footer-logo-automattic">
+			<a
+				href="https://automattic.com/"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="An Automattic Creation"
+			>
+				<span aria-hidden="true">An</span>
+				<img src="https://customerhub.wpvip.com/wp-content/themes/wpvip-community/assets/images/automattic-logo.svg"
+					alt="automattic logo"
+					width="200"
+					height="17"
+					decoding="async"
+					loading="lazy">
+				<span aria-hidden="true">Creation</span>
+			</a>
+		</div>
+	</section>
+</footer>
+
+</div><!-- #page -->
+
+
+	<script>
+	(function() {
+		// Wait for dependencies to be loaded.
+		function initTemplate() {
+			if ( typeof bp !== 'undefined' && typeof _ !== 'undefined' ) {
+				// Initialize BP_Nouveau if not already initialized
+				if ( typeof BP_Nouveau === 'undefined' ) {
+					window.BP_Nouveau = {
+						activity: {
+							params: {}
+						}
+					};
+				} else if ( ! BP_Nouveau.activity ) {
+					BP_Nouveau.activity = {
+						params: {}
+					};
+				}
+
+				// Create a pre-compiled template function.
+				bp.template = function(id) {
+					var template = document.getElementById('tmpl-' + id);
+					if (!template) {
+						console.error('Template not found:', id);
+						return function() { return ''; };
+					}
+
+					var templateString = template.innerHTML;
+					return function(data) {
+						var result = templateString;
+						if (data) {
+							Object.keys(data).forEach(function(key) {
+								var regex = new RegExp('{{' + key + '}}', 'g');
+								result = result.replace(regex, data[key]);
+							});
+						}
+						return result;
+					};
+				};
+
+			} else {
+				setTimeout(initTemplate, 100);
+			}
+		}
+		initTemplate();
+	})();
+	</script>
+	<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/wpvip-community/*","/wp-content/themes/buddyboss-theme/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+		<!-- Memberships powered by Paid Memberships Pro v3.9. -->
+		<script>
+	( function () {
+		var loginPath = "\/login\/";
+		document.querySelectorAll( 'a[href]' ).forEach( function ( link ) {
+			var parsed = new URL( link.href, window.location.href );
+			if ( parsed.pathname !== loginPath ) {
+				return;
+			}
+			if ( parsed.searchParams.get( 'redirect_to' ) ) {
+				return;
+			}
+			parsed.searchParams.set( 'redirect_to', window.location.href );
+			link.href = parsed.toString();
+		} );
+	} )();
+	</script>
+	<script type="text/html" id="tmpl-bb-activity-post-feature-image-form">
+	<div class="bb-activity-post-feature-image-form">
+		<div class="dropzone closed feature-image-dropzone" id="activity-post-feature-image-uploader">
+			<div class="dz-message">
+				<i class="bb-icon-f bb-icon-camera"></i>
+				<div class="activity-post-feature-image-uploader-heading">
+					<strong>Feature Image</strong>
+				</div>
+				<p>Or drag and drop</p>
+			</div>
+		</div>
+		<div class="activity-post-feature-image-default-template" style="display:none;">
+			<div class="dz-preview">
+				<div class="dz-image">
+					<img data-dz-thumbnail/>
+				</div>
+				<div class="dz-error-title">Upload Failed</div>
+				<div class="dz-details">
+					<div class="dz-filename"><span data-dz-name></span></div>
+					<div class="dz-size" data-dz-size></div>
+				</div>
+				<div class="dz-progress-ring-wrap">
+					<i class="bb-icon-f bb-icon-camera"></i>
+					<svg class="dz-progress-ring" width="54" height="54">
+						<circle class="progress-ring__circle" stroke="white" stroke-width="3" fill="transparent" r="24.5" cx="27" cy="27" stroke-dasharray="185.354, 185.354" stroke-dashoffset="185" />
+					</svg>
+				</div>
+				<div class="dz-error-message"><span data-dz-errormessage></span></div>
+				<div class="dz-error-mark">
+					<svg width="54px" height="54px" viewBox="0 0 54 54" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><title>Error</title>
+						<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+							<g stroke="#747474" stroke-opacity="0.198794158" fill="#FFFFFF" fill-opacity="0.816519475">
+								<path d="M32.6568542,29 L38.3106978,23.3461564 C39.8771021,21.7797521 39.8758057,19.2483887 38.3137085,17.6862915 C36.7547899,16.1273729 34.2176035,16.1255422 32.6538436,17.6893022 L27,23.3431458 L21.3461564,17.6893022 C19.7823965,16.1255422 17.2452101,16.1273729 15.6862915,17.6862915 C14.1241943,19.2483887 14.1228979,21.7797521 15.6893022,23.3461564 L21.3431458,29 L15.6893022,34.6538436 C14.1228979,36.2202479 14.1241943,38.7516113 15.6862915,40.3137085 C17.2452101,41.8726271 19.7823965,41.8744578 21.3461564,40.3106978 L27,34.6568542 L32.6538436,40.3106978 C34.2176035,41.8744578 36.7547899,41.8726271 38.3137085,40.3137085 C39.8758057,38.7516113 39.8771021,36.2202479 38.3106978,34.6538436 L32.6568542,29 Z M27,53 C41.3594035,53 53,41.3594035 53,27 C53,12.6405965 41.3594035,1 27,1 C12.6405965,1 1,12.6405965 1,27 C1,41.3594035 12.6405965,53 27,53 Z"></path>
+							</g>
+						</g>
+					</svg>
+				</div>
+			</div>
+		</div>
+		
+		<!-- Feature Image Cropper Section -->
+		<div class="bb-feature-image-cropper-section" style="display:none;">
+			<div class="bb-feature-image-cropper-content">
+				<div class="bb-feature-image-cropper-wrapper">
+					<img id="bb-feature-image-to-crop" alt="Image to crop" />
+				</div>
+			</div>
+			<div class="bb-feature-image-cropper-controls">
+				<span class="bb-feature-image-crop-drag"><i class="bb-icon-l bb-icon-align-justify"></i>Drag to move photo</span>
+				<div class="bb-feature-image-cropper-footer">
+					<button type="button" class="bb-feature-image-crop-cancel">Cancel</button>
+					<button type="button" class="bb-feature-image-crop-save">Crop</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</script>
+
+	<script type="text/javascript">
+		window.WPCOM_sharing_counts = {"https://customerhub.wpvip.com/lobby/2021/08/05/service-disruption-to-bur-datacenter-2/":15427};
+	</script>
+					<script src="https://js-wc.site24x7static.com/site24x7/client/statusiq_status_widget/statusiq-status-widget.js" nomodule></script>
+	<script src="https://js-wc.site24x7static.com/site24x7/client/statusiq_status_widget/statusiq-status-widget.esm.js" type="module"></script>
+	<script id="isInViewport-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/vendor/isInViewport.min.js?ver=3.8.3"></script>
+<script id="moment-js" src="https://customerhub.wpvip.com/wp-includes/js/dist/vendor/moment.min.js?ver=2.31.0"></script>
+<script id="moment-js-after">
+moment.updateLocale( 'en_US', {"months":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthsShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"weekdays":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"weekdaysShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"week":{"dow":1},"longDateFormat":{"LT":"g:i a","LTS":null,"L":null,"LL":"F j, Y","LLL":"F j, Y g:i a","LLLL":null}} );
+moment.updateLocale( 'en_US', {"relativeTime":{"future":"in %s","past":"%s ago","s":"second","ss":"%d seconds","m":"a minute","mm":"%d minutes","h":"an hour","hh":"%d hours","d":"a day","dd":"%d days","w":"a week","ww":"%d weeks","M":"a month","MM":"%d months","y":"a year","yy":"%d years"}} );
+//# sourceURL=moment-js-after
+</script>
+<script id="bp-livestamp-js-extra">
+var bb_livestamp = {"year_in_seconds":"31536000","day_in_seconds":"86400","week_in_seconds":"604800","hour_in_seconds":"3600","minute_in_seconds":"60","chunks":[31536000,5256000,2592000,604800,86400,3600,60,1],"unknown_text":"sometime","right_now_text":"Just now","ago_text":"%s ago","second_text":"a second","seconds_text":"seconds","minute_text":"a minute","minutes_text":"minutes","hour_text":"an hour","hours_text":"hours","day_text":"a day","days_text":"days","week_text":"a week","weeks_text":"weeks","month_text":"a month","months_text":"months","year_text":"a year","years_text":"years"};
+//# sourceURL=bp-livestamp-js-extra
+</script>
+<script id="bp-livestamp-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/livestamp.min.js?ver=3.8.3"></script>
+<script id="underscore-js" src="https://customerhub.wpvip.com/wp-includes/js/underscore.min.js?ver=1.13.8"></script>
+<script id="wp-util-js-extra">
+var _wpUtilSettings = {"ajax":{"url":"/wp-admin/admin-ajax.php"}};
+//# sourceURL=wp-util-js-extra
+</script>
+<script id="wp-util-js" src="https://customerhub.wpvip.com/wp-includes/js/wp-util.min.js?ver=7.2"></script>
+<script id="wp-hooks-js" src="https://customerhub.wpvip.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://customerhub.wpvip.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="bb-a11y-dialog-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/vendor/a11y-dialog.min.js?ver=8.1.5"></script>
+<script id="bb-popup-js-extra">
+var bbPopupL10n = {"label":"Popup","close":"Close"};
+//# sourceURL=bb-popup-js-extra
+</script>
+<script id="bb-popup-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/bb-popup.min.js?ver=3.8.3"></script>
+<script id="bp-nouveau-js-extra">
+var BP_Nouveau = {"ajaxurl":"https://customerhub.wpvip.com/wp-admin/admin-ajax.php","only_admin_notice":"As you are the only organizer of this group, you cannot leave it. You can either delete the group or promote another member to be an organizer first and then leave the group.","is_friend_confirm":"Are you sure you want to remove your connection with this member?","confirm":"Are you sure?","confirm_delete_set":"Are you sure you want to delete this set? This cannot be undone.","show_x_comments":"View more comments","unsaved_changes":"Your profile has unsaved changes. If you leave the page, the changes will be lost.","object_nav_parent":"#buddypress","anchorPlaceholderText":"Paste or type a link","activityEditorButtonLabels":{"bold":"Bold","italic":"Italic","unorderedlist":"Unordered list","orderedlist":"Ordered list","quote":"Quote","anchor":"Link","pre":"Code","h3":"Heading 3","h4":"Heading 4"},"empty_field":"New Field","close":"Close","parent_group_leave_confirm":"By leaving this main group you will automatically be removed and unsubscribed to any subgroups relating to this group.","group_leave_confirm":"\u003Cp\u003EAre you sure you want to leave \u003Cspan class=\"bb-group-name\"\u003E\u003C/span\u003E?\u003C/p\u003E","wpTime":"2026-12-24 23:50:37","wpTimezone":"","dir_labels":{"members":{"singular":"Member","plural":"Members"},"followers":{"singular":"Follower","plural":"Followers"},"connections":{"singular":"Connection","plural":"Connections"},"groups":{"singular":"Group","plural":"Groups"},"video":{"singular":"Video","plural":"Videos"},"album":{"singular":"Album","plural":"Albums"},"media":{"singular":"Photo","plural":"Photos"}},"rest_url":"https://customerhub.wpvip.com/wp-json/buddyboss/v1","rest_nonce":"9415507ca9","card_load_error":"Failed to load data.","member_label":"member","members_label":"members","loadingMore":"Loading...","directory_autoload":"","loggedin_user_id":"0","objects":["activity","members","groups","blogs","xprofile","friends","media","document","video","messages","settings","notifications","search","moderation","group_members","group_requests","group_subgroups"],"nonces":{"activity":"05cfa2f03e","members":"5036095d9a","groups":"cff143b82c","blogs":"2f0f72b33a","xprofile":"0ee05591a5","friends":"b239ca4bf0","media":"e9af9d7e21","document":"70d11723f3","video":"cf6c4f3f78","messages":"1fab9c291c","settings":"177f17898e","notifications":"8b363ec84d","search":"3dac5bfc59","moderation":"8f05e4a58c","group_members":"ccbdf48e49"},"is_send_ajax_request":"","bb_enable_content_counts":"","more_menu_items":"Menu Items","more_menu_text":"More","link_preview_error":"There was a problem generating a link preview.","link_preview_timeout":"20000","modbypass":null,"nonce":{"bp_moderation_content_nonce":"ed4ac6e15d"},"current":{"message_user_id":0},"archived_threads":[],"video":{"max_upload_size":2047,"video_type":"video/mp4,video/webm,video/ogg,video/quicktime,.mp4,.webm,.ogg,.mov","profile_video":false,"profile_album":false,"group_video":false,"group_album":false,"messages_video":false,"messages_video_active":false,"dropzone_video_message":"\u003Cstrong\u003EAdd Videos\u003C/strong\u003E Or drag and drop","dropzone_video_thumbnail_message":"Upload thumbnail","video_select_error":"This file type is not supported for video uploads.","empty_video_type":"Empty video file will not be uploaded.","invalid_video_type":"Unable to upload the file","video_size_error_header":"File too large ","video_size_error_description":"This file type is too large.","dictFileTooBig":"Sorry, file size is too big ({{filesize}} MB). Max file size limit: {{maxFilesize}} MB.","maxFiles":3,"is_video_directory":"no","create_album_error_title":"Please enter title of album","cover_video_size_error_header":"Unable to reposition the image ","cover_video_size_error_description":"To reposition your cover video, please upload a larger image and then try again.","current_album":0,"current_type":"","move_to_id_popup":0,"video_dict_file_exceeded":"You are allowed to upload only 3 videos at a time.","thumb_dict_file_exceeded":"You are allowed to upload only 1 thumb at a time.","dictInvalidFileType":"Please upload only the following file types: \u003Cbr /\u003E\u003Cdiv class=\"bb-allowed-file-types\"\u003Evideo/mp4, video/webm, video/ogg, video/quicktime, .mp4, .webm, .ogg, .mov\u003C/div\u003E","is_ffmpeg_installed":false,"generating_thumb":"Generating thumbnail\u2026","dictCancelUploadConfirmation":"Are you sure you want to cancel this upload?","i18n_strings":{"select":"Select","unselect":"Unselect","selectall":"Select All","unselectall":"Unselect All","no_videos_found":"Sorry, no videos were found","upload":"Upload","upload_thumb":"Change Thumbnail","uploading":"Uploading","upload_status":"%1$d out of %2$d uploaded","album_delete_confirm":"Are you sure you want to delete this album? Videos in this album will also be deleted.","album_delete_error":"There was a problem deleting the album.","video_delete_confirm":"Are you sure you want to delete this video?","video_enlarge_text":"Enlarge","video_fullscreen_text":"Full screen","video_play_text":"Play","video_pause_text":"Pause","video_uploaded_text":"Uploaded","video_volume_text":"Volume","video_miniplayer_text":"Miniplayer","video_speed_text":"Speed","video_skip_back_text":"Step Back (5)","video_skip_forward_text":"Step Forward (5)","video_picture_in_text":"This video is playing in the miniplayer."}},"activity":{"params":{"user_id":0,"object":"user","backcompat":false,"post_nonce":"6cf78bfc39","post_draft_nonce":"92bf462ff9","excluded_hosts":[],"user_can_post":false,"is_activity_edit":false,"displayed_user_id":0,"errors":{"empty_post_update":"Sorry, Your update cannot be empty.","post_fail":"An error occurred while saving your post.","media_fail":"To change the media type, remove existing media from your post."},"is_activity_post_title_required":false,"activity_post_title_maxlength":80,"post_title_tooltip_error":"Please enter a title","avatar_url":"https://www.gravatar.com/avatar/69f120e5640555833a6775b1ad09e501?s=150&#038;r=g&#038;d=https%3A%2F%2Fcustomerhub.wpvip.com%2Fwp-content%2Fplugins%2Fbuddyboss-platform%2Fbp-core%2Fimages%2Fprofile-avatar-buddyboss-50.png","avatar_width":150,"avatar_height":150,"user_display_name":false,"user_domain":"","avatar_alt":"Profile photo of ","link_preview":true,"objects":{"profile":{"text":"Post in: Profile","autocomplete_placeholder":"","priority":5},"group":{"text":"Post in: Group","autocomplete_placeholder":"Search groups","priority":10,"loading_group_placeholder":"Loading groups...","finding_group_placeholder":"Finding groups...","no_groups_found":"No groups found."},"group_list":[{"id":15,"name":"Content & Marketing","avatar_url":"https://customerhub.wpvip.com/wp-content/uploads/group-avatars/15/69b7de464a429-bpthumb.png","object_type":"group","is_public":true,"group_media":false,"group_document":false,"group_video":false},{"id":12,"name":"Developer Office Hours","avatar_url":"https://customerhub.wpvip.com/wp-content/uploads/2026/01/Default-Avatar-1-1.png","object_type":"group","is_public":true,"group_media":false,"group_document":false,"group_video":false},{"id":7,"name":"Enterprise Development","avatar_url":"https://customerhub.wpvip.com/wp-content/uploads/group-avatars/7/69b7aff6c9d27-bpthumb.png","object_type":"group","is_public":true,"group_media":false,"group_document":false,"group_video":false},{"id":18,"name":"General Discussion & Updates","avatar_url":"https://customerhub.wpvip.com/wp-content/uploads/group-avatars/18/69afca94d195b-bpthumb.png","object_type":"group","is_public":true,"group_media":false,"group_document":false,"group_video":false},{"id":24,"name":"Government","avatar_url":"https://customerhub.wpvip.com/wp-content/uploads/group-avatars/24/69afcf1744ec2-bpthumb.png","object_type":"group","is_public":true,"group_media":false,"group_document":false,"group_video":false},{"id":14,"name":"Media & Publishing","avatar_url":"https://customerhub.wpvip.com/wp-content/uploads/group-avatars/14/69b7dd8893db5-bpthumb.png","object_type":"group","is_public":true,"group_media":false,"group_document":false,"group_video":false},{"id":11,"name":"Parse.ly","avatar_url":"https://customerhub.wpvip.com/wp-content/uploads/group-avatars/11/69a019339366e-bpthumb.png","object_type":"group","is_public":true,"group_media":false,"group_document":false,"group_video":false},{"id":26,"name":"Probe Group 3403","avatar_url":"https://secure.gravatar.com/avatar/?s=100&d=mm&f=y&r=g","object_type":"group","is_public":false,"group_media":false,"group_document":false,"group_video":false}],"group_count":8,"group_total_page":1},"draft_activity":"","has_draft":false,"paste_image_blocked_message":"Pasting images isn't supported. Please use the photo button to attach images.","draft_fetch_failed_message":"We could not load your saved draft. Reload the page before writing here, or your saved draft may be replaced.","draft_save_failed_message":"Your draft could not be saved. Please copy your text before leaving this page.","draft_discard_failed_message":"Your draft could not be discarded. Please reload the page and try again.","draft_not_restored_message":"You have a saved draft. It was not loaded because you had already started writing here.","draft_retention_days":30,"draft_conflict_message":"A different version of this draft is already saved. Copy your text, then reload the page to see it.","draft_retention_message":"Drafts are kept for 30 days.","draft_evicted_message":"You had too many saved drafts, so your oldest draft is now saved only in this browser.","draft_max_size":102400,"access_control_settings":{"can_create_activity":false,"can_create_activity_media":true,"can_create_activity_document":true},"comment_threading":{"enabled":true,"max_depth":3},"post_feature_image":{"can_upload_post_feature_image":false,"nonce":{"save":"4a7c397aff","upload":"f8d4819d52","delete":"ae56c22a23","crop_replace":"1da91c825b"},"config":{"feature_name":"activity-post-feature-image","option_key":"bb_enable_activity_post_feature_image","upload_dir":"bb_activity_post_feature_images","allowed_mimes":{"jpg|jpeg|jpe":"image/jpeg","gif":"image/gif","png":"image/png","bmp":"image/bmp"},"image_sizes":{"bb-activity-post-feature-image":{"width":2400,"height":2400,"crop":false}},"max_upload_size":2047,"max_file":1},"strings":{"upload_failed":"Upload failed","reposition_crop":"Reposition photo","reposition_crop_image":"Reposition and Crop Image","invalid_media_type":"Unable to upload the file","connection_lost_error":"Connection lost with the server.","crop_operation_failed":"Crop operation failed:","failed_to_save_cropped_image":"Failed to save cropped image. Please try again.","error_dc":"Error destroying cropper:","error_dc_during_cleanup":"Error destroying cropper during cleanup:","error_destroying_dropzone":"Error destroying dropzone:","invalid_thumbnail_url":"Invalid thumbnail URL, skipping thumbnail creation:"}}},"strings":{"whatsnewPlaceholder":"Share what's on your mind, ...","whatsnewLabel":"Post what&#039;s new","whatsnewpostinLabel":"Post in","postUpdateButton":"Post","updatePostButton":"Update Post","cancelButton":"Cancel","commentLabel":"%d Comment","commentsLabel":"%d Comments","loadingMore":"Loading...","discardButton":"Discard Draft","pinPost":"Pin to Feed","unpinPost":"Unpin from Feed","pinGroupPost":"Pin to Group","unpinGroupPost":"Unpin from Group","pinPostError":"There was a problem marking this operation. Please try again.","reactionAjaxError":"There was a problem marking this operation. Please try again.","closeComments":"Turn off commenting","uncloseComments":"Turn on commenting","closeCommentsError":"There was a problem marking this operation. Please try again.","commentPostError":"There was a problem posting your comment.","muteNotification":"Turn off notifications","unmuteNotification":"Turn on notifications","whatsNewTitle":"Title (optional)"}},"group_messages":{"page":1,"type_message":"Type message","group_no_member":"There are no other members in this group. Please add some members before sending a message.","group_no_member_pro":"You are not allowed to send private messages to any member of this group.","loading":"Loading members. Please wait.","remove_recipient":"Remove Member","add_recipient":"Add Member","no_content":"Please add some content to your message.","no_recipient":"Please add at least one recipient.","select_default_text":"All Group Members","select_default_value":"all","no_member":"No members were found. Try another filter.","invites_form_all":"This message will be delivered to all members of this group you can message.","invites_form_separate":"Select group members to message by clicking the + button next to each member. Once you've made a selection, click \"Send Message\" to create a new group message.","invites_form_reset":"Group invitations cleared. Please use one of the available tabs to select members to invite.","invites_sending":"Sending group invitations. Please wait.","removeUserInvite":"Cancel invitation %s","feedback_select_all":"This message will be delivered to all members of this group you can message.","feedback_individual":"Select individual recipients by clicking the + button next to each member.","group_id":0,"is_group_create":false,"nonces":{"unmessage":"47acea7442","send_messages":"fe65dde377","retrieve_group_members":"972e83e105","send_messages_users":"4f59c00fde"}},"media":{"max_upload_size":2047,"profile_media":false,"profile_album":false,"group_media":false,"group_album":false,"messages_media":false,"messages_media_active":false,"dropzone_media_message":"\u003Cstrong\u003EAdd Photos\u003C/strong\u003E Or drag and drop","media_select_error":"This file type is not supported for photo uploads.","empty_media_type":"Empty media file will not be uploaded.","invalid_media_type":"Unable to upload the file","media_size_error_header":"File too large ","media_size_error_description":"This file type is too large.","dictFileTooBig":"Sorry, file size is too big ({{filesize}} MB). Max file size limit: {{maxFilesize}} MB.","cover_photo_size_error_header":"Unable to reposition the image ","cover_photo_size_error_description":"To reposition your cover photo, please upload a larger image and then try again.","maxFiles":10,"is_media_directory":"no","create_album_error_title":"Please enter title of album","current_album":0,"current_type":"","move_to_id_popup":0,"media_dict_file_exceeded":"You are allowed to upload only 10 photos at a time.","can_manage_media":false,"create_album_title":"Create Album","dictCancelUploadConfirmation":"Are you sure you want to cancel this upload?","connection_lost_error":"Connection lost with the server.","upload_server_error":"Upload failed. The server rejected the request (HTTP {{statusCode}}). Please try again later.","upload_too_large_error":"Upload failed. The file is too large for the server to accept (HTTP 413).","emoji":{"profile":false,"groups":false,"messages":false,"forums":false,"document":true},"emoji_filter_url":"https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/images/emojifilter/","gif":{"profile":false,"groups":false,"messages":false,"forums":false,"document":true},"gif_api_key":"","gif_search_placeholder":"Search GIPHY...","gif_no_results":"No results found","gif_no_connection":"Could not connect to GIPHY","i18n_strings":{"select":"Select","unselect":"Unselect","selectall":"Select All","unselectall":"Unselect All","no_photos_found":"Sorry, no photos were found","upload":"Upload","uploading":"Uploading","upload_status":"%1$d out of %2$d uploaded","album_delete_confirm":"Are you sure you want to delete this album? Photos in this album will also be deleted.","album_delete_error":"There was a problem deleting the album.","media_delete_confirm":"Are you sure you want to delete this media?","photo":"photo","photos":"photos","video":"video","videos":"videos","title_required":"Please enter a title.","folder_delete_confirm":"Are you sure you want to delete this folder? Documents in this folder will also be deleted?","document_delete_confirm":"Are you sure you want to delete this document?","folder_delete_error":"There was a problem deleting the folder.","folder_move_error":"Please select destination folder."},"profile_document":false,"group_document":false,"messages_document":true,"messages_document_active":true,"document_type":"application/x-abiword,text/xml,application/x-ace-compressed,application/postscript,application/pdf,application/vnd.android.package-archive,application/java-archive,text/css,text/plain,text/csv,application/msword,application/vnd.ms-word.document.macroenabled.12,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-word.template.macroenabled.12,image/x-eps,image/gif,application/x-gzip,application/gzip,text/html,image/x-icon,text/calendar,application/octet-stream,image/jpeg,application/javascript,audio/mpeg,application/vnd.oasis.opendocument.spreadsheet,application/vnd.oasis.opendocument.text,image/png,application/vnd.ms-powerpoint.template.macroenabled.12,application/vnd.openxmlformats-officedocument.presentationml.template,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.slideshow,application/vnd.ms-powerpoint.presentation.macroenabled.12,image/vnd.adobe.photoshop,application/x-rar-compressed,application/x-rar,application/rss+xml,application/rtf,application/x-sqlite3,image/svg+xml,application/x-tar,image/tiff,text/x-vcard,text/vcard,audio/x-wav,application/vnd.ms-excel.sheet.binary.macroenabled.12,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroenabled.12,application/vnd.ms-excel.template.macroenabled.12,application/vnd.openxmlformats-officedocument.spreadsheetml.template,text/yaml,application/zip,application/x-7z-compressed,video/mp4,video/webm,video/ogg,video/quicktime,.abw,.ace,.ai,.apk,.css,.csv,.doc,.docm,.docx,.dotm,.dotx,.eps,.gif,.gz,.gzip,.htm,.html,.ico,.ics,.ipa,.jar,.jpeg,.jpg,.js,.mp3,.ods,.odt,.pdf,.png,.potm,.potx,.pps,.ppsx,.ppt,.pptm,.pptx,.psd,.rar,.rss,.rtf,.sketch,.svg,.tar,.tiff,.txt,.vcf,.wav,.xlam,.xls,.xlsb,.xlsm,.xlsx,.xltm,.xltx,.xml,.yaml,.zip,.7z,.mp4,.webm,.ogg,.mov","empty_document_type":"Empty documents will not be uploaded.","current_folder":0,"current_user_id":0,"current_group_id":0,"target_text":"Documents","create_folder_error_title":"Please enter title of folder","invalid_file_type":"Unable to upload the file","document_select_error":"Please upload only the following file types: \u003Cbr /\u003E\u003Cdiv class=\"bb-allowed-file-types\"\u003E.abw, .ace, .ai, .apk, .css, .csv, .doc, .docm, .docx, .dotm, .dotx, .eps, .gif, .gz, .gzip, .htm, .html, .ico, .ics, .ipa, .jar, .jpeg, .jpg, .js, .mp3, .ods, .odt, .pdf, .png, .potm, .potx, .pps, .ppsx, .ppt, .pptm, .pptx, .psd, .rar, .rss, .rtf, .sketch, .svg, .tar, .tiff, .txt, .vcf, .wav, .xlam, .xls, .xlsb, .xlsm, .xlsx, .xltm, .xltx, .xml, .yaml, .zip, .7z, .mp4, .webm, .ogg, .mov\u003C/div\u003E","dropzone_document_message":"\u003Cstrong\u003EAdd Files\u003C/strong\u003E Or drag and drop","is_document_directory":"no","document_preview_error":"Sorry! something went wrong we are not able to preview.","move_to_folder":"Move folder to...","move_to_file":"Move document to...","copy_to_clip_board_text":"Copied to Clipboard","download_button":"Download","document_size_error_header":"File too large ","document_size_error_description":"This file type is too large.","sidebar_download_text":"Download","sidebar_view_text":"View","create_folder":"Create Folder","document_dict_file_exceeded":"You are allowed to upload only 10 documents at a time.","can_manage_document":false},"moderation":{"unblock_user_msg":"Are you sure you want to unblock this member?","no_user_msg":"No blocked members found."},"activity_schedule":{"params":{"scheduled_post_nonce":"111fe584b7","scheduled_post_enabled":true,"can_schedule_in_feed":false},"strings":{"schedulePostButton":"Schedule","confirmDeletePost":"Are you sure you want to delete that permanently?","scheduleWarning":"Schedule Outdated","successDeletionTitle":"Scheduled Post Deleted","successDeletionDesc":"Your scheduled post has been deleted.","successScheduleTitle":"Successfully Scheduled Post","successScheduleDesc":"Your post has been scheduled.","EditSuccessScheduleTitle":"Successfully Updated Post","EditSuccessScheduleDesc":"Your post schedule has been updated.","EditViewSchedulePost":"View now","viewSchedulePosts":"View all posts","activity_schedule_enabled":true,"notAllowScheduleWarning":"Unable to schedule post as you are not the owner or moderator of this group"}},"activity_polls":{"params":{"can_create_poll_activity":false},"strings":{"DeletePollConfirm":"Are you sure you would like to delete this poll?","addedByYou":"Added by you","areYouSure":"Are you sure?","closePopupConfirm":"Any options you have chosen will be removed"}},"document":{"dictInvalidFileType":"Please upload only the following file types: \u003Cbr /\u003E\u003Cdiv class=\"bb-allowed-file-types\"\u003E.abw, .ace, .ai, .apk, .css, .csv, .doc, .docm, .docx, .dotm, .dotx, .eps, .gif, .gz, .gzip, .htm, .html, .ico, .ics, .ipa, .jar, .jpeg, .jpg, .js, .mp3, .ods, .odt, .pdf, .png, .potm, .potx, .pps, .ppsx, .ppt, .pptm, .pptx, .psd, .rar, .rss, .rtf, .sketch, .svg, .tar, .tiff, .txt, .vcf, .wav, .xlam, .xls, .xlsb, .xlsm, .xlsx, .xltm, .xltx, .xml, .yaml, .zip, .7z, .mp4, .webm, .ogg, .mov\u003C/div\u003E","max_upload_size":2047,"maxFiles":10,"mp3_preview_extension":"mp3,wav,ogg"}};
+var BB_Nouveau_Presence = {"heartbeat_enabled":"1","presence_interval":"60","presence_default_interval":"60","presence_time_span":"20","idle_inactive_span":"180","rest_nonce":"9415507ca9","native_presence":"1","native_presence_url":"https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/bb-core-native-presence.php","presence_rest_url":"https://customerhub.wpvip.com/wp-json/buddyboss/v1/members/presence"};
+//# sourceURL=bp-nouveau-js-extra
+</script>
+<script id="bp-nouveau-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-templates/bp-nouveau/js/buddypress-nouveau.min.js?ver=3.8.3"></script>
+<script id="backbone-js" src="https://customerhub.wpvip.com/wp-includes/js/backbone.min.js?ver=1.6.1"></script>
+<script id="wp-backbone-js" src="https://customerhub.wpvip.com/wp-includes/js/wp-backbone.min.js?ver=7.2"></script>
+<script id="bb-schedule-posts-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/schedule-posts/assets/js/bb-schedule-posts.min.js?ver=3.4.6"></script>
+<script id="bb-cropper-js-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/vendor/cropper.min.js?ver=3.8.3"></script>
+<script id="bp-nouveau-activity-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-templates/bp-nouveau/js/buddypress-activity.min.js?ver=3.8.3"></script>
+<script id="wp-dom-ready-js" src="https://customerhub.wpvip.com/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23"></script>
+<script id="wp-a11y-js" src="https://customerhub.wpvip.com/wp-includes/js/dist/a11y.min.js?ver=31c6cec5a4ff7aff483d"></script>
+<script id="bp-nouveau-activity-post-form-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-templates/bp-nouveau/js/buddypress-activity-post-form.min.js?ver=3.8.3"></script>
+<script id="bb-heic-converter-js-extra">
+var bbHeicConverter = {"library_url":"https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/vendor/heic2any.min.js?ver=3.8.3","quality":"0.9","strings":{"convert_error":"This HEIC image could not be converted. Please upload a JPG or PNG instead."}};
+//# sourceURL=bb-heic-converter-js-extra
+</script>
+<script id="bb-heic-converter-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/bb-heic-converter.min.js?ver=3.8.3"></script>
+<script id="bb-activity-post-feature-image-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/platform-settings/activity/post-feature-image/assets/js/bb-activity-post-feature-image.min.js?ver=3.4.6"></script>
+<script id="jquery-ui-core-js-before">
+jQuery.uiBackCompat = true;
+//# sourceURL=jquery-ui-core-js-before
+</script>
+<script id="jquery-ui-core-js" src="https://customerhub.wpvip.com/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2"></script>
+<script id="jquery-ui-mouse-js" src="https://customerhub.wpvip.com/wp-includes/js/jquery/ui/mouse.min.js?ver=1.14.2"></script>
+<script id="jquery-ui-sortable-js" src="https://customerhub.wpvip.com/wp-includes/js/jquery/ui/sortable.min.js?ver=1.14.2"></script>
+<script id="bb-poll-script-js-extra">
+var bbPollsVars = {"ajax_url":"https://customerhub.wpvip.com/wp-admin/admin-ajax.php","nonce":{"add_poll_nonce":"70524befd0","add_poll_option_nonce":"e207b5872a","remove_poll_option_nonce":"db49b89f79","add_poll_vote_nonce":"1fd58fcc0d","poll_vote_state_nonce":"526fed9b7d","remove_poll_nonce":"c511989b35"}};
+//# sourceURL=bb-poll-script-js-extra
+</script>
+<script id="bb-poll-script-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-addons/addons/polls/assets/js/bb-poll.min.js?ver=1.3.7"></script>
+<script id="bb-reaction-js-extra">
+var bbReactionVars = {"ajax_url":"https://customerhub.wpvip.com/wp-admin/admin-ajax.php"};
+//# sourceURL=bb-reaction-js-extra
+</script>
+<script id="bb-reaction-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-addons/addons/reactions/assets/js/bb-reaction.min.js?ver=1.3.7"></script>
+<script id="bb-gm-rl-frontend-script-js-extra">
+var bbGmFrontend = {"ajaxUrl":"https://customerhub.wpvip.com/wp-admin/admin-ajax.php","nonce":"bf1c6f3662"};
+//# sourceURL=bb-gm-rl-frontend-script-js-extra
+</script>
+<script id="bb-gm-rl-frontend-script-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-gamification/assets/js/bb-gm-frontend.min.js?ver=2.2.4"></script>
+<script id="guillotine-js-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-templates/bp-nouveau/js/jquery.guillotine.min.js?ver=3.8.3"></script>
+<script async data-wp-strategy="async" fetchpriority="low" id="comment-reply-js" src="https://customerhub.wpvip.com/wp-includes/js/comment-reply.min.js?ver=7.2"></script>
+<script id="heartbeat-js-extra">
+var heartbeatSettings = {"ajaxurl":"/wp-admin/admin-ajax.php"};
+//# sourceURL=heartbeat-js-extra
+</script>
+<script id="heartbeat-js" src="https://customerhub.wpvip.com/wp-includes/js/heartbeat.min.js?ver=7.2"></script>
+<script id="bp-nouveau-codemirror-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/vendor/codemirror.min.js?ver=3.8.3"></script>
+<script id="bp-nouveau-codemirror-css-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/vendor/css.min.js?ver=3.8.3"></script>
+<script id="bp-nouveau-media-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-templates/bp-nouveau/js/buddypress-media.min.js?ver=3.8.3"></script>
+<script id="jquery-ui-menu-js" src="https://customerhub.wpvip.com/wp-includes/js/jquery/ui/menu.min.js?ver=1.14.2"></script>
+<script id="jquery-ui-autocomplete-js" src="https://customerhub.wpvip.com/wp-includes/js/jquery/ui/autocomplete.min.js?ver=1.14.2"></script>
+<script id="bp-nouveau-search-js-extra">
+var BP_SEARCH = {"nonce":"d25d810be8","action":"bp_search_ajax","debug":"1","ajaxurl":"https://customerhub.wpvip.com/wp-admin/admin-ajax.php","loading_msg":"Loading suggestions...","enable_ajax_search":"1","per_page":"5","autocomplete_selector":".header-search-wrap .search-form","form_selector":".widget_search .search-form","forums_autocomplete":""};
+//# sourceURL=bp-nouveau-search-js-extra
+</script>
+<script id="bp-nouveau-search-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-templates/bp-nouveau/js/buddypress-search.min.js?ver=3.8.3"></script>
+<script id="bp-nouveau-moderation-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-templates/bp-nouveau/js/buddypress-moderation.min.js?ver=3.8.3"></script>
+<script id="leadin-script-loader-js-js-extra">
+var leadin_wordpress = {"userRole":"visitor","pageType":"post","leadinPluginVersion":"11.3.85"};
+//# sourceURL=leadin-script-loader-js-js-extra
+</script>
+<script async defer id='hs-script-loader' src="https://js.hs-scripts.com/24337018.js?integration=WordPress&#038;ver=11.3.85"></script>
+<script id="bp-zoom-mask-js-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/assets/js/vendor/jquery.mask.js?ver=5.0.4"></script>
+<script id="bp-zoom-js-js-extra">
+var bp_zoom_vars = {"ajax_url":"https://customerhub.wpvip.com/wp-admin/admin-ajax.php","home_url":"https://customerhub.wpvip.com/lobby/2021/08/05/service-disruption-to-bur-datacenter-2","is_single_meeting":"","is_single_webinar":"","group_id":"","group_meetings_url":"","group_meetings_past_url":"","group_webinars_url":"","group_webinar_past_url":"","meeting_delete_nonce":"524c24ea9b","meeting_confirm_msg":"Are you sure you want to delete this meeting?","webinar_delete_nonce":"d401423a3a","webinar_confirm_msg":"Are you sure you want to delete this webinar?","sync_nonce":"8ecfa3f7f8","user":{"name":"Guest","email":"guest@domain.com"},"scripts":["https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/integrations/zoom/assets/js/zoom-web-sdk/react.production.min.js?ver=6.10.5","https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/integrations/zoom/assets/js/zoom-web-sdk/react-dom.production.min.js?ver=6.10.5","https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/integrations/zoom/assets/js/zoom-web-sdk/redux.min.js?ver=6.10.5","https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/integrations/zoom/assets/js/zoom-web-sdk/redux-thunk.min.js?ver=6.10.5","https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/integrations/zoom/assets/js/zoom-web-sdk/react-redux.min.js?ver=6.10.5","https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/integrations/zoom/assets/js/zoom-web-sdk/lodash.min.js?ver=6.10.5"],"styles":[],"strings":{"day":"day","month":"month","week":"week","browser_load_error":"The meeting could not be loaded in your browser. Please check your connection and try again, or join with the Zoom app.","browser_load_error_no_app":"The meeting could not be loaded in your browser. Please check your connection and try again.","browser_load_error_webinar":"The webinar could not be loaded in your browser. Please check your connection and try again, or join with the Zoom app.","browser_load_error_webinar_no_app":"The webinar could not be loaded in your browser. Please check your connection and try again."},"lang":"en-US","is_zoom_sdk":""};
+//# sourceURL=bp-zoom-js-js-extra
+</script>
+<script id="bp-zoom-js-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/includes/integrations/zoom/assets/js/bp-zoom.min.js?ver=3.4.6"></script>
+<script id="bb-countdown-js-js-extra">
+var bb_countdown_vars = {"daysStr":"Days","hoursStr":"Hours","minutesStr":"Minutes","secondsStr":"Seconds"};
+//# sourceURL=bb-countdown-js-js-extra
+</script>
+<script id="bb-countdown-js-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform-pro/assets/js/bb-countdown.min.js?ver=1.0.1"></script>
+<script id="vip-fix-activity-post-issues-js-extra">
+var VipFixActivityGroupContext = {"group_id":"0","group_name":"","group_avatar":"","is_group":""};
+//# sourceURL=vip-fix-activity-post-issues-js-extra
+</script>
+<script id="vip-fix-activity-post-issues-js" src="https://customerhub.wpvip.com/wp-content/client-mu-plugins/fix-activity-group-context/fix-activity-group-context.js?ver=1.0.0"></script>
+<script id="imagesloaded-js" src="https://customerhub.wpvip.com/wp-includes/js/imagesloaded.min.js?ver=5.0.0"></script>
+<script id="masonry-js" src="https://customerhub.wpvip.com/wp-includes/js/masonry.min.js?ver=4.2.2"></script>
+<script id="boss-menu-js-js" src="https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/js/vendors/menu.js?ver=2.19.0"></script>
+<script id="boss-fitvids-js-js" src="https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/js/vendors/fitvids.js?ver=2.19.0"></script>
+<script id="boss-slick-js-js" src="https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/js/vendors/slick.min.js?ver=2.19.0"></script>
+<script id="boss-panelslider-js-js" src="https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/js/vendors/panelslider.min.js?ver=2.19.0"></script>
+<script id="boss-sticky-js-js" src="https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/js/vendors/sticky-kit.js?ver=2.19.0"></script>
+<script id="boss-jssocials-js-js" src="https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/js/vendors/jssocials.min.js?ver=2.19.0"></script>
+<script id="buddyboss-theme-main-js-js-extra">
+var bs_data = {"jm_ajax":"https://customerhub.wpvip.com/jm-ajax/","ajaxurl":"https://customerhub.wpvip.com/wp-admin/admin-ajax.php","show_notifications":"1","show_messages":"1","facebook_label":"Share on Facebook","twitter_label":"Post on X","more_menu_title":"Menu Items","more_menu_options":"More options","translation":{"comment_posted":"Your comment has been posted.","comment_btn_loading":"Please Wait...","choose_a_file_label":"Choose a file","email_validation":"Please enter a valid email address."},"gamipress_badge_label":"Badge","nonce_list_grid":"51910ef5c2"};
+//# sourceURL=buddyboss-theme-main-js-js-extra
+</script>
+<script id="buddyboss-theme-main-js-js" src="https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/js/main.min.js?ver=2.19.0"></script>
+<script id="boss-validate-js-js" src="https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/js/vendors/validate.min.js?ver=2.19.0"></script>
+<script id="bp-nouveau-magnific-popup-js" src="https://customerhub.wpvip.com/wp-content/plugins/buddyboss-platform/bp-core/js/bb-popup-compat.min.js?ver=3.8.3"></script>
+<script id="select2-js-js" src="https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/js/vendors/select2.full.min.js?ver=2.19.0"></script>
+<script id="progressbar-js-js" src="https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/js/vendors/progressbar.min.js?ver=2.19.0"></script>
+<script id="mousewheel-js-js" src="https://customerhub.wpvip.com/wp-content/themes/buddyboss-theme/assets/js/vendors/mousewheel.min.js?ver=2.19.0"></script>
+<script id="jetpack-stats-js-before">
+_stq = window._stq || [];
+_stq.push([ "view", {"v":"ext","blog":"243155775","post":"15427","tz":"0","srv":"customerhub.wpvip.com","hp":"vip","ac":"35","amp":"0","j":"1:16.5"} ]);
+_stq.push([ "clickTrackerInit", "243155775", "15427" ]);
+//# sourceURL=jetpack-stats-js-before
+</script>
+<script data-wp-strategy="defer" defer fetchpriority="low" id="jetpack-stats-js" src="https://stats.wp.com/e-202652.js"></script>
+<script id="wpvip-community-js-js" src="https://customerhub.wpvip.com/wp-content/themes/wpvip-community/assets/js/build/index.js?ver=ec3c22f0f8d5bf0dcfa1"></script>
+<script id="jetpack_likes_queuehandler-js" src="https://customerhub.wpvip.com/wp-content/mu-host-plugins/jetpack/_inc/build/likes/queuehandler.min.js?ver=16.5"></script>
+<script defer id="akismet-frontend-js" src="https://customerhub.wpvip.com/wp-content/plugins/akismet/_inc/akismet-frontend.js?ver=1785900794"></script>
+<script id="sharing-js-js-extra">
+var sharing_js_options = {"lang":"en","counts":"1","is_stats_active":"1"};
+//# sourceURL=sharing-js-js-extra
+</script>
+<script id="sharing-js-js" src="https://customerhub.wpvip.com/wp-content/mu-host-plugins/jetpack/_inc/build/sharedaddy/sharing.min.js?ver=16.5"></script>
+<script id="sharing-js-js-after">
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "linkedin" ] = "menubar=1,resizable=1,width=580,height=450";
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "x" ] = "menubar=1,resizable=1,width=600,height=350";
+//# sourceURL=sharing-js-js-after
+</script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://customerhub.wpvip.com/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://customerhub.wpvip.com/wp-includes/js/wp-emoji-loader.min.js
+</script>
+	<iframe src='https://widgets.wp.com/likes/master.html?ver=20261224#ver=20261224' scrolling='no' id='likes-master' name='likes-master' style='display:none;'></iframe>
+	<div id='likes-other-gravatars' role="dialog" aria-hidden="true" tabindex="-1"><div class="likes-text"><span>%d</span></div><ul class="wpl-avatars sd-like-gravatars"></ul></div>
+	
+</body>
+</html>

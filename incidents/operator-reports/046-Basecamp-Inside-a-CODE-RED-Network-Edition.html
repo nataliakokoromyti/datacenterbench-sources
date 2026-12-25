@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+<!-- Jetpack Site Verification Tags -->
+<meta name="google-site-verification" content="0DhapiM4O0UOfgAG0h7WKwcen-OnbamAZvubxFltbwE" />
+<meta name="msvalidate.01" content="76FA9A6899F84C58C463EBD43BD0827E" />
+
+	<!-- This site is optimized with the Yoast SEO plugin v20.8 - https://yoast.com/wordpress/plugins/seo/ -->
+	<title>Inside a CODE RED: Network Edition - Signal v. Noise</title>
+	<link rel="canonical" href="https://signalvnoise.com/svn3/inside-a-code-red-network-edition/" />
+	<meta name="twitter:label1" content="Written by" />
+	<meta name="twitter:data1" content="Troy Toman" />
+	<meta name="twitter:label2" content="Est. reading time" />
+	<meta name="twitter:data2" content="13 minutes" />
+
+
+
+
+
+
+
+
+<link rel="alternate" type="application/rss+xml" title="Signal v. Noise &raquo; Feed" href="/svn3/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Signal v. Noise &raquo; Comments Feed" href="/svn3/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Signal v. Noise &raquo; Inside a CODE RED: Network Edition Comments Feed" href="/svn3/inside-a-code-red-network-edition/feed/" />
+<link rel='stylesheet' id='wp-block-library-css' href='/assets/svn3/wp.com/style.min.css' type='text/css' media='all' />
+<style id='wp-block-library-inline-css' type='text/css'>
+.has-text-align-justify{text-align:justify;}
+</style>
+
+<link rel='stylesheet' id='mediaelement-css' href='/assets/svn3/wp.com/mediaelement/mediaelementplayer-legacy.min.css' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-mediaelement-css' href='/assets/svn3/wp.com/mediaelement/wp-mediaelement.min.css' type='text/css' media='all' />
+<link rel='stylesheet' id='classic-theme-styles-css' href='/assets/svn3/wp.com/classic-themes.min.css' type='text/css' media='all' />
+<style id='global-styles-inline-css' type='text/css'>
+body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--duotone--dark-grayscale: url('#wp-duotone-dark-grayscale');--wp--preset--duotone--grayscale: url('#wp-duotone-grayscale');--wp--preset--duotone--purple-yellow: url('#wp-duotone-purple-yellow');--wp--preset--duotone--blue-red: url('#wp-duotone-blue-red');--wp--preset--duotone--midnight: url('#wp-duotone-midnight');--wp--preset--duotone--magenta-yellow: url('#wp-duotone-magenta-yellow');--wp--preset--duotone--purple-green: url('#wp-duotone-purple-green');--wp--preset--duotone--blue-orange: url('#wp-duotone-blue-orange');--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}:where(.is-layout-flex){gap: 0.5em;}body .is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}body .is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}body .is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}body .is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}body .is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}body .is-layout-flex{flex-wrap: wrap;align-items: center;}body .is-layout-flex > *{margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+.wp-block-navigation a:where(:not(.wp-element-button)){color: inherit;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}
+.wp-block-pullquote{font-size: 1.5em;line-height: 1.6;}
+</style>
+<link rel='stylesheet' id='svn-style-css' href='/assets/svn3/style.css' type='text/css' media='all' />
+<style id='svn-style-inline-css' type='text/css'>
+.tags-links { clip: rect(1px, 1px, 1px, 1px); height: 1px; position: absolute; overflow: hidden; width: 1px; }
+</style>
+<link rel='stylesheet' id='jetpack_css-css' href='/assets/svn3/jetpack.css' type='text/css' media='all' />
+<script type='text/javascript' src='/assets/svn3/wp.com/jquery.min.js' id='jquery-core-js'></script>
+<script type='text/javascript' src='/assets/svn3/wp.com/jquery-migrate.min.js' id='jquery-migrate-js'></script>
+<link rel="https://api.w.org/" href="/svn3/wp-json/" /><link rel="alternate" type="application/json" href="/svn3/wp-json/wp/v2/posts/12914" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="/svn3/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="/svn3/wp-includes/wlwmanifest.xml" />
+
+<link rel='shortlink' href='https://wp.me/paCyqq-3mi' />
+<link rel="alternate" type="application/json+oembed" href="/svn3/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsignalvnoise.com%2Fsvn3%2Finside-a-code-red-network-edition%2F" />
+<link rel="alternate" type="text/xml+oembed" href="/svn3/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsignalvnoise.com%2Fsvn3%2Finside-a-code-red-network-edition%2F&#038;format=xml" />
+<script type="text/javascript">/* <![CDATA[ */if(!window["WPAC"])var WPAC={};WPAC._Options={debug:false,selectorCommentForm:"#commentform",selectorCommentsContainer:"#comments,.comments-wrapper",selectorCommentPagingLinks:"#comments [class^='nav-'] a",selectorCommentLinks:"#comments a[href*=\"/comment-page-\"]",selectorRespondContainer:"#respond",selectorErrorContainer:"p:parent",popupCornerRadius:0,popupMarginTop:0,popupWidth:100,popupPadding:20,popupFadeIn:0,popupFadeOut:1200,popupTimeout:3000,popupBackgroundColorLoading:"#F8E71C",popupTextColorLoading:"#000",popupBackgroundColorSuccess:"#5522FA",popupTextColorSuccess:"#fff",popupBackgroundColorError:"#F8E71C",popupTextColorError:"#F00",popupOpacity:90,popupTextAlign:"center",popupTextFontSize:"130%",popupZindex:1000,scrollSpeed:500,autoUpdateIdleTime:0,textPosted:"Comment posted.",textPostedUnapproved:"We need to review your comment first.",textReloadPage:"Reloading page. Please wait&hellip;",textPostComment:"Posting your comment…",textRefreshComments:"Loading comments…",textUnknownError:"Something went wrong.",selectorPostContainer:"",commentPagesUrlRegex:"",asyncLoadTrigger:"DomReady",disableUrlUpdate:false,disableScrollToAnchor:false,disableCache:false,enableByQuery:false,commentsEnabled:false,version:"1.7.4"};WPAC._Callbacks={"beforeSelectElements":function(dom){},"beforeUpdateComments":function(newDom,commentUrl){},"afterUpdateComments":function(newDom,commentUrl){},"beforeSubmitComment":function(){},"afterPostComment":function(commentUrl,unapproved){}};/* ]]> */</script>	<style>img#wpstats{display:none}</style>
+					<style type="text/css">
+				/* If html does not have either class, do not show lazy loaded images. */
+				html:not( .jetpack-lazy-images-js-enabled ):not( .js ) .jetpack-lazy-image {
+					display: none;
+				}
+			</style>
+			<script>
+				document.documentElement.classList.add(
+					'jetpack-lazy-images-js-enabled'
+				);
+			</script>
+		<link rel="preload" as="style" href="/assets/svn3/wp-content/plugins/code-prettify/prettify/prettify.css" />
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Inside a CODE RED: Network Edition" />
+<meta property="og:url" content="https://signalvnoise.com/svn3/inside-a-code-red-network-edition/" />
+<meta property="og:description" content="I wanted to follow up to Jeremy&#8217;s post about our recent outages with a deeper, more personal look behind the scenes. We call our major incident response efforts &#8220;CODE REDs&#8221; to sig…" />
+<meta property="article:published_time" content="2020-09-04T21:11:11+00:00" />
+<meta property="article:modified_time" content="2020-09-04T23:49:42+00:00" />
+<meta property="og:site_name" content="Signal v. Noise" />
+<meta property="og:image" content="/assets/svn3/images/2019/01/cropped-svn-icon.gif" />
+<meta property="og:image:width" content="512" />
+<meta property="og:image:height" content="512" />
+<meta property="og:image:alt" content="" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:site" content="@37svn" />
+<meta name="twitter:text:title" content="Inside a CODE RED: Network Edition" />
+<meta name="twitter:image" content="/assets/svn3/images/2019/01/cropped-svn-icon.gif" />
+<meta name="twitter:card" content="summary" />
+
+<!-- End Jetpack Open Graph Tags -->
+<link rel="icon" href="/assets/svn3/images/2019/01/cropped-svn-icon.gif" sizes="32x32" />
+<link rel="icon" href="/assets/svn3/images/2019/01/cropped-svn-icon.gif" sizes="192x192" />
+<link rel="apple-touch-icon" href="/assets/svn3/images/2019/01/cropped-svn-icon.gif" />
+<meta name="msapplication-TileImage" content="/assets/svn3/images/2019/01/cropped-svn-icon.gif" />
+
+	<script defer data-domain="signalvnoise.com" src="https://plausible.io/js/plausible.js"></script>
+</head>
+
+<body class="post-template-default single single-post postid-12914 single-format-standard tags-hidden">
+<div id="page" class="site">
+	<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+
+	<header id="masthead" class="site-header">
+
+
+			<nav id="site-navigation" class="main-navigation
+						">
+				<div class="main-navigation__group">
+					<a class="main-navigation__icon" href="/svn3/" rel="home">Signal v. Noise</a>
+				</div>
+			</nav>
+
+
+
+	</header><!-- #masthead -->
+
+	<main id="content" class="site-content">
+
+
+
+
+<article class="entry
+entry--perma grid grid--centered" id="post-12914" class="post-12914 post type-post status-publish format-standard hentry category-uncategorized">
+
+	<header class="entry-header
+	entry-header--perma	 grid__item grid__item--large">
+
+		<h1 class="entry-title entry-title--perma centered push--bottom">Inside a CODE RED: Network Edition</h1>
+					<div class="entry-meta">
+				<div class="entry-meta__avatars">
+					<img alt src="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=60&#038;d=retro&#038;r=pg" class="avatar avatar-60 photo jetpack-lazy-image" height="60" width="60" decoding="async" data-lazy-srcset="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=120&#038;d=retro&#038;r=pg 2x" data-lazy-src="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=60&amp;is-pending-load=1#038;d=retro&#038;r=pg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><noscript><img data-lazy-fallback="1" alt='' src='https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=60&#038;d=retro&#038;r=pg' srcset='https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=120&#038;d=retro&#038;r=pg 2x' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async' /></noscript>				</div>
+				<div class="entry-meta__text">
+					<span class="byline"><a href="/svn3/author/troy/" title="Posts by Troy Toman" class="author url fn" rel="author">Troy Toman</a></span> <span aria-hidden="true">/</span> <span class="posted-on"><span class="screen-reader-text">posted on </span> <time class="entry-date published updated" datetime="2020-09-04T16:11:11-05:00">September 4, 2020</time></span> <span aria-hidden="true">/</span> <span class="comments-link"><a href="/svn3/inside-a-code-red-network-edition/#comments">14 Comments<span class="screen-reader-text"> on Inside a CODE RED: Network Edition</span></a></span>				</div>
+			</div><!-- .entry-meta -->
+
+
+	</header><!-- .entry-header -->
+
+	<div class="entry-content grid__item grid__item--max grid grid--centered">
+
+<p>I wanted to follow up to Jeremy&#8217;s post about <a href="/svn3/three-basecamp-outages-one-week-what-happened/">our recent outages</a> with a deeper, more personal look behind the scenes. We call our major incident response efforts &#8220;CODE REDs&#8221; to signify that it is an all-hands-on-deck event and this definitely qualified. I want to go beyond the summary and help you see how an event like this unfolds over time. This post is meant for both people who want a deeper, technical understanding of the outage, as well as some insight into the human side of incident management at Basecamp.</p>
+
+
+
+<span id="more-12914"></span>
+
+
+
+<h2 class="wp-block-heading"><strong>The Prologue</strong></h2>
+
+
+
+<p>The seeds of our issues this week started a few months ago. Two unrelated events started the ball rolling. The first event was a change in our networking providers. We have redundant metro links between our primary datacenter in Ashburn, VA and our other DC in Chicago, IL. Our prior vendor had been acquired and the new owner wanted us to change our service over to their standard offering. We used this opportunity to resurvey the market and decided to make a change. We ran the new provider alongside the other for several weeks. Then, we switched over entirely in late June.</p>
+
+
+
+<p>The second event occurred around this same time when a security researcher notified us of a vulnerability. We quickly found a workaround for the issue by setting rules on our load balancers. These customizations felt sub-optimal and somewhat brittle. With some further digging, we discovered a new version of load balancer firmware that had specific support for eliminating the vulnerability and we decided to do a firmware upgrade. We first upgraded our Chicago site and ran the new version for a few weeks. After seeing no issues, we updated our Ashburn site one month ago. We validated the vulnerability was fixed and things looked good.</p>
+
+
+
+<h2 class="wp-block-heading">Incident #1</h2>
+
+
+
+<p>Our first incident began on Friday, August 28th at 11:59AM CDT. We received a flood of alerts from from PagerDuty, Nagios and Prometheus. The Ops team quickly convened on our coordination call line. Monitoring showed we lost our newer metro link for about 20-30 seconds. Slow BC3 response times continued despite the return of the network. We then noticed chats and pings were not working at all. Chat reconnections were overloading our network and slowing all of BC3. Since the problem was clearly related to chat, we restarted the Cable service. This didn&#8217;t resolve the connection issues. We then opted to turn chat off at the load balancer layer. Our goal was to make sure the rest of BC3 stabilized. The other services did settle as hoped. We restarted Cable again with no effect. Finally, as the noise died down, we noticed a stubborn alert for a single Redis DB instance.</p>
+
+
+
+<p>Initially, we overlooked this warning because the DB was not down. We probed it from the command line and it still responded. We kept looking and finally discovered replication errors on a standby server and saw the replica was stuck in a resynchronization loop. The loop kept stealing resources and slowing the primary node. Redis wasn&#8217;t down but it was so that slow that it was only responding to monitoring checks. We restarted Redis on the replica and saw immediate improvement. BC3 soon returned to normal. Our issue was not a novel Redis problem but it was new to us. You can find much more detail&nbsp;<a href="https://dev.to/setevoy/redis-psync-scheduled-to-be-closed-asap-for-overcoming-of-output-buffer-limits-and-the-client-output-buffer-limit-6on">here</a>.</p>
+
+
+
+<h2 class="wp-block-heading">The Postmortem</h2>
+
+
+
+<p>The big question lingering afterward was &#8220;how can a 30 second loss of connectivity on a single redundant networking link take down BC3?&#8221; It was clear that the replication problem caused the pain. But, it seemed out of character that dropping one of two links would trigger this kind of Redis failure. As we went through logs following the incident, we were able to see that BOTH of our metro links had dropped for short periods. We reached out to our providers in search of an explanation. Early feedback pointed to some sub-optimal BGP configuration settings. But, this didn&#8217;t fully explain the loss of both circuits. We kept digging.</p>
+
+
+
+<p>This seems as good a time as any for the confessional part of the story. Public postmortems can be challenging because not all of the explanations look great for people involved. Sometimes, human error contributes to service outages. In this case, my own errors in judgement and lack of focus came into play. You may recall we tripped across a known Redis issue with documented workaround. I created a todo for us to make those configuration changes to our Redis servers. The incident happened on a Friday when all but 2 Ops team members where off for the day. Mondays are always a busy, kick-off-the-week kind of day and I was also when I started my oncall rotation. I failed to make sure that config change was clearly assigned or finished with the sense of urgency it deserved. I&#8217;ve done this for long enough to know better. But, I missed it. As an Ops lead and active member of the team, every outage hurts. But this one is on me and it hurts even more so.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading">Incident #2</h2>
+
+
+
+<p>At 9:39AM on Tuesday, 9/01, the unimaginable happened. Clearly, it isn&#8217;t unimaginable and a repeat now seems inevitable. But, this was not our mindset on Tuesday morning. Both metro links dropped for about 30 seconds and Friday began to repeat itself. We can&#8217;t know if the Redis config changes would have saved us because they had not been made (you can be sure they are done now!). We recognized the problem immediately and sprang into action. We restarted the Redis replica and the Cable service. It looked like things were returning to normal 5 minutes after the network flap. Unfortunately, our quick response during peak load on a Tuesday had unintended consequences. We saw a &#8220;thundering herd&#8221; of chat reconnects hit our Ashburn DC and the load balancers couldn&#8217;t handle the volume. Our primary load balancer locked up under the load and the secondary tried to take over. The failover didn&#8217;t register with the downstream hosts in the DC and we were down in our primary DC. This meant BC3, BC2, basecamp.com, Launchpad and&nbsp; supporting services were all inaccessible. We attempted to turn off network connections into Ashburn but our chat ops server was impacted and we have to manually reconfigure the routers to disable anycast. The problem of peak traffic on Tuesday is much different than managing problems on a Friday.</p>
+
+
+
+<p>We begin moving all of our services to our secondary DC in Chicago. We move BC3 completely. While preparing to move BC2 and Launchpad, we apply the manual router changes and the network in Ashburn settles. We decide to stop all service movement focus on stability for the rest of the day. That night after traffic dies down, we move all of our services back to their normal operating locations.</p>
+
+
+
+<p>One new piece of the puzzle drops into place. The second round of network drops allowed our providers to watch in real time as events unfolded. We learn that both of our metro links share a physical path in Pennsylvania, which was affected by a fiber cut. A single fiber cut in the middle of Pennsylvania could still hit us unexpectedly. This was a surprise to us as it was to our providers. At least we could now make concrete plans to remove this new problem from our environment.</p>
+
+
+
+<h2 class="wp-block-heading">Incident #3</h2>
+
+
+
+<p>We rotate oncall shifts across the Ops team. As 2020 would have it, this was my week. After a late night of maintenances, I hoped for a slow Wednesday morning. At 6:55AM CDT on 9/2, PagerDuty informed me of a different plan. Things were returning to normal by the time I got setup. We could see our primary load balancer had crashed and failed over to the secondary unit. This caused about 2 minutes of downtime across most of our Basecamp services. Thankfully, the failover went smoothly. We immediately ship the core dump file to our load balancer vendor and start combing logs for signs of unusual traffic. This felt the same as Incident #2 but the metrics were all different. While there had been a rise in CPU on the load balancers, it was no where near the 100% utilization of the day before. We wondered about Cable traffic &#8211; mostly because of the recent issues. There was no sign of a network flap. We looked for evidence of a bad load balancer device or other network problem. Nothing stood out.</p>
+
+
+
+<p>At 10:49AM, PagerDuty reared again. We suffered a second load balancer failover. Now we are back at peak traffic and the ARP synchronization on downstream devices fails. We are hard down for all of our Ashburn-based services. We decide to disable anycast for BC3 in Ashburn and run only from Chicago. This is again a manual change that is hampered by high load but it does stabilize the our services. We send the new core file off to our vendor and start parallel work streams to get us to some place of comfort.</p>
+
+
+
+<p>These separate threads spawn immediately. I stay in the middle of coordinating between them while updating the rest of the company on status. Ideas come from all directions and we quickly prioritize efforts across the Ops team. We escalate crash analysis with our load balancer vendor. We consider moving everything to out of Ashburn. We expedite orders for upgraded load balancers. We prep our onsite remote hands team for action. We start spinning up virtual load balancers in AWS. We dig through logs and problem reports looking for any sign of a smoking gun. Nothing emerges &#8230; for hours.</p>
+
+
+
+<p>Getting through the &#8220;waiting place&#8221; is hard. On the one hand, systems were pretty stable. On the other hand, we had been hit hard with outages for multiple days and our confidence was wrecked. There is a huge bias to want to &#8220;do something&#8221; in these moments. There was a strong pull to move out of Ashburn to Chicago. Yet, we have the same load balancers with the same firmware in Chicago. While Chicago has been stable, what if&nbsp; it is only because it hasn&#8217;t seen the same load? We could put new load balancers in the cloud! We&#8217;ve never done that before and while we know what problem that might fix &#8211; what other problems might it create? We wanted to move the BC3 backend to Chicago &#8211; but this process guaranteed a few of minutes of customer disruption when everyone was on shaky ground. We call our load balancer vendor every hour asking for answers.&nbsp; Our supplier tells us we won&#8217;t get new gear for a week. Everything feels like a growing list of bad options. Ultimately, we opt to prioritize customer stability. We prepare lots of contingencies and rules for when to invoke them. Mostly, we wait. It seemed like days.</p>
+
+
+
+<p>By now, you know that our load balancer vendor confirms a bug in our firmware. There is workaround that we can apply through a standard maintenance process. This unleashes a wave conflicted feelings. I feel huge relief that we have a conclusive explanation that doesn&#8217;t require days of nursing our systems alongside massive frustration over a firmware bug that shows up twice in one day after weeks running smoothly. We set the emotions aside and plan out the remaining tasks. Our services remain stable during the day. That evening, we apply all our changes and move everything back to its normal operating mode. After some prodding, our supplier manages to air ships our new load balancers to Ashburn. Movement feels good. The waiting&nbsp;<em>is</em>&nbsp;the hardest part.</p>
+
+
+
+<h2 class="wp-block-heading">The Aftermath</h2>
+
+
+
+<p>TL;DR: Multiple problems can chain into several painful, embarrassing incidents in a matter of days. I use those words to truly express how this feels. These events are now understandable and explainable. Some aspects were arguably outside of our control. I still feel pain and embarrassment. But we move forward. As I write this, the workarounds appear to be working as expected. Our new load balancers are being racked in Ashburn. We proved our primary metro can go down without issues since the vendor had a maintenance on their problematic fiber just last night. We are prepping tools and processes for handling new operations. Hopefully, we are on a path to regain your trust.</p>
+
+
+
+<p>We have learned a great deal and have much work ahead of us. A couple of things stand out. While we have planned redundancy into our deployments and improved our live testing over the past year, we haven&#8217;t done enough and have a false sense of security around that &#8211; particularly when running at peak loads. We are going to get much more confidence in our failover systems and start proving them in production at peak load. We have some known disruptive failover processes that we hope to never use and will not run during the middle of your day. But, shifting load across DCs or moving between redundant networking links should happen without issue. If that doesn&#8217;t work, I would rather know in a controlled environment with a full team at the ready. We also need to raise our sense of urgency for rapid follow up on outage issues. That doesn&#8217;t mean we just add them to our list. We need to clear room for post-incident action explicitly. I will clarify the priorities and and explicitly push out other work.</p>
+
+
+
+<p>I could go on about our short comings. However, I want to take time to highlight what went right. First off, my colleagues at Basecamp are truly amazing. The entire company felt tremendous pressure from this series of events. But, no one cracked. Calmness is my strongest recollection from all of the long calls and discussions. There were plenty piercing questions and uncomfortable discussions, don&#8217;t get me wrong. The mood, however, remained a focused, respectful search for the best path forward. This is the benefit of working with exceptional people in an exceptional culture. Our redundancy setup did not prevent these outages. It did give us lots of room to maneuver. Multiple DCs, a cloud presence and networking options allowed us to use and explore lots of recovery options in a scenario we had not seen before. You might have noticed that HEY was not impacted this week. If you thought that is because it runs in the cloud, you are not entirely correct. Our outbound mail servers run in our DCs. So no mail actually sends from the cloud. Our redundant infrastructure isolated HEY from any of these Basecamp problems. We will keep adapting and working to improve our infrastructure. There are more gaps than I would like. But, we have a strong base.</p>
+
+
+
+<p>If you&#8217;ve stuck around to the end, you are likely a longtime Basecamp customer or perhaps a fellow traveller in the operations realm. For our customers, I just want to say again how sorry I am that we were not able to provide the level of service you expect and deserve. I remain committed to making sure we get back to the standard we uphold. For fellow ops travelers, you should know that others struggle with the challenges of keeping complex systems stable and wrestling with feelings of failure and frustration. When I said there was no blaming going on during the incident, that isn&#8217;t entirely true. There was a pretty serious self-blame storm going on in my head. I don&#8217;t write this level of personal detail as an excuse or to ask for sympathy. Instead, I want people to understand that humans run Internet services. If you happen to be in that business, know that we have all been there. I have developed a lot of tools to help manage my own mental health while working through service disruptions. I could probably write an entire post on that topic. In the meantime, I want to make it clear that I am available to listen and help anyone in the business that struggles with this. We all get better by being open and transparent about how this works.</p>
+	</div><!-- .entry-content -->
+
+</article><!-- .entry -->
+
+
+<div class="grid grid--centered centered push_quadruple--top push_double--bottom">
+	<a href="#" class="comments-toggle button grid__item grid__item--medium centered">Show comments</a>
+</div>
+
+<div id="comments" class="comments-area grid grid--centered">
+
+			<h2 class="comments-title grid__item grid__item--medium">
+			14 thoughts on &ldquo;<span>Inside a CODE RED: Network Edition</span>&rdquo;		</h2><!-- .comments-title -->
+
+
+		<ol class="comment-list grid__item grid__item--medium">
+					<li id="comment-31640" class="comment even thread-even depth-1 parent">
+			<article id="div-comment-31640" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt src="https://secure.gravatar.com/avatar/fc544457bb8bca50e1433b2d2f5366d0?s=50&#038;d=retro&#038;r=pg" class="avatar avatar-50 photo jetpack-lazy-image" height="50" width="50" decoding="async" data-lazy-srcset="https://secure.gravatar.com/avatar/fc544457bb8bca50e1433b2d2f5366d0?s=100&#038;d=retro&#038;r=pg 2x" data-lazy-src="https://secure.gravatar.com/avatar/fc544457bb8bca50e1433b2d2f5366d0?s=50&amp;is-pending-load=1#038;d=retro&#038;r=pg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><noscript><img data-lazy-fallback="1" alt='' src='https://secure.gravatar.com/avatar/fc544457bb8bca50e1433b2d2f5366d0?s=50&#038;d=retro&#038;r=pg' srcset='https://secure.gravatar.com/avatar/fc544457bb8bca50e1433b2d2f5366d0?s=100&#038;d=retro&#038;r=pg 2x' class='avatar avatar-50 photo' height='50' width='50' loading='lazy' decoding='async' /></noscript>						<b class="fn">Muhaymin</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/svn3/inside-a-code-red-network-edition/#comment-31640"><time datetime="2020-09-04T17:17:36-05:00">September 4, 2020 at 5:17 pm</time></a>					</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Awesome Writeup. Reading this just triggers the importance of Disaster Recovery which we fail to implement trusting all those Single Point of Failures.</p>
+<p>Reading about Basecamp culture, pretty sure you’ll have few days off to relax after this learning experience</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+		<ol class="children">
+		<li id="comment-31687" class="comment byuser comment-author-troy bypostauthor odd alt depth-2">
+			<article id="div-comment-31687" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt src="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=50&#038;d=retro&#038;r=pg" class="avatar avatar-50 photo jetpack-lazy-image" height="50" width="50" decoding="async" data-lazy-srcset="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=100&#038;d=retro&#038;r=pg 2x" data-lazy-src="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=50&amp;is-pending-load=1#038;d=retro&#038;r=pg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><noscript><img data-lazy-fallback="1" alt='' src='https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=50&#038;d=retro&#038;r=pg' srcset='https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=100&#038;d=retro&#038;r=pg 2x' class='avatar avatar-50 photo' height='50' width='50' loading='lazy' decoding='async' /></noscript>						<b class="fn">Troy Toman</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/svn3/inside-a-code-red-network-edition/#comment-31687"><time datetime="2020-09-09T15:25:28-05:00">September 9, 2020 at 3:25 pm</time></a>					</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Thankfully I did get a nice long weekend for the US holiday. There is always more work ahead but taking a break was welcome and necessary.</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+		</li><!-- #comment-## -->
+</ol><!-- .children -->
+</li><!-- #comment-## -->
+		<li id="comment-31644" class="comment even thread-odd thread-alt depth-1 parent">
+			<article id="div-comment-31644" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt src="https://secure.gravatar.com/avatar/90664c88b11ad042a375f147ee8b3a3f?s=50&#038;d=retro&#038;r=pg" class="avatar avatar-50 photo jetpack-lazy-image" height="50" width="50" decoding="async" data-lazy-srcset="https://secure.gravatar.com/avatar/90664c88b11ad042a375f147ee8b3a3f?s=100&#038;d=retro&#038;r=pg 2x" data-lazy-src="https://secure.gravatar.com/avatar/90664c88b11ad042a375f147ee8b3a3f?s=50&amp;is-pending-load=1#038;d=retro&#038;r=pg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><noscript><img data-lazy-fallback="1" alt='' src='https://secure.gravatar.com/avatar/90664c88b11ad042a375f147ee8b3a3f?s=50&#038;d=retro&#038;r=pg' srcset='https://secure.gravatar.com/avatar/90664c88b11ad042a375f147ee8b3a3f?s=100&#038;d=retro&#038;r=pg 2x' class='avatar avatar-50 photo' height='50' width='50' loading='lazy' decoding='async' /></noscript>						<b class="fn">Lloyd</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/svn3/inside-a-code-red-network-edition/#comment-31644"><time datetime="2020-09-05T01:38:31-05:00">September 5, 2020 at 1:38 am</time></a>					</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Love your write up. So brave. Inspiring to all of us and provides a fantastic example of what to do when things go bad. Thank you.</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+		<ol class="children">
+		<li id="comment-31686" class="comment byuser comment-author-troy bypostauthor odd alt depth-2">
+			<article id="div-comment-31686" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt src="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=50&#038;d=retro&#038;r=pg" class="avatar avatar-50 photo jetpack-lazy-image" height="50" width="50" decoding="async" data-lazy-srcset="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=100&#038;d=retro&#038;r=pg 2x" data-lazy-src="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=50&amp;is-pending-load=1#038;d=retro&#038;r=pg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><noscript><img data-lazy-fallback="1" alt='' src='https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=50&#038;d=retro&#038;r=pg' srcset='https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=100&#038;d=retro&#038;r=pg 2x' class='avatar avatar-50 photo' height='50' width='50' loading='lazy' decoding='async' /></noscript>						<b class="fn">Troy Toman</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/svn3/inside-a-code-red-network-edition/#comment-31686"><time datetime="2020-09-09T15:23:45-05:00">September 9, 2020 at 3:23 pm</time></a>					</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Thanks for the feedback and your support!</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+		</li><!-- #comment-## -->
+</ol><!-- .children -->
+</li><!-- #comment-## -->
+		<li id="comment-31648" class="comment even thread-even depth-1 parent">
+			<article id="div-comment-31648" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt src="https://secure.gravatar.com/avatar/fa598a2dbcae7fc9e8e6ac2b1f218c74?s=50&#038;d=retro&#038;r=pg" class="avatar avatar-50 photo jetpack-lazy-image" height="50" width="50" decoding="async" data-lazy-srcset="https://secure.gravatar.com/avatar/fa598a2dbcae7fc9e8e6ac2b1f218c74?s=100&#038;d=retro&#038;r=pg 2x" data-lazy-src="https://secure.gravatar.com/avatar/fa598a2dbcae7fc9e8e6ac2b1f218c74?s=50&amp;is-pending-load=1#038;d=retro&#038;r=pg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><noscript><img data-lazy-fallback="1" alt='' src='https://secure.gravatar.com/avatar/fa598a2dbcae7fc9e8e6ac2b1f218c74?s=50&#038;d=retro&#038;r=pg' srcset='https://secure.gravatar.com/avatar/fa598a2dbcae7fc9e8e6ac2b1f218c74?s=100&#038;d=retro&#038;r=pg 2x' class='avatar avatar-50 photo' height='50' width='50' loading='lazy' decoding='async' /></noscript>						<b class="fn">Bob Monsour</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/svn3/inside-a-code-red-network-edition/#comment-31648"><time datetime="2020-09-05T14:21:27-05:00">September 5, 2020 at 2:21 pm</time></a>					</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Your transparency, and that of the company, is to be applauded. This must have been very difficult to write. But I would hope at the same time is served to clarify your thinking around what transpired.</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+		<ol class="children">
+		<li id="comment-31685" class="comment byuser comment-author-troy bypostauthor odd alt depth-2">
+			<article id="div-comment-31685" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt src="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=50&#038;d=retro&#038;r=pg" class="avatar avatar-50 photo jetpack-lazy-image" height="50" width="50" decoding="async" data-lazy-srcset="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=100&#038;d=retro&#038;r=pg 2x" data-lazy-src="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=50&amp;is-pending-load=1#038;d=retro&#038;r=pg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><noscript><img data-lazy-fallback="1" alt='' src='https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=50&#038;d=retro&#038;r=pg' srcset='https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=100&#038;d=retro&#038;r=pg 2x' class='avatar avatar-50 photo' height='50' width='50' loading='lazy' decoding='async' /></noscript>						<b class="fn">Troy Toman</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/svn3/inside-a-code-red-network-edition/#comment-31685"><time datetime="2020-09-09T15:22:35-05:00">September 9, 2020 at 3:22 pm</time></a>					</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>We usually write up postmortems after any kind of incident. That process is always helpful. Writing one up with this level of detail and including the unfolding story was even more so.</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+		</li><!-- #comment-## -->
+</ol><!-- .children -->
+</li><!-- #comment-## -->
+		<li id="comment-31657" class="comment even thread-odd thread-alt depth-1 parent">
+			<article id="div-comment-31657" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt src="https://secure.gravatar.com/avatar/1914be0eb7a40342fd3a38b69159b3ae?s=50&#038;d=retro&#038;r=pg" class="avatar avatar-50 photo jetpack-lazy-image" height="50" width="50" decoding="async" data-lazy-srcset="https://secure.gravatar.com/avatar/1914be0eb7a40342fd3a38b69159b3ae?s=100&#038;d=retro&#038;r=pg 2x" data-lazy-src="https://secure.gravatar.com/avatar/1914be0eb7a40342fd3a38b69159b3ae?s=50&amp;is-pending-load=1#038;d=retro&#038;r=pg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><noscript><img data-lazy-fallback="1" alt='' src='https://secure.gravatar.com/avatar/1914be0eb7a40342fd3a38b69159b3ae?s=50&#038;d=retro&#038;r=pg' srcset='https://secure.gravatar.com/avatar/1914be0eb7a40342fd3a38b69159b3ae?s=100&#038;d=retro&#038;r=pg 2x' class='avatar avatar-50 photo' height='50' width='50' loading='lazy' decoding='async' /></noscript>						<b class="fn">Moisés</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/svn3/inside-a-code-red-network-edition/#comment-31657"><time datetime="2020-09-06T10:59:56-05:00">September 6, 2020 at 10:59 am</time></a>					</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Hi Troy, </p>
+<p>On your article your talk about different tools you&#8217;ve developed to manage your mental health. </p>
+<p>I&#8217;m very interesting on all those tools or mechanisms. I&#8217;ve been on support duty during last 5 years and it really affected my mental health, would like to know how you manage those situations with those tools.</p>
+<p>Any plans on writing about that ?</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+		<ol class="children">
+		<li id="comment-31682" class="comment odd alt depth-2">
+			<article id="div-comment-31682" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt src="https://secure.gravatar.com/avatar/466b475831f0564ae9663553a2536eb4?s=50&#038;d=retro&#038;r=pg" class="avatar avatar-50 photo jetpack-lazy-image" height="50" width="50" decoding="async" data-lazy-srcset="https://secure.gravatar.com/avatar/466b475831f0564ae9663553a2536eb4?s=100&#038;d=retro&#038;r=pg 2x" data-lazy-src="https://secure.gravatar.com/avatar/466b475831f0564ae9663553a2536eb4?s=50&amp;is-pending-load=1#038;d=retro&#038;r=pg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><noscript><img data-lazy-fallback="1" alt='' src='https://secure.gravatar.com/avatar/466b475831f0564ae9663553a2536eb4?s=50&#038;d=retro&#038;r=pg' srcset='https://secure.gravatar.com/avatar/466b475831f0564ae9663553a2536eb4?s=100&#038;d=retro&#038;r=pg 2x' class='avatar avatar-50 photo' height='50' width='50' loading='lazy' decoding='async' /></noscript>						<b class="fn">Bjorn Kelsen</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/svn3/inside-a-code-red-network-edition/#comment-31682"><time datetime="2020-09-09T15:03:53-05:00">September 9, 2020 at 3:03 pm</time></a>					</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>I second that 🙂</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+		</li><!-- #comment-## -->
+		<li id="comment-31683" class="comment byuser comment-author-troy bypostauthor even depth-2">
+			<article id="div-comment-31683" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt src="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=50&#038;d=retro&#038;r=pg" class="avatar avatar-50 photo jetpack-lazy-image" height="50" width="50" decoding="async" data-lazy-srcset="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=100&#038;d=retro&#038;r=pg 2x" data-lazy-src="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=50&amp;is-pending-load=1#038;d=retro&#038;r=pg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><noscript><img data-lazy-fallback="1" alt='' src='https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=50&#038;d=retro&#038;r=pg' srcset='https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=100&#038;d=retro&#038;r=pg 2x' class='avatar avatar-50 photo' height='50' width='50' loading='lazy' decoding='async' /></noscript>						<b class="fn">Troy Toman</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/svn3/inside-a-code-red-network-edition/#comment-31683"><time datetime="2020-09-09T15:14:51-05:00">September 9, 2020 at 3:14 pm</time></a>					</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Thank you. This is great feedback and I&#8217;ve heard from others as well. You can expect I&#8217;ll have more to say about tools and techniques that I have found helpful. Stay tuned.</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+		</li><!-- #comment-## -->
+		<li id="comment-31690" class="comment odd alt depth-2">
+			<article id="div-comment-31690" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt src="https://secure.gravatar.com/avatar/081c70e2fd8ac4e30e36582977e6827b?s=50&#038;d=retro&#038;r=pg" class="avatar avatar-50 photo jetpack-lazy-image" height="50" width="50" decoding="async" data-lazy-srcset="https://secure.gravatar.com/avatar/081c70e2fd8ac4e30e36582977e6827b?s=100&#038;d=retro&#038;r=pg 2x" data-lazy-src="https://secure.gravatar.com/avatar/081c70e2fd8ac4e30e36582977e6827b?s=50&amp;is-pending-load=1#038;d=retro&#038;r=pg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><noscript><img data-lazy-fallback="1" alt='' src='https://secure.gravatar.com/avatar/081c70e2fd8ac4e30e36582977e6827b?s=50&#038;d=retro&#038;r=pg' srcset='https://secure.gravatar.com/avatar/081c70e2fd8ac4e30e36582977e6827b?s=100&#038;d=retro&#038;r=pg 2x' class='avatar avatar-50 photo' height='50' width='50' loading='lazy' decoding='async' /></noscript>						<b class="fn">Rob Alley</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/svn3/inside-a-code-red-network-edition/#comment-31690"><time datetime="2020-09-10T07:05:47-05:00">September 10, 2020 at 7:05 am</time></a>					</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>I&#8217;ll third that! I&#8217;m the founding director of The Art for Life&#8217;s Sake program in The Honors College at The University of Alabama. I&#8217;ve used Basecamp for four years now (on a very generous academic license, btw), and have loved it every step of the way. (I&#8217;m also, personally, a new Hey user.) I applaud your transparency and willingness to show vulnerability. This sort of thing is what&#8217;s attracted me to the Basecamp products. I&#8217;m specifically interested in hearing about your mental health tools because I teach 18-22 year-olds in an interdisciplinary college. We use tech as a means to mindfulness (I have them research Yuval Noah Harari and Tristan Harris / Center for Humane Tech in particular), and I have a lot of computer engineer students who are missing the ethical / humane elements of an education in their primary studies. So, hearing your specific skills and methods in this arena would be incredibly helpful. Thanks!</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+		</li><!-- #comment-## -->
+</ol><!-- .children -->
+</li><!-- #comment-## -->
+		<li id="comment-31680" class="comment even thread-even depth-1 parent">
+			<article id="div-comment-31680" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt src="https://secure.gravatar.com/avatar/657a058c263f5758e4c160965ade6919?s=50&#038;d=retro&#038;r=pg" class="avatar avatar-50 photo jetpack-lazy-image" height="50" width="50" decoding="async" data-lazy-srcset="https://secure.gravatar.com/avatar/657a058c263f5758e4c160965ade6919?s=100&#038;d=retro&#038;r=pg 2x" data-lazy-src="https://secure.gravatar.com/avatar/657a058c263f5758e4c160965ade6919?s=50&amp;is-pending-load=1#038;d=retro&#038;r=pg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><noscript><img data-lazy-fallback="1" alt='' src='https://secure.gravatar.com/avatar/657a058c263f5758e4c160965ade6919?s=50&#038;d=retro&#038;r=pg' srcset='https://secure.gravatar.com/avatar/657a058c263f5758e4c160965ade6919?s=100&#038;d=retro&#038;r=pg 2x' class='avatar avatar-50 photo' height='50' width='50' loading='lazy' decoding='async' /></noscript>						<b class="fn">Kirsten McMurray</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/svn3/inside-a-code-red-network-edition/#comment-31680"><time datetime="2020-09-09T13:25:13-05:00">September 9, 2020 at 1:25 pm</time></a>					</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Troy &#8211; it&#8217;s very big of you and the company to share these details. This type of vulnerable honesty makes me respect and admire the company even more. Y&#8217;all are wonderful! (Yep, I&#8217;m Texan too. And Hey is incredible!)</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+		<ol class="children">
+		<li id="comment-31684" class="comment byuser comment-author-troy bypostauthor odd alt depth-2">
+			<article id="div-comment-31684" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt src="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=50&#038;d=retro&#038;r=pg" class="avatar avatar-50 photo jetpack-lazy-image" height="50" width="50" decoding="async" data-lazy-srcset="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=100&#038;d=retro&#038;r=pg 2x" data-lazy-src="https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=50&amp;is-pending-load=1#038;d=retro&#038;r=pg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><noscript><img data-lazy-fallback="1" alt='' src='https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=50&#038;d=retro&#038;r=pg' srcset='https://secure.gravatar.com/avatar/e999e4bcf8210bb1e9f461b45fdc22cd?s=100&#038;d=retro&#038;r=pg 2x' class='avatar avatar-50 photo' height='50' width='50' loading='lazy' decoding='async' /></noscript>						<b class="fn">Troy Toman</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/svn3/inside-a-code-red-network-edition/#comment-31684"><time datetime="2020-09-09T15:16:04-05:00">September 9, 2020 at 3:16 pm</time></a>					</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Thank you! Glad to hear you are enjoying HEY!</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+		</li><!-- #comment-## -->
+</ol><!-- .children -->
+</li><!-- #comment-## -->
+		<li id="comment-31688" class="comment even thread-odd thread-alt depth-1">
+			<article id="div-comment-31688" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt src="https://secure.gravatar.com/avatar/eb3859e90d1b02a0e8b02d140e055860?s=50&#038;d=retro&#038;r=pg" class="avatar avatar-50 photo jetpack-lazy-image" height="50" width="50" decoding="async" data-lazy-srcset="https://secure.gravatar.com/avatar/eb3859e90d1b02a0e8b02d140e055860?s=100&#038;d=retro&#038;r=pg 2x" data-lazy-src="https://secure.gravatar.com/avatar/eb3859e90d1b02a0e8b02d140e055860?s=50&amp;is-pending-load=1#038;d=retro&#038;r=pg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><noscript><img data-lazy-fallback="1" alt='' src='https://secure.gravatar.com/avatar/eb3859e90d1b02a0e8b02d140e055860?s=50&#038;d=retro&#038;r=pg' srcset='https://secure.gravatar.com/avatar/eb3859e90d1b02a0e8b02d140e055860?s=100&#038;d=retro&#038;r=pg 2x' class='avatar avatar-50 photo' height='50' width='50' loading='lazy' decoding='async' /></noscript>						<b class="fn">Chris Durheim</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/svn3/inside-a-code-red-network-edition/#comment-31688"><time datetime="2020-09-09T22:49:06-05:00">September 9, 2020 at 10:49 pm</time></a>					</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Thank you so much for opening up and sharing this, Troy. It takes vulnerability and humility to put it all out there, but if we&#8217;re honest, we&#8217;ve all had weeks like the one you described!</p>
+<p>It&#8217;s great to hear how the team banded together and how this didn&#8217;t become something about blame &#8211; it was focused on customers, learning, and transparency.</p>
+<p>I really appreciate you sharing this!</p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+		</li><!-- #comment-## -->
+		<li id="comment-31691" class="comment odd alt thread-even depth-1">
+			<article id="div-comment-31691" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt src="https://secure.gravatar.com/avatar/305ec73883119bca0c9bcf2c360357f3?s=50&#038;d=retro&#038;r=pg" class="avatar avatar-50 photo jetpack-lazy-image" height="50" width="50" decoding="async" data-lazy-srcset="https://secure.gravatar.com/avatar/305ec73883119bca0c9bcf2c360357f3?s=100&#038;d=retro&#038;r=pg 2x" data-lazy-src="https://secure.gravatar.com/avatar/305ec73883119bca0c9bcf2c360357f3?s=50&amp;is-pending-load=1#038;d=retro&#038;r=pg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><noscript><img data-lazy-fallback="1" alt='' src='https://secure.gravatar.com/avatar/305ec73883119bca0c9bcf2c360357f3?s=50&#038;d=retro&#038;r=pg' srcset='https://secure.gravatar.com/avatar/305ec73883119bca0c9bcf2c360357f3?s=100&#038;d=retro&#038;r=pg 2x' class='avatar avatar-50 photo' height='50' width='50' loading='lazy' decoding='async' /></noscript>						<b class="fn">Christoffer Hauthorn</b> <span class="says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="/svn3/inside-a-code-red-network-edition/#comment-31691"><time datetime="2020-09-10T08:13:13-05:00">September 10, 2020 at 8:13 am</time></a>					</div><!-- .comment-metadata -->
+
+									</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>I&#8217;m curious if Basecamp operations would benefit from chaos engineering. Is that what you call &#8220;live testing&#8221; in your article, and you are already doing it?</p>
+<p>Not that chaos engineering will save you every time, but it does help you uncover those cascading failures.</p>
+<p>Chaos engineering: <a href="https://en.wikipedia.org/wiki/Chaos_engineering" rel="nofollow ugc">https://en.wikipedia.org/wiki/Chaos_engineering</a></p>
+				</div><!-- .comment-content -->
+
+							</article><!-- .comment-body -->
+		</li><!-- #comment-## -->
+		</ol><!-- .comment-list -->
+
+					<p class="no-comments grid__item grid__item--medium">Comments are closed.</p>
+
+</div><!-- #comments -->
+
+		<div class="grid grid--centered">
+			<section class="apps grid__item grid__item--xlarge push--top">
+
+				<a class="apps__card apps__card--hey" href="https://hey.com/?source=svn" target="_blank" rel="noopener">
+					<img class="apps__hero" srcset="/assets/svn3/images/app-hey.png 1x , /assets/svn3/images/app-hey@2x.png 2x " src="/assets/svn3/images/app-hey.png" alt="the HEY Imbox" />
+					<h2 class="apps__headline">Email’s new heyday</h2>
+					<p class="apps__copy">Email sucked for years. Not anymore — we fixed it. HEY’s fresh approach transforms email into something you want to use, not something you’re forced to deal with.</p>
+					<p><span class="button button--solid apps__cta-hey">Try HEY for free</span></p>
+				</a>
+
+				<a class="apps__card apps__card--basecamp" href="https://basecamp.com/?source=svn" target="_blank" rel="noopener">
+					<img class="apps__hero" srcset="/assets/svn3/images/app-basecamp.png 1x , /assets/svn3/images/app-basecamp@2x.png 2x " src="/assets/svn3/images/app-basecamp.png" alt="a project in Basecamp" />
+					<h2 class="apps__headline">Tried Basecamp lately?</h2>
+					<p class="apps__copy">Used an earlier version, but moved on? Heard of it, but never signed up? Today’s Basecamp will surprise you! It’s all-new, entirely modern, and unlike anything else.</p>
+					<p><span class="button button--solid apps__cta-basecamp">Try Basecamp free</span></p>
+				</a>
+
+			</section>
+		</div>
+
+
+
+
+	</main><!-- #content -->
+
+	<footer id="colophon" class="footer">
+
+		<div class="footer__block">
+			<p class="footer__logo"><a href="/svn3/" rel="home">Signal v. Noise</a></p>
+			<form method="get" class="search-form" action="https://www.google.com/search">
+    <span class="screen-reader-text">Search for:</span>
+    <input type="hidden" name="sitesearch" value="signalvnoise.com" />
+    <input name="q" class="search-field" placeholder="Search Signal v. Noise&hellip;" type="text" />
+    <input type="submit" class="search-submit" value="Search">
+</form>
+
+			<p class="footer__copyright">
+
+				&copy; 1999 – 2023 <a href="https://www.basecamp.com" target="_blank" rel="noopener">Basecamp</a>. <a href="/privacy-policy">Privacy policy</a>.
+			</p>
+
+		</div>
+
+	</footer><!-- #colophon -->
+
+<script type='text/javascript' src='/assets/svn3/wp-content/plugins/jetpack/inc/build/photon/photon.min.js' id='jetpack-photon-js'></script>
+<script type='text/javascript' id='code-prettify-js-before'>
+var codePrettifyLoaderBaseUrl = "\/assets\/svn3\/wp-content\/plugins\/code-prettify\/prettify\/";
+</script>
+<script type='text/javascript' src='/assets/svn3/wp-content/plugins/code-prettify/prettify/run_prettify.js' id='code-prettify-js'></script>
+<script type='text/javascript' src='/assets/svn3/wp-content/plugins/wp-ajaxify-comments/js/wp-ajaxify-comments.min.js' id='wpAjaxifyComments-js'></script>
+<script type='text/javascript' src='/assets/svn3/wp-content/themes/svn/js/skip-link-focus-fix.js' id='svn-skip-link-focus-fix-js'></script>
+<script type='text/javascript' src='/assets/svn3/wp-content/themes/svn/js/comments.js' id='comments-js'></script>
+<script type='text/javascript' src='/assets/svn3/wp-content/themes/svn/js/clear-hash.js' id='clear-hash-js'></script>
+<script type='text/javascript' src='/assets/svn3/wp-content/plugins/jetpack/jetpack_vendor/automattic/jetpack-lazy-images/dist/intersection-observer.js' id='jetpack-lazy-images-polyfill-intersectionobserver-js'></script>
+<script type='text/javascript' id='jetpack-lazy-images-js-extra'>
+/* <![CDATA[ */
+var jetpackLazyImagesL10n = {"loading_warning":"Images are still loading. Please cancel your print and try again."};
+/* ]]> */
+</script>
+<script type='text/javascript' src='/assets/svn3/wp-content/plugins/jetpack/jetpack_vendor/automattic/jetpack-lazy-images/dist/lazy-images.js' id='jetpack-lazy-images-js'></script>
+
+
+
+</body>
+</html>
+<!--
+	generated in 0.182 seconds
+	73630 bytes batcached for 300 seconds
+-->

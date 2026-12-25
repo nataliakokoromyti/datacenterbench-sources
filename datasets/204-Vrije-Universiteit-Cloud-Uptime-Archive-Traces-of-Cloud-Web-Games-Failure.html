@@ -1,0 +1,3037 @@
+
+
+
+<!DOCTYPE html>
+<html class="season-christmas" lang="en" dir="ltr">
+  <head>
+  
+  
+    
+  
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-site-verification" content="5fPGCLllnWrvFxH9QWI0l1TadV7byeEvfPcyK2VkS_s"/>
+    <meta name="google-site-verification" content="Rp5zp04IKW-s1IbpTOGB7Z6XY60oloZD5C3kTM-AiY4"/>
+
+    
+    
+    <meta name="generator" content="InvenioRDM 15.0"/>
+
+    
+    
+    
+  <meta property="og:image" content="https://zenodo.org/static/images/zenodo-og.png" />
+  <meta name="twitter:image" content="https://zenodo.org/static/images/zenodo-og.png" />
+  
+    <meta name="description" content="The cloud uptime archive is a collection of failure traces from different cloud services. For some services, the traces have been collected from both the…" />
+    <meta name="citation_title" content="Cloud Uptime Archive - Traces of Cloud/Web/Games Failure and Availability" />
+    <meta name="citation_author" content="Talluri, Sacheendra" />
+    <meta name="citation_author" content="Niewenhuis, Dante" />
+    <meta name="citation_author" content="Chu, Xiaoyu" />
+    <meta name="citation_author" content="Iosup, Alexandru" />
+    <meta name="citation_author" content="Kyselica, Jakob" />
+    <meta name="citation_author" content="Cetin, Mehmet" />
+    <meta name="citation_author" content="Balgavy, Alexander" />
+    <meta name="citation_doi" content="10.5281/zenodo.14712442" />
+    <meta name="citation_keywords" content="Cloud Computing" />
+    <meta name="citation_keywords" content="Computer Systems" />
+    <meta name="citation_keywords" content="Availability" />
+    <meta name="citation_keywords" content="Reliability" />
+    <meta name="citation_keywords" content="Computer Simulation" />
+    <meta name="citation_abstract_html_url" content="https://zenodo.org/records/14712442" />
+    <meta property="og:title" content="Cloud Uptime Archive - Traces of Cloud/Web/Games Failure and…" />
+    <meta property="og:description" content="The cloud uptime archive is a collection of failure traces from different cloud services. For some services, the traces have been collected from both the…" />
+    <meta property="og:url" content="https://zenodo.org/records/14712442" />
+    <meta property="og:site_name" content="Zenodo" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@zenodo_org" />
+    <meta name="twitter:title" content="Cloud Uptime Archive - Traces of Cloud/Web/Games Failure and…" />
+    <meta name="twitter:description" content="The cloud uptime archive is a collection of failure traces from different cloud services. For some services, the traces have been collected from both the…" />
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/Twitter_user_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/Twitter_user_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/cubecraft_online_game.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/cubecraft_online_game.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/Facebook_user_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/Facebook_user_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_access_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_access_operator_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_global-status_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_global-status_operator_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/Netflix_user_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/Netflix_user_reported.csv">
+    
+    <link rel="alternate" type="application/octet-stream" href="https://zenodo.org/records/14712442/files/2019_fixed_infra_cloud.parquet">
+    <link rel="item" type="application/octet-stream" href="https://zenodo.org/records/14712442/files/2019_fixed_infra_cloud.parquet">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/Apple_user_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/Apple_user_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_confluence_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_confluence_operator_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_jira-service-desk_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_jira-service-desk_operator_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_bitbucket_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_bitbucket_operator_reported.csv">
+    
+    <link rel="alternate" type="application/octet-stream" href="https://zenodo.org/records/14712442/files/2020_fixed_infra_cloud.parquet">
+    <link rel="item" type="application/octet-stream" href="https://zenodo.org/records/14712442/files/2020_fixed_infra_cloud.parquet">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/minehut_online_game.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/minehut_online_game.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/Whatsapp_user_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/Whatsapp_user_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/YouTube_user_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/YouTube_user_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_support_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_support_operator_reported.csv">
+    
+    <link rel="alternate" type="application/octet-stream" href="https://zenodo.org/records/14712442/files/2018_fixed_infra_cloud.parquet">
+    <link rel="item" type="application/octet-stream" href="https://zenodo.org/records/14712442/files/2018_fixed_infra_cloud.parquet">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_partners_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_partners_operator_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/Skype_user_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/Skype_user_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_opsgenie_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_opsgenie_operator_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/github-status_global-status_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/github-status_global-status_operator_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/Github_user_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/Github_user_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_trello_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_trello_operator_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_statuspage_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_statuspage_operator_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_developers_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_developers_operator_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_jira-align_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_jira-align_operator_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/Instagram_user_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/Instagram_user_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/runescape_online_game.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/runescape_online_game.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_jira-core_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_jira-core_operator_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_jira-software_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/atlassian_jira-software_operator_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/FB%20Msgr_user_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/FB%20Msgr_user_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/discord_global-status_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/discord_global-status_operator_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/hypixel_online_game.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/hypixel_online_game.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/slack_global-status_operator_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/slack_global-status_operator_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/Gmail_user_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/Gmail_user_reported.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/hive_online_game.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/hive_online_game.csv">
+    
+    <link rel="alternate" type="text/csv" href="https://zenodo.org/records/14712442/files/Snapchat_user_reported.csv">
+    <link rel="item" type="text/csv" href="https://zenodo.org/records/14712442/files/Snapchat_user_reported.csv">
+
+
+<link rel="canonical" href="https://zenodo.org/records/14712442">
+      
+      
+      <title>Cloud Uptime Archive - Traces of Cloud/Web/Games Failure and Availability | Zenodo</title>
+      <link rel="shortcut icon" type="image/x-icon" href="/static/favicon.ico"/>
+          <link rel="apple-touch-icon" sizes="120x120" href="/static/apple-touch-icon-120.png"/>
+          <link rel="apple-touch-icon" sizes="152x152" href="/static/apple-touch-icon-152.png"/>
+          <link rel="apple-touch-icon" sizes="167x167" href="/static/apple-touch-icon-167.png"/>
+          <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon-180.png"/>
+    
+      <link rel="stylesheet" href="/static/dist/css/6874.9941d0c72825db04.css" />
+      <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+      <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+      <![endif]-->
+    
+    
+<script>
+  (function () {
+    var COOKIE = "zenodo-snow";
+    var root = document.documentElement;
+
+    root.classList.add("christmas-js");
+    if (("; " + document.cookie).indexOf("; " + COOKIE + "=off") !== -1) {
+      root.classList.add("snow-off");
+    }
+
+    function updateLabels() {
+      var off = root.classList.contains("snow-off");
+      document.querySelectorAll(".christmas-hat-toggle").forEach(function (button) {
+        var label = off ? button.dataset.labelOn : button.dataset.labelOff;
+        button.setAttribute("aria-label", label);
+        button.title = label;
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", updateLabels);
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest(".christmas-hat-toggle")) {
+        return;
+      }
+      var off = root.classList.toggle("snow-off");
+      // No Expires/Max-Age when turning off: a session cookie.
+      document.cookie =
+        COOKIE + (off ? "=off" : "=; Max-Age=0") + "; Path=/; SameSite=Lax" +
+        (location.protocol === "https:" ? "; Secure" : "");
+      updateLabels();
+    });
+  })();
+</script>
+  </head>
+
+  <body data-invenio-config='{"isMathJaxEnabled": "//cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js?config=TeX-AMS-MML_HTMLorMML"}'  itemscope itemtype="http://schema.org/WebPage" data-spy="scroll" data-target=".scrollspy-target">
+      <a id="skip-to-main" class="ui button primary ml-5 mt-5 skip-link" href="#main">Skip to main</a>
+      <!--[if lt IE 8]>
+        <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+      <![endif]-->
+    
+
+<div>
+  <header class="theme header">
+
+    <div class="outer-navbar">
+      <div class="ui container invenio-header-container">
+        <nav id="invenio-nav" class="ui inverted menu borderless p-0">
+          <div class="item logo p-0">
+    
+<div class="zenodo-christmas-logo ">
+  <a class="logo-link" href="https://zenodo.org/">
+    <img class="ui image rdm-logo"
+         src="/static/images/zenodo-christmas.svg"
+         alt="Zenodo home"/>
+  </a>
+  <button type="button"
+          class="christmas-hat-toggle"
+          data-label-off="Turn off the snow"
+          data-label-on="Turn on the snow"></button>
+</div>
+          </div>
+
+          <div id="rdm-burger-toggle">
+            <button
+              id="rdm-burger-menu-icon"
+              class="ui button transparent"
+              aria-label="Menu"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="invenio-menu"
+            >
+              <span class="navicon" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <nav
+            id="invenio-menu"
+            aria-labelledby="rdm-burger-menu-icon"
+            class="ui fluid menu borderless mobile-hidden"
+          >
+            <button
+              id="rdm-close-burger-menu-icon"
+              class="ui button transparent"
+              aria-label="Close menu"
+            >
+              <span class="navicon" aria-hidden="true"></span>
+            </button>
+
+    
+    
+    
+      <div class="item p-0 search-bar">
+        <div id="header-search-bar" data-options='[{"key": "records", "text": "All Zenodo", "value": "/search"}]'>
+          <div class="ui fluid search">
+            <div class="ui icon input">
+              <input
+                autocomplete="off"
+                aria-label="Search records"
+                placeholder="Search records..."
+                type="text"
+                tabindex="0"
+                class="prompt"
+                value=""
+              >
+              <button class="ui icon button right-floated search" aria-label="Search">
+                <i aria-hidden="true" class="search icon"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+                  <div class="item">
+                    <a href="/communities">Communities</a>
+                  </div>
+
+              
+                <div class="item">
+                  <a href="/me/uploads">My dashboard</a>
+                </div>
+              
+              <div class="right menu item">
+    <form>
+      <a
+        href="/login/?next=/records/14712442"
+        class="ui button auth-button" aria-busy="false" aria-live="polite" aria-label="Log in"
+      >
+        <i class="sign-in icon auth-icon" aria-hidden="true"></i>
+        Log in
+      </a>
+      
+        <a href="/signup/" class="ui button signup">
+          <i class="edit outline icon"></i>
+          Sign up
+        </a>
+      
+    </form>
+              </div>
+          </nav>
+        </nav>
+      </div>
+    </div>
+      
+      
+    
+      
+    
+    
+      
+        <div class="ui info message top attached m-0 inv-banner" id="banner-2">
+          <div class="ui container">
+              <p><strong>Info:</strong> Zenodo&rsquo;s user support line is staffed on regular business days between Dec 23 and Jan 5. Response times may be slightly longer than normal.</p>
+          </div>
+        </div>
+      
+    
+  </header>
+</div>
+
+  <main id="main">
+    <div class="invenio-page-body">
+<span id="detail-share-btn-require-link-expiration"
+        data-share-btn-require-link-expiration='false'>
+
+  <section id="banners" class="banners" aria-label="Information banner">
+    <!-- COMMUNITY HEADER: hide it when displaying the submission request -->
+    
+      
+    
+    <!-- /COMMUNITY HEADER -->
+
+    <!-- PREVIEW HEADER -->
+    
+    <!-- /PREVIEW HEADER -->
+
+    
+  </section>
+
+
+  <div class="ui container">
+    <div class="ui relaxed grid mt-5">
+      <div class="two column row top-padded">
+
+        
+        <article
+          class="sixteen wide tablet eleven wide computer column main-record-content">
+          
+
+              
+
+              
+
+              <section id="record-info"
+                       aria-label="Publication date and version number">
+                <div class="ui grid middle aligned">
+                  <div class="two column row">
+                    <div class="left floated left aligned column">
+                      <span class="ui" title="Publication date">
+                        Published January 21, 2025
+                      </span>
+                      <span
+                        class="label text-muted"> | Version 0.1</span>
+                    </div>
+                    <div class="right floated right aligned column">
+
+                      
+                      
+                        
+                          
+                        
+                        
+                          
+                        
+                        <a href="/search?q=&amp;f=resource_type%3Adataset"
+                           role="note"
+                           class="ui label horizontal small neutral mb-5"
+                           aria-label="Resource type"
+                        >
+                          Dataset
+                        </a>
+                      
+
+                      <span role="note"
+                            class="ui label horizontal small access-status open mb-5"
+                            data-tooltip="The record and files are publicly accessible."
+                            data-inverted=""
+                            aria-label="Access status"
+                      >
+                        
+                          <i class="icon unlock"
+                             aria-hidden="true"></i>
+                        
+                        <span
+                          aria-label="The record and files are publicly accessible.">
+                          Open
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <div class="ui divider hidden"></div><section id="record-title-section"
+                       aria-label="Record title, authors and contributors">
+                <h1 id="record-title"
+                    class="wrap-overflowing-text">Cloud Uptime Archive - Traces of Cloud/Web/Games Failure and Availability</h1>
+
+                
+                  <section id="creatibutors"
+                           aria-label="Authors and contributors"><div class="ui grid">
+
+  
+    <div id="creators-section" class="row ui accordion affiliations">
+      <div class="sixteen wide mobile twelve wide tablet thirteen wide computer column">
+        <h3 class="sr-only">Authors/Creators</h3>
+        <ul class="creatibutors">
+          
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="1"
+      data-affiliations="Vrije Universiteit Amsterdam">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="Vrije Universiteit Amsterdam"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Talluri,+Sacheendra%22"
+    >
+      <span class="creatibutor-name">Talluri, Sacheendra
+          (Project leader)</span><sup class="font-tiny">1</sup></a>
+  
+
+  
+    
+      
+        
+        <a href="https://orcid.org/0000-0003-3461-4919"
+           aria-label="Talluri, Sacheendra's ORCID profile"
+           title="Talluri, Sacheendra's ORCID profile">
+          <img class="ml-5 inline-id-icon"
+               src="/static/images/orcid.svg"
+               alt="ORCID icon"/>
+        </a>
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+</li>
+  
+  <li class="creatibutor-wrap separated">
+    <a class="ui creatibutor-link"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Niewenhuis,+Dante%22"
+    >
+      <span class="creatibutor-name">Niewenhuis, Dante
+          (Researcher)</span></a>
+  
+
+  
+    
+      
+        
+        <a href="https://orcid.org/0000-0002-9114-1364"
+           aria-label="Niewenhuis, Dante's ORCID profile"
+           title="Niewenhuis, Dante's ORCID profile">
+          <img class="ml-5 inline-id-icon"
+               src="/static/images/orcid.svg"
+               alt="ORCID icon"/>
+        </a>
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+</li>
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="1"
+      data-affiliations="Vrije Universiteit Amsterdam">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="Vrije Universiteit Amsterdam"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Chu,+Xiaoyu%22"
+    >
+      <span class="creatibutor-name">Chu, Xiaoyu
+          (Researcher)</span><sup class="font-tiny">1</sup></a>
+  
+
+  
+    
+      
+        
+        <a href="https://orcid.org/0000-0002-0353-7968"
+           aria-label="Chu, Xiaoyu's ORCID profile"
+           title="Chu, Xiaoyu's ORCID profile">
+          <img class="ml-5 inline-id-icon"
+               src="/static/images/orcid.svg"
+               alt="ORCID icon"/>
+        </a>
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+</li>
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="1"
+      data-affiliations="Vrije Universiteit Amsterdam">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="Vrije Universiteit Amsterdam"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Iosup,+Alexandru%22"
+    >
+      <span class="creatibutor-name">Iosup, Alexandru
+          (Supervisor)</span><sup class="font-tiny">1</sup></a>
+  
+
+  
+    
+      
+        
+        <a href="https://orcid.org/0000-0001-8030-9398"
+           aria-label="Iosup, Alexandru's ORCID profile"
+           title="Iosup, Alexandru's ORCID profile">
+          <img class="ml-5 inline-id-icon"
+               src="/static/images/orcid.svg"
+               alt="ORCID icon"/>
+        </a>
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+</li>
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="1"
+      data-affiliations="Vrije Universiteit Amsterdam">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="Vrije Universiteit Amsterdam"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Kyselica,+Jakob%22"
+    >
+      <span class="creatibutor-name">Kyselica, Jakob
+          (Data collector)</span><sup class="font-tiny">1</sup></a>
+  
+
+  
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+    
+      <i class="user icon ml-5"></i>
+    
+  
+</li>
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="1"
+      data-affiliations="Vrije Universiteit Amsterdam">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="Vrije Universiteit Amsterdam"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Cetin,+Mehmet%22"
+    >
+      <span class="creatibutor-name">Cetin, Mehmet
+          (Data collector)</span><sup class="font-tiny">1</sup></a>
+  
+
+  
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+    
+      <i class="user icon ml-5"></i>
+    
+  
+</li>
+  
+  <li class="creatibutor-wrap separated"
+      data-affiliation-refs="1"
+      data-affiliations="Vrije Universiteit Amsterdam">
+    <a class="ui creatibutor-link"
+      
+        data-tooltip="Vrije Universiteit Amsterdam"
+        data-position="bottom center"
+      
+      href="/search?q=metadata.creators.person_or_org.name:%22Balgavy,+Alexander%22"
+    >
+      <span class="creatibutor-name">Balgavy, Alexander
+          (Annotator)</span><sup class="font-tiny">1</sup></a>
+  
+
+  
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  
+
+  
+  
+    
+      <i class="user icon ml-5"></i>
+    
+  
+</li>
+  
+        </ul>
+      </div>
+
+      
+        
+<div id="creators-affiliations-title"
+     class="ui sixteen wide tablet three wide computer column title right aligned bottom aligned">
+  <button class="ui affiliations-button trigger button mini mr-0"
+          aria-controls="creators-affiliations"
+          data-open-text="Show affiliations"
+          data-close-text="Hide affiliations"
+          aria-expanded="false"
+  >
+    Show affiliations
+  </button>
+</div>
+
+<section class="ui sixteen wide column content" id="creators-affiliations" aria-label="Affiliations for creators">
+  
+  <ul>
+    
+    <li data-affiliation-ref="1">
+      1.
+
+      
+        
+        
+
+        
+          <a class="no-text-decoration"
+             href="https://ror.org/008xxew50"
+             aria-label="Vrije Universiteit Amsterdam's ROR profile"
+             title="Vrije Universiteit Amsterdam's ROR profile"
+          >
+            <img class="ml-5 inline-id-icon"
+                 src="/static/images/ror-icon.svg"
+                 alt="ROR icon"
+            />
+          </a>
+        
+      
+
+      Vrije Universiteit Amsterdam
+    </li>
+    
+  </ul>
+
+</section>
+
+      
+    </div>
+  
+
+  
+
+</div>
+                  </section>
+                
+              </section>
+
+
+
+  <section id="description" class="rel-mt-2 rich-input-content" aria-label="Record description">
+    <h2 id="description-heading" class="sr-only">Description</h2>
+    
+    <div style="word-wrap: break-word;">
+      <p>The cloud uptime archive is a collection of failure traces from different cloud services. For some services, the traces have been collected from both the service operator and user reports to failure reporting websites such as Outage Report.</p>
+<p>The traces folder contains a different csv file for each service-source pair. Each trace is in the following format:</p>
+<table>
+<tbody>
+<tr>
+<td><strong>Start time</strong></td>
+<td><strong>End time</strong></td>
+<td><strong>Severity</strong></td>
+</tr>
+<tr>
+<td>timestamp</td>
+<td>timestamp</td>
+<td>value between 0-1</td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+</tbody>
+</table>
+    </div>
+  </section>
+
+
+<section
+      id="record-files" class="rel-mt-2 rel-mb-3"
+      aria-label="Files"
+    ><h2 id="files-heading">Files</h2>
+            
+  <div class="ui accordion panel mb-10 open" href="#files-preview-accordion-panel">
+    <h3 class="active title panel-heading open m-0">
+      <div
+        role="button"
+        id="files-preview-accordion-trigger"
+        aria-controls="files-preview-accordion-panel"
+        aria-expanded="true"
+        tabindex="0"
+        class="trigger"
+        aria-label="File preview"
+      >
+        <span id="preview-file-title">Apple_user_reported.csv</span>
+        <i class="angle right icon" aria-hidden="true"></i>
+      </div>
+    </h3>
+    <div
+      role="region"
+      id="files-preview-accordion-panel"
+      aria-labelledby="files-preview-accordion-trigger"
+      class="active content preview-container pt-0 open"
+    >
+      <div>
+        
+  
+  <iframe
+    title="Preview"
+    class="preview-iframe"
+    id="preview-iframe"
+    name="preview-iframe"
+    src="/records/14712442/preview/Apple_user_reported.csv?include_deleted=0"
+    tabindex="-1"
+  >
+  </iframe>
+      </div>
+    </div>
+  </div>
+  <div class="ui accordion panel mb-10 open" href="#files-list-accordion-panel">
+    <h3 class="active title panel-heading open m-0">
+      <div role="button" id="files-list-accordion-trigger" aria-controls="files-list-accordion-panel" aria-expanded="true" tabindex="0" class="trigger">
+        Files
+        <small class="text-muted"> (2.0 MB)</small>
+        <i class="angle right icon" aria-hidden="true"></i>
+      </div>
+    </h3>
+
+    <div role="region" id="files-list-accordion-panel" aria-labelledby="files-list-accordion-trigger" class="active content pt-0">
+      
+      <div>
+        
+  <table id="file-list-table" class="ui striped table files fluid open">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Size</th>
+        <th class>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/2018_fixed_infra_cloud.parquet?download=1">2018_fixed_infra_cloud.parquet</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:85d488c2ba0cfb0be39337ce47a91206
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>351.1 kB</td>
+          <td class="right aligned">
+            <span>
+              
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/2018_fixed_infra_cloud.parquet?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/2019_fixed_infra_cloud.parquet?download=1">2019_fixed_infra_cloud.parquet</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:fc6b5a8fec1ebc58a0bf96bb93a9bc11
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>233.9 kB</td>
+          <td class="right aligned">
+            <span>
+              
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/2019_fixed_infra_cloud.parquet?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/2020_fixed_infra_cloud.parquet?download=1">2020_fixed_infra_cloud.parquet</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:dfd8b9f3078f3ba4c224db52484e3053
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>185.1 kB</td>
+          <td class="right aligned">
+            <span>
+              
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/2020_fixed_infra_cloud.parquet?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/Apple_user_reported.csv?download=1">Apple_user_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:d3f268d4142391a81fa05e7e03de78bd
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>1.8 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/Apple_user_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="Apple_user_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/Apple_user_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/atlassian_access_operator_reported.csv?download=1">atlassian_access_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:e74319f03df1d6bbe0328a83484f3e9e
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>531 Bytes</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/atlassian_access_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="atlassian_access_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/atlassian_access_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/atlassian_bitbucket_operator_reported.csv?download=1">atlassian_bitbucket_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:ed2544289b464907e693b307b411a51b
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>3.8 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/atlassian_bitbucket_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="atlassian_bitbucket_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/atlassian_bitbucket_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/atlassian_confluence_operator_reported.csv?download=1">atlassian_confluence_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:0290b9afb8140eac1bb6e587bf76c9b9
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>2.5 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/atlassian_confluence_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="atlassian_confluence_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/atlassian_confluence_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/atlassian_developers_operator_reported.csv?download=1">atlassian_developers_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:cea7aed2e0dc6dcd4371300d9e090a33
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>8.5 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/atlassian_developers_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="atlassian_developers_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/atlassian_developers_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/atlassian_global-status_operator_reported.csv?download=1">atlassian_global-status_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:db4b0865edeec1d60862490c35a0e7bf
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>563 Bytes</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/atlassian_global-status_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="atlassian_global-status_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/atlassian_global-status_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/atlassian_jira-align_operator_reported.csv?download=1">atlassian_jira-align_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:222779357b82a89101fabd809ceb2018
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>182 Bytes</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/atlassian_jira-align_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="atlassian_jira-align_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/atlassian_jira-align_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/atlassian_jira-core_operator_reported.csv?download=1">atlassian_jira-core_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:50f66e293177df62852204e1286af654
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>2.0 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/atlassian_jira-core_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="atlassian_jira-core_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/atlassian_jira-core_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/atlassian_jira-service-desk_operator_reported.csv?download=1">atlassian_jira-service-desk_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:9a9a736b06785ce2df890f3d8e87bf88
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>2.5 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/atlassian_jira-service-desk_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="atlassian_jira-service-desk_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/atlassian_jira-service-desk_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/atlassian_jira-software_operator_reported.csv?download=1">atlassian_jira-software_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:4eab5c1499f406f07ac1568f79f88f28
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>2.3 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/atlassian_jira-software_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="atlassian_jira-software_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/atlassian_jira-software_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/atlassian_opsgenie_operator_reported.csv?download=1">atlassian_opsgenie_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:a3f07831af250cbe53a9f85d49b7f4d9
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>1.7 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/atlassian_opsgenie_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="atlassian_opsgenie_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/atlassian_opsgenie_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/atlassian_partners_operator_reported.csv?download=1">atlassian_partners_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:e6cbb20beb73c6884215d5c8db5232de
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>496 Bytes</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/atlassian_partners_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="atlassian_partners_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/atlassian_partners_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/atlassian_statuspage_operator_reported.csv?download=1">atlassian_statuspage_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:5e57c23270d81e41af4454ea1404750a
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>713 Bytes</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/atlassian_statuspage_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="atlassian_statuspage_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/atlassian_statuspage_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/atlassian_support_operator_reported.csv?download=1">atlassian_support_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:c5276ee88703163d6061af76c4dbd237
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>2.6 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/atlassian_support_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="atlassian_support_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/atlassian_support_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/atlassian_trello_operator_reported.csv?download=1">atlassian_trello_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:28296b7045a63f952a8ca60e381d59f8
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>1.4 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/atlassian_trello_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="atlassian_trello_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/atlassian_trello_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/cubecraft_online_game.csv?download=1">cubecraft_online_game.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:3d4b30863e838aa438897ddb72fc22b9
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>2.6 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/cubecraft_online_game.csv?include_deleted=0" target="preview-iframe" data-file-key="cubecraft_online_game.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/cubecraft_online_game.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/discord_global-status_operator_reported.csv?download=1">discord_global-status_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:aa0eab5f042b1005f261144eb2c78e58
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>2.2 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/discord_global-status_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="discord_global-status_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/discord_global-status_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/Facebook_user_reported.csv?download=1">Facebook_user_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:42aa5fcf950fd0d78a9ba478836497a0
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>165.6 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/Facebook_user_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="Facebook_user_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/Facebook_user_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/FB%20Msgr_user_reported.csv?download=1">FB Msgr_user_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:68aeb8355e583c860f39fc07c718efec
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>10.2 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/FB%20Msgr_user_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="FB Msgr_user_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/FB%20Msgr_user_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/github-status_global-status_operator_reported.csv?download=1">github-status_global-status_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:e563bd47cfa40546de75a8685b548116
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>16.4 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/github-status_global-status_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="github-status_global-status_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/github-status_global-status_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/Github_user_reported.csv?download=1">Github_user_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:abc216847ac285fcf096a683183e9d41
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>3.2 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/Github_user_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="Github_user_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/Github_user_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/Gmail_user_reported.csv?download=1">Gmail_user_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:e095f8ad837133a0c02c2b7a09482003
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>14.7 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/Gmail_user_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="Gmail_user_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/Gmail_user_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/hive_online_game.csv?download=1">hive_online_game.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:9ebf2d6c13d882b90d4b6a07c9caad2e
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>3.3 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/hive_online_game.csv?include_deleted=0" target="preview-iframe" data-file-key="hive_online_game.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/hive_online_game.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/hypixel_online_game.csv?download=1">hypixel_online_game.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:83ec0347440ab54a2fedaedc097007f4
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>4.4 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/hypixel_online_game.csv?include_deleted=0" target="preview-iframe" data-file-key="hypixel_online_game.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/hypixel_online_game.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/Instagram_user_reported.csv?download=1">Instagram_user_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:acfbbbef54098434d779a78b81acd63b
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>191.4 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/Instagram_user_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="Instagram_user_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/Instagram_user_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/minehut_online_game.csv?download=1">minehut_online_game.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:0d0d04189283dda1374a485bf07bf94b
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>13.3 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/minehut_online_game.csv?include_deleted=0" target="preview-iframe" data-file-key="minehut_online_game.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/minehut_online_game.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/Netflix_user_reported.csv?download=1">Netflix_user_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:d2cb45f5725b00471e0bd4903f95154e
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>158.9 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/Netflix_user_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="Netflix_user_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/Netflix_user_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/runescape_online_game.csv?download=1">runescape_online_game.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:c13c0bcd35d8ca848201dfce4a2ca096
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>121.6 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/runescape_online_game.csv?include_deleted=0" target="preview-iframe" data-file-key="runescape_online_game.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/runescape_online_game.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/Skype_user_reported.csv?download=1">Skype_user_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:7084f055c67f30da06de4868f861006b
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>4.2 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/Skype_user_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="Skype_user_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/Skype_user_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/slack_global-status_operator_reported.csv?download=1">slack_global-status_operator_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:5a92ffedfda8c826e5ba4aeec4ace6fb
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>16.0 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/slack_global-status_operator_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="slack_global-status_operator_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/slack_global-status_operator_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/Snapchat_user_reported.csv?download=1">Snapchat_user_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:9961612ca81e7db7b55c4dc19d912220
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>101.8 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/Snapchat_user_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="Snapchat_user_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/Snapchat_user_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/Twitter_user_reported.csv?download=1">Twitter_user_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:c5ebbb62368e2c6b8dcfbfdf1ceb1f8e
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>136.1 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/Twitter_user_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="Twitter_user_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/Twitter_user_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/Whatsapp_user_reported.csv?download=1">Whatsapp_user_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:b714bf6d85820711fe18afbf92404e25
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>33.4 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/Whatsapp_user_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="Whatsapp_user_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/Whatsapp_user_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+      
+        
+        
+        <tr>
+          <td class="ten wide">
+            <div>
+              <a href="/records/14712442/files/YouTube_user_reported.csv?download=1">YouTube_user_reported.csv</a>
+            </div>
+            <small class="ui text-muted font-tiny">md5:e520bf1d7e845b91c8645aa5f4a2f868
+            <div class="ui icon inline-block" data-tooltip="This is the file fingerprint (checksum), which can be used to verify the file integrity.">
+              <i class="question circle checksum icon"></i>
+            </div>
+            </small>
+          </td>
+	  <td>202.4 kB</td>
+          <td class="right aligned">
+            <span>
+              
+                <a role="button" class="ui compact mini button preview-link" href="/records/14712442/preview/YouTube_user_reported.csv?include_deleted=0" target="preview-iframe" data-file-key="YouTube_user_reported.csv">
+                  <i class="eye icon" aria-hidden="true"></i>Preview
+                </a>
+              <a role="button" class="ui compact mini button" href="/records/14712442/files/YouTube_user_reported.csv?download=1">
+                <i class="download icon" aria-hidden="true"></i>Download
+              </a>
+            </span>
+          </td>
+        </tr>
+      
+    
+    </tbody>
+  </table>
+      </div>
+    </div>
+  </div>
+
+    </section>
+              
+
+  <section id="additional-details" class="rel-mt-2" aria-label="Additional record details">
+
+
+
+
+
+
+
+
+
+
+
+  <h2 id="record-details-heading">Additional details</h2>
+
+  <div class="ui divider"></div>
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+      <div class="ui grid">
+        <div class="sixteen wide mobile four wide tablet three wide computer column">
+          <h3 class="ui header">Dates</h3>
+        </div>
+        <div class="sixteen wide mobile twelve wide tablet thirteen wide computer column">
+          <dl class="details-list">
+            
+  
+    
+    <dt class="ui tiny header">Available</dt>
+    <dd>
+      <div>2025-01-21</div>
+      <div class="text-muted"></div>
+    </dd>
+  
+
+          </dl>
+        </div>
+      </div>
+    
+    <div class="ui divider"></div>
+  
+
+  
+      
+      
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+
+      
+        <div class="ui fluid accordion padded grid rel-mb-1">
+          <div class="active title sixteen wide mobile four wide tablet three wide computer column">
+            <h3 class="ui header">
+              <div
+                id="custom-fields-accordion-trigger"
+                role="button"
+                tabindex="0"
+                aria-expanded="true"
+                aria-controls="custom-fields-panel"
+                class="trigger"
+              >
+                <i class="caret right icon" aria-hidden="true"></i>Software
+              </div>
+            </h3>
+          </div>
+          <div
+            id="custom-fields-panel"
+            role="region"
+            aria-labelledby="custom-fields-accordion-trigger"
+            class="active content sixteen wide mobile twelve wide tablet thirteen wide computer column"
+          >
+              
+              <dl class="details-list">
+                
+  
+
+  
+    
+    
+      
+        
+      
+    
+  
+    
+    
+  
+    
+    
+  
+
+  
+
+  
+    <dl class="details-list">
+      
+        
+  
+  
+    
+      <dt class="ui tiny header">
+        Repository URL
+        
+        
+          <a href="https://codemeta.github.io/terms/#codeRepository" aria-label="https://codemeta.github.io/terms/#codeRepository">
+            <i class="icon external" aria-hidden="true"></i>
+          </a>
+        
+      </dt>
+
+      
+        <dd>
+          
+          
+            <a href="https://github.com/atlarge-research/cloud-uptime-archive">https://github.com/atlarge-research/cloud-uptime-archive</a>
+          
+        </dd>
+      
+    
+  
+
+      
+    </dl>
+  
+
+              </dl>
+          </div>
+        </div>
+        <div class="ui divider"></div>
+      
+      
+      
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+
+      
+      
+      
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+
+      
+  
+
+  
+
+
+
+  
+
+  </section>
+    
+    <section
+      id="citations-search"
+      data-record-pids='{"doi": {"client": "datacite", "identifier": "10.5281/zenodo.14712442", "provider": "datacite"}, "oai": {"identifier": "oai:zenodo.org:14712442", "provider": "oai"}}'
+      data-record-parent-pids='{"doi": {"client": "datacite", "identifier": "10.5281/zenodo.14712441", "provider": "datacite"}}'
+      data-citations-endpoint="https://zenodo-broker.web.cern.ch/api/relationships"
+      aria-label="Record citations"
+      class="rel-mb-1"
+    >
+    </section>
+  
+        </article>
+
+        
+        <aside class="sixteen wide tablet five wide computer column sidebar"
+               aria-label="Record details">
+          
+
+
+
+
+<section id="metrics" aria-label="Metrics" class="ui segment rdm-sidebar sidebar-container">
+
+
+<div class="ui tiny two statistics rel-mt-1">
+  
+  
+
+  <div class="ui statistic">
+    <div class="value">732</div>
+    <div class="label">
+      <i aria-hidden="true" class="eye icon"></i>
+      Views
+    </div>
+  </div>
+
+  <div class="ui statistic">
+    <div class="value">4K</div>
+    <div class="label">
+      <i aria-hidden="true" class="download icon"></i>
+      Downloads
+    </div>
+  </div>
+</div>
+
+<div class="ui accordion rel-mt-1 centered">
+  <div class="title trigger" tabindex="0">
+    <i class="caret right icon" aria-hidden="true"></i>
+    <span
+      data-open-text="Show more details"
+      data-close-text="Show less details"
+    >
+      Show more details
+    </span>
+  </div>
+
+  <div class="content">
+    <table id="record-statistics" class="ui definition table fluid">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="right aligned">All versions</th>
+          <th class="right aligned">This version</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Views
+            <i
+              tabindex="0"
+              role="button"
+              style="position:relative"
+              class="popup-trigger question circle small icon"
+              aria-expanded="false"
+              aria-label="More info"
+              data-variation="mini inverted"
+            >
+            </i>
+            <p role="tooltip" class="popup-content ui flowing popup transition hidden">
+              Total views
+            </p>
+          </td>
+          <td data-label="All versions" class="right aligned">
+  
+    732
+  
+</td>
+          <td data-label="This version" class="right aligned">
+  
+    732
+  
+</td>
+        </tr>
+        <tr>
+          <td>
+            Downloads
+            <i
+              tabindex="0"
+              role="button"
+              style="position:relative"
+              class="popup-trigger question circle small icon"
+              aria-expanded="false"
+              aria-label="More info"
+              data-variation="mini inverted"
+            >
+            </i>
+            <p role="tooltip" class="popup-content ui flowing popup transition hidden">
+              Total downloads
+            </p>
+          </td>
+          <td data-label="All versions" class="right aligned">
+  
+    3,851
+  
+</td>
+          <td data-label="This version" class="right aligned">
+  
+    3,851
+  
+</td>
+        </tr>
+        <tr>
+          <td>
+            Data volume
+            <i
+              tabindex="0"
+              role="button"
+              style="position:relative"
+              class="popup-trigger question circle small icon"
+              aria-expanded="false"
+              aria-label="More info"
+              data-variation="mini inverted"
+            >
+            </i>
+            <p role="tooltip" class="popup-content ui flowing popup transition hidden">
+              Total data volume
+            </p>
+          </td>
+
+          <td data-label="All versions" class="right aligned">224.3 MB</td>
+          <td data-label="This version" class="right aligned">224.3 MB</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="text-align-center rel-mt-1">
+      <small>
+        <a href="https://zenodo.org/help/statistics">More info on how stats are collected....</a>
+      </small>
+    </p>
+  </div>
+
+</div>
+
+</section>
+
+<div class="sidebar-container">
+  <h2 class="ui medium top attached header mt-0">Versions</h2>
+  <div id="record-versions" class="ui segment rdm-sidebar bottom attached pl-0 pr-0 pt-0">
+    <div class="versions">
+      <div id="recordVersions" data-record='{"access": {"embargo": {"active": false, "reason": null}, "files": "public", "record": "public", "status": "open"}, "created": "2025-01-21T14:28:29.701848+00:00", "custom_fields": {"code:codeRepository": "https://github.com/atlarge-research/cloud-uptime-archive"}, "deletion_status": {"is_deleted": false, "status": "P"}, "expanded": {"parent": {"access": {"owned_by": {"active": null, "blocked_at": null, "confirmed_at": null, "email": "", "id": "245960", "is_current_user": false, "links": {"avatar": "https://zenodo.org/api/users/245960/avatar.svg", "records_html": "https://zenodo.org/search?q=parent.access.owned_by.user:245960", "self": "https://zenodo.org/api/users/245960"}, "profile": {"affiliations": "", "full_name": "Sacheendra Talluri"}, "username": "sacheendra", "verified_at": null}}}}, "files": {"count": 37, "enabled": true, "entries": {"2018_fixed_infra_cloud.parquet": {"access": {"hidden": false}, "checksum": "md5:85d488c2ba0cfb0be39337ce47a91206", "ext": "bin", "id": "3f0a8667-45a6-4821-9d43-0d140d93c67b", "key": "2018_fixed_infra_cloud.parquet", "links": {"content": "https://zenodo.org/api/records/14712442/files/2018_fixed_infra_cloud.parquet/content", "self": "https://zenodo.org/api/records/14712442/files/2018_fixed_infra_cloud.parquet"}, "metadata": {}, "mimetype": "application/octet-stream", "size": 351119, "storage_class": "L"}, "2019_fixed_infra_cloud.parquet": {"access": {"hidden": false}, "checksum": "md5:fc6b5a8fec1ebc58a0bf96bb93a9bc11", "ext": "bin", "id": "94bcc79b-3de7-4853-80ff-c5930af43d0a", "key": "2019_fixed_infra_cloud.parquet", "links": {"content": "https://zenodo.org/api/records/14712442/files/2019_fixed_infra_cloud.parquet/content", "self": "https://zenodo.org/api/records/14712442/files/2019_fixed_infra_cloud.parquet"}, "metadata": {}, "mimetype": "application/octet-stream", "size": 233851, "storage_class": "L"}, "2020_fixed_infra_cloud.parquet": {"access": {"hidden": false}, "checksum": "md5:dfd8b9f3078f3ba4c224db52484e3053", "ext": "bin", "id": "2beb80d6-fcef-4cb1-bb5e-8542e8270b14", "key": "2020_fixed_infra_cloud.parquet", "links": {"content": "https://zenodo.org/api/records/14712442/files/2020_fixed_infra_cloud.parquet/content", "self": "https://zenodo.org/api/records/14712442/files/2020_fixed_infra_cloud.parquet"}, "metadata": {}, "mimetype": "application/octet-stream", "size": 185103, "storage_class": "L"}, "Apple_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:d3f268d4142391a81fa05e7e03de78bd", "ext": "csv", "id": "add161d8-29a6-471b-bdba-b6faf2dbd2e1", "key": "Apple_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Apple_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Apple_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 1771, "storage_class": "L"}, "FB Msgr_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:68aeb8355e583c860f39fc07c718efec", "ext": "csv", "id": "bc4cb2e8-0334-4a2a-997e-0bc129dfe6cf", "key": "FB Msgr_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/FB%20Msgr_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/FB%20Msgr_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 10151, "storage_class": "L"}, "Facebook_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:42aa5fcf950fd0d78a9ba478836497a0", "ext": "csv", "id": "46a311ae-131a-49c5-9c69-598710059ef8", "key": "Facebook_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Facebook_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Facebook_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 165649, "storage_class": "L"}, "Github_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:abc216847ac285fcf096a683183e9d41", "ext": "csv", "id": "dfe52b4a-1e46-48c9-a59d-08147a050910", "key": "Github_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Github_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Github_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 3206, "storage_class": "L"}, "Gmail_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:e095f8ad837133a0c02c2b7a09482003", "ext": "csv", "id": "4565c3a0-4373-48fb-a9cd-78c61d6a81b5", "key": "Gmail_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Gmail_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Gmail_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 14665, "storage_class": "L"}, "Instagram_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:acfbbbef54098434d779a78b81acd63b", "ext": "csv", "id": "caac8749-0642-4aa1-8a19-49037b5c395d", "key": "Instagram_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Instagram_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Instagram_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 191384, "storage_class": "L"}, "Netflix_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:d2cb45f5725b00471e0bd4903f95154e", "ext": "csv", "id": "5b758505-d46d-4dbc-8c7e-947eb606cf38", "key": "Netflix_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Netflix_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Netflix_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 158860, "storage_class": "L"}, "Skype_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:7084f055c67f30da06de4868f861006b", "ext": "csv", "id": "93b0158c-a76d-44a5-8b53-ca1d7a4424d1", "key": "Skype_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Skype_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Skype_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 4164, "storage_class": "L"}, "Snapchat_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:9961612ca81e7db7b55c4dc19d912220", "ext": "csv", "id": "c30138b9-c454-4bda-ad99-191823b21010", "key": "Snapchat_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Snapchat_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Snapchat_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 101829, "storage_class": "L"}, "Twitter_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:c5ebbb62368e2c6b8dcfbfdf1ceb1f8e", "ext": "csv", "id": "3eb559ad-0cb7-46df-b1b7-16e4f1b5b3ed", "key": "Twitter_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Twitter_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Twitter_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 136058, "storage_class": "L"}, "Whatsapp_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:b714bf6d85820711fe18afbf92404e25", "ext": "csv", "id": "269ec097-82a3-498c-9c8a-cbaf22baeae0", "key": "Whatsapp_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Whatsapp_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Whatsapp_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 33408, "storage_class": "L"}, "YouTube_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:e520bf1d7e845b91c8645aa5f4a2f868", "ext": "csv", "id": "e8123a98-aa76-49e5-ae9c-80da6c26c4a7", "key": "YouTube_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/YouTube_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/YouTube_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 202391, "storage_class": "L"}, "atlassian_access_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:e74319f03df1d6bbe0328a83484f3e9e", "ext": "csv", "id": "812b1ff6-9af3-451e-a1dc-fdc2e868fc8d", "key": "atlassian_access_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_access_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_access_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 531, "storage_class": "L"}, "atlassian_bitbucket_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:ed2544289b464907e693b307b411a51b", "ext": "csv", "id": "b909f7ff-22db-4deb-8090-e3b9493dd334", "key": "atlassian_bitbucket_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_bitbucket_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_bitbucket_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 3828, "storage_class": "L"}, "atlassian_confluence_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:0290b9afb8140eac1bb6e587bf76c9b9", "ext": "csv", "id": "9d37570e-8c59-40e4-9cd1-4e0e257e9b29", "key": "atlassian_confluence_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_confluence_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_confluence_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 2450, "storage_class": "L"}, "atlassian_developers_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:cea7aed2e0dc6dcd4371300d9e090a33", "ext": "csv", "id": "00233b28-5a49-4cbc-9ac9-8ea223532a80", "key": "atlassian_developers_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_developers_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_developers_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 8548, "storage_class": "L"}, "atlassian_global-status_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:db4b0865edeec1d60862490c35a0e7bf", "ext": "csv", "id": "43fe1e21-8898-4621-971a-b471efe30c6a", "key": "atlassian_global-status_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_global-status_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_global-status_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 563, "storage_class": "L"}, "atlassian_jira-align_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:222779357b82a89101fabd809ceb2018", "ext": "csv", "id": "9b12e67f-ed35-4b6c-8704-a912fbd0675d", "key": "atlassian_jira-align_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_jira-align_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_jira-align_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 182, "storage_class": "L"}, "atlassian_jira-core_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:50f66e293177df62852204e1286af654", "ext": "csv", "id": "3105ba72-dac0-4e27-aa8c-7d9b85d9e8f2", "key": "atlassian_jira-core_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_jira-core_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_jira-core_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 1952, "storage_class": "L"}, "atlassian_jira-service-desk_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:9a9a736b06785ce2df890f3d8e87bf88", "ext": "csv", "id": "f6dadc34-08fe-4556-aa54-38b30bc1ab99", "key": "atlassian_jira-service-desk_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_jira-service-desk_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_jira-service-desk_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 2533, "storage_class": "L"}, "atlassian_jira-software_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:4eab5c1499f406f07ac1568f79f88f28", "ext": "csv", "id": "a4c3c698-b6a2-4c00-a6d7-245b1183ee9c", "key": "atlassian_jira-software_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_jira-software_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_jira-software_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 2284, "storage_class": "L"}, "atlassian_opsgenie_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:a3f07831af250cbe53a9f85d49b7f4d9", "ext": "csv", "id": "ffd723fd-6d9e-46a8-af36-63a0b4beefe4", "key": "atlassian_opsgenie_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_opsgenie_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_opsgenie_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 1668, "storage_class": "L"}, "atlassian_partners_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:e6cbb20beb73c6884215d5c8db5232de", "ext": "csv", "id": "199e6279-d629-423f-b72a-46344912717b", "key": "atlassian_partners_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_partners_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_partners_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 496, "storage_class": "L"}, "atlassian_statuspage_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:5e57c23270d81e41af4454ea1404750a", "ext": "csv", "id": "4f3909d5-9e47-41f0-8fab-4951db023ff2", "key": "atlassian_statuspage_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_statuspage_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_statuspage_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 713, "storage_class": "L"}, "atlassian_support_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:c5276ee88703163d6061af76c4dbd237", "ext": "csv", "id": "b73084ca-0fd0-49f3-98ca-209925092458", "key": "atlassian_support_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_support_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_support_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 2600, "storage_class": "L"}, "atlassian_trello_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:28296b7045a63f952a8ca60e381d59f8", "ext": "csv", "id": "0bc35c17-4caa-4cb9-a1e4-d3aec04d512f", "key": "atlassian_trello_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_trello_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_trello_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 1406, "storage_class": "L"}, "cubecraft_online_game.csv": {"access": {"hidden": false}, "checksum": "md5:3d4b30863e838aa438897ddb72fc22b9", "ext": "csv", "id": "f0947c10-29d8-42cb-808f-fbc1ab7995eb", "key": "cubecraft_online_game.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/cubecraft_online_game.csv/content", "self": "https://zenodo.org/api/records/14712442/files/cubecraft_online_game.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 2622, "storage_class": "L"}, "discord_global-status_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:aa0eab5f042b1005f261144eb2c78e58", "ext": "csv", "id": "a0c8e950-01d3-4621-ac42-83cbefabeec0", "key": "discord_global-status_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/discord_global-status_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/discord_global-status_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 2224, "storage_class": "L"}, "github-status_global-status_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:e563bd47cfa40546de75a8685b548116", "ext": "csv", "id": "a78a1625-0ee4-4b40-a8c7-62944c920c49", "key": "github-status_global-status_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/github-status_global-status_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/github-status_global-status_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 16372, "storage_class": "L"}, "hive_online_game.csv": {"access": {"hidden": false}, "checksum": "md5:9ebf2d6c13d882b90d4b6a07c9caad2e", "ext": "csv", "id": "37760c33-42ea-46d4-bc26-618fd00778b1", "key": "hive_online_game.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/hive_online_game.csv/content", "self": "https://zenodo.org/api/records/14712442/files/hive_online_game.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 3286, "storage_class": "L"}, "hypixel_online_game.csv": {"access": {"hidden": false}, "checksum": "md5:83ec0347440ab54a2fedaedc097007f4", "ext": "csv", "id": "02c87506-32e1-4633-975b-bba471b85999", "key": "hypixel_online_game.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/hypixel_online_game.csv/content", "self": "https://zenodo.org/api/records/14712442/files/hypixel_online_game.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 4372, "storage_class": "L"}, "minehut_online_game.csv": {"access": {"hidden": false}, "checksum": "md5:0d0d04189283dda1374a485bf07bf94b", "ext": "csv", "id": "89a210ba-5db5-4cd7-b31e-f65c23dec509", "key": "minehut_online_game.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/minehut_online_game.csv/content", "self": "https://zenodo.org/api/records/14712442/files/minehut_online_game.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 13264, "storage_class": "L"}, "runescape_online_game.csv": {"access": {"hidden": false}, "checksum": "md5:c13c0bcd35d8ca848201dfce4a2ca096", "ext": "csv", "id": "8e95e26c-e59b-4ae2-b2fd-aacc7a6a68ed", "key": "runescape_online_game.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/runescape_online_game.csv/content", "self": "https://zenodo.org/api/records/14712442/files/runescape_online_game.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 121555, "storage_class": "L"}, "slack_global-status_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:5a92ffedfda8c826e5ba4aeec4ace6fb", "ext": "csv", "id": "5bf794f1-2a8b-4c0a-948e-5e448d6ccda4", "key": "slack_global-status_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/slack_global-status_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/slack_global-status_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 16010, "storage_class": "L"}}, "order": [], "total_bytes": 2003068}, "id": "14712442", "is_draft": false, "is_published": true, "links": {"access": "https://zenodo.org/api/records/14712442/access", "access_grants": "https://zenodo.org/api/records/14712442/access/grants", "access_links": "https://zenodo.org/api/records/14712442/access/links", "access_request": "https://zenodo.org/api/records/14712442/access/request", "access_users": "https://zenodo.org/api/records/14712442/access/users", "communities": "https://zenodo.org/api/records/14712442/communities", "communities-suggestions": "https://zenodo.org/api/records/14712442/communities-suggestions", "doi": "https://doi.org/10.5281/zenodo.14712442", "draft": "https://zenodo.org/api/records/14712442/draft", "file_modification": "https://zenodo.org/api/records/14712442/file-modification", "files": "https://zenodo.org/api/records/14712442/files", "latest": "https://zenodo.org/api/records/14712442/versions/latest", "latest_html": "https://zenodo.org/records/14712442/latest", "media_files": "https://zenodo.org/api/records/14712442/media-files", "parent": "https://zenodo.org/api/records/14712441", "parent_doi": "https://doi.org/10.5281/zenodo.14712441", "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14712441", "parent_html": "https://zenodo.org/records/14712441", "preview_html": "https://zenodo.org/records/14712442?preview=1", "quota_increase": "https://zenodo.org/api/records/14712442/quota-increase", "request_deletion": "https://zenodo.org/api/records/14712442/request-deletion", "requests": "https://zenodo.org/api/records/14712442/requests", "reserve_doi": "https://zenodo.org/api/records/14712442/draft/pids/doi", "self": "https://zenodo.org/api/records/14712442", "self_doi": "https://doi.org/10.5281/zenodo.14712442", "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14712442", "self_html": "https://zenodo.org/records/14712442", "self_iiif_manifest": "https://zenodo.org/api/iiif/record:14712442/manifest", "self_iiif_sequence": "https://zenodo.org/api/iiif/record:14712442/sequence/default", "versions": "https://zenodo.org/api/records/14712442/versions"}, "media_files": {"count": 0, "enabled": false, "entries": {}, "order": [], "total_bytes": 0}, "metadata": {"creators": [{"affiliations": [{"id": "008xxew50", "identifiers": [{"identifier": "008xxew50", "scheme": "ror"}, {"identifier": "grid.12380.38", "scheme": "grid"}, {"identifier": "0000 0004 1754 9227", "scheme": "isni"}], "name": "Vrije Universiteit Amsterdam"}], "person_or_org": {"family_name": "Talluri", "given_name": "Sacheendra", "identifiers": [{"identifier": "0000-0003-3461-4919", "scheme": "orcid"}], "name": "Talluri, Sacheendra", "type": "personal"}, "role": {"id": "projectleader", "title": {"de": "ProjektleiterIn", "en": "Project leader"}}}, {"person_or_org": {"family_name": "Niewenhuis", "given_name": "Dante", "identifiers": [{"identifier": "0000-0002-9114-1364", "scheme": "orcid"}], "name": "Niewenhuis, Dante", "type": "personal"}, "role": {"id": "researcher", "title": {"de": "WissenschaftlerIn", "en": "Researcher"}}}, {"affiliations": [{"id": "008xxew50", "identifiers": [{"identifier": "008xxew50", "scheme": "ror"}, {"identifier": "grid.12380.38", "scheme": "grid"}, {"identifier": "0000 0004 1754 9227", "scheme": "isni"}], "name": "Vrije Universiteit Amsterdam"}], "person_or_org": {"family_name": "Chu", "given_name": "Xiaoyu", "identifiers": [{"identifier": "0000-0002-0353-7968", "scheme": "orcid"}], "name": "Chu, Xiaoyu", "type": "personal"}, "role": {"id": "researcher", "title": {"de": "WissenschaftlerIn", "en": "Researcher"}}}, {"affiliations": [{"name": "Vrije Universiteit Amsterdam"}], "person_or_org": {"family_name": "Iosup", "given_name": "Alexandru", "identifiers": [{"identifier": "0000-0001-8030-9398", "scheme": "orcid"}], "name": "Iosup, Alexandru", "type": "personal"}, "role": {"id": "supervisor", "title": {"de": "SupervisorIn", "en": "Supervisor"}}}, {"affiliations": [{"id": "008xxew50", "identifiers": [{"identifier": "008xxew50", "scheme": "ror"}, {"identifier": "grid.12380.38", "scheme": "grid"}, {"identifier": "0000 0004 1754 9227", "scheme": "isni"}], "name": "Vrije Universiteit Amsterdam"}], "person_or_org": {"family_name": "Kyselica", "given_name": "Jakob", "name": "Kyselica, Jakob", "type": "personal"}, "role": {"id": "datacollector", "title": {"de": "DatensammlerIn", "en": "Data collector"}}}, {"affiliations": [{"id": "008xxew50", "identifiers": [{"identifier": "008xxew50", "scheme": "ror"}, {"identifier": "grid.12380.38", "scheme": "grid"}, {"identifier": "0000 0004 1754 9227", "scheme": "isni"}], "name": "Vrije Universiteit Amsterdam"}], "person_or_org": {"family_name": "Cetin", "given_name": "Mehmet", "name": "Cetin, Mehmet", "type": "personal"}, "role": {"id": "datacollector", "title": {"de": "DatensammlerIn", "en": "Data collector"}}}, {"affiliations": [{"id": "008xxew50", "identifiers": [{"identifier": "008xxew50", "scheme": "ror"}, {"identifier": "grid.12380.38", "scheme": "grid"}, {"identifier": "0000 0004 1754 9227", "scheme": "isni"}], "name": "Vrije Universiteit Amsterdam"}], "person_or_org": {"family_name": "Balgavy", "given_name": "Alexander", "name": "Balgavy, Alexander", "type": "personal"}, "role": {"id": "annotator", "title": {"de": "Kommentator", "en": "Annotator", "sv": "Annotator"}}}], "dates": [{"date": "2025-01-21", "type": {"id": "available", "title": {"de": "Verf\u00fcgbar", "en": "Available"}}}], "description": "\u003cp\u003eThe cloud uptime archive is a collection of failure traces from different cloud services. For some services, the traces have been collected from both the service operator and user reports to failure reporting websites such as Outage Report.\u003c/p\u003e\n\u003cp\u003eThe traces folder contains a different csv file for each service-source pair. Each trace is in the following format:\u003c/p\u003e\n\u003ctable\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd\u003e\u003cstrong\u003eStart time\u003c/strong\u003e\u003c/td\u003e\n\u003ctd\u003e\u003cstrong\u003eEnd time\u003c/strong\u003e\u003c/td\u003e\n\u003ctd\u003e\u003cstrong\u003eSeverity\u003c/strong\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003etimestamp\u003c/td\u003e\n\u003ctd\u003etimestamp\u003c/td\u003e\n\u003ctd\u003evalue between 0-1\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003e...\u003c/td\u003e\n\u003ctd\u003e...\u003c/td\u003e\n\u003ctd\u003e...\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e", "publication_date": "2025-01-21", "publisher": "Zenodo", "resource_type": {"id": "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "A short and simple permissive license with conditions only requiring preservation of copyright and license notices. Licensed works, modifications, and larger works may be distributed under different terms and without source code."}, "id": "mit", "props": {"scheme": "spdx", "url": "https://opensource.org/licenses/MIT"}, "title": {"en": "MIT License"}}], "subjects": [{"id": "mesh:D000067917", "scheme": "MeSH", "subject": "Cloud Computing"}, {"id": "mesh:D003199", "scheme": "MeSH", "subject": "Computer Systems"}, {"subject": "Availability"}, {"subject": "Reliability"}, {"id": "mesh:D003198", "scheme": "MeSH", "subject": "Computer Simulation"}], "title": "Cloud Uptime Archive - Traces of Cloud/Web/Games Failure and Availability", "version": "0.1"}, "parent": {"access": {"owned_by": {"user": "245960"}, "settings": {"accept_conditions_text": null, "allow_guest_requests": false, "allow_user_requests": false, "secret_link_expiration": 0}}, "communities": {}, "id": "14712441", "pids": {"doi": {"client": "datacite", "identifier": "10.5281/zenodo.14712441", "provider": "datacite"}}}, "pids": {"doi": {"client": "datacite", "identifier": "10.5281/zenodo.14712442", "provider": "datacite"}, "oai": {"identifier": "oai:zenodo.org:14712442", "provider": "oai"}}, "revision_id": 4, "stats": {"all_versions": {"data_volume": 224344003.0, "downloads": 3939, "unique_downloads": 3851, "unique_views": 732, "views": 778}, "this_version": {"data_volume": 224344003.0, "downloads": 3939, "unique_downloads": 3851, "unique_views": 732, "views": 778}}, "status": "published", "swh": {}, "ui": {"access_status": {"description_l10n": "The record and files are publicly accessible.", "embargo_date_l10n": null, "icon": "unlock", "id": "open", "message_class": "", "title_l10n": "Open"}, "created_date_l10n_long": "January 21, 2025", "creators": {"affiliations": [[1, "Vrije Universiteit Amsterdam", "008xxew50"]], "creators": [{"affiliations": [[1, "Vrije Universiteit Amsterdam"]], "person_or_org": {"family_name": "Talluri", "given_name": "Sacheendra", "identifiers": [{"identifier": "0000-0003-3461-4919", "scheme": "orcid"}], "name": "Talluri, Sacheendra", "type": "personal"}, "role": {"id": "projectleader", "title": "Project leader"}}, {"person_or_org": {"family_name": "Niewenhuis", "given_name": "Dante", "identifiers": [{"identifier": "0000-0002-9114-1364", "scheme": "orcid"}], "name": "Niewenhuis, Dante", "type": "personal"}, "role": {"id": "researcher", "title": "Researcher"}}, {"affiliations": [[1, "Vrije Universiteit Amsterdam"]], "person_or_org": {"family_name": "Chu", "given_name": "Xiaoyu", "identifiers": [{"identifier": "0000-0002-0353-7968", "scheme": "orcid"}], "name": "Chu, Xiaoyu", "type": "personal"}, "role": {"id": "researcher", "title": "Researcher"}}, {"affiliations": [[1, "Vrije Universiteit Amsterdam"]], "person_or_org": {"family_name": "Iosup", "given_name": "Alexandru", "identifiers": [{"identifier": "0000-0001-8030-9398", "scheme": "orcid"}], "name": "Iosup, Alexandru", "type": "personal"}, "role": {"id": "supervisor", "title": "Supervisor"}}, {"affiliations": [[1, "Vrije Universiteit Amsterdam"]], "person_or_org": {"family_name": "Kyselica", "given_name": "Jakob", "name": "Kyselica, Jakob", "type": "personal"}, "role": {"id": "datacollector", "title": "Data collector"}}, {"affiliations": [[1, "Vrije Universiteit Amsterdam"]], "person_or_org": {"family_name": "Cetin", "given_name": "Mehmet", "name": "Cetin, Mehmet", "type": "personal"}, "role": {"id": "datacollector", "title": "Data collector"}}, {"affiliations": [[1, "Vrije Universiteit Amsterdam"]], "person_or_org": {"family_name": "Balgavy", "given_name": "Alexander", "name": "Balgavy, Alexander", "type": "personal"}, "role": {"id": "annotator", "title": "Annotator"}}]}, "custom_fields": {"code:codeRepository": "https://github.com/atlarge-research/cloud-uptime-archive"}, "dates": [{"date": "2025-01-21", "type": {"id": "available", "title_l10n": "Available"}}], "description_stripped": "The cloud uptime archive is a collection of failure traces from different cloud services. For some services, the traces have been collected from both the service operator and user reports to failure reporting websites such as Outage Report.\n\nThe traces folder contains a different csv file for each service-source pair. Each trace is in the following format:\n\n\n\n\nStart time\nEnd time\nSeverity\n\n\ntimestamp\ntimestamp\nvalue between 0-1\n\n\n...\n...\n...", "is_draft": false, "publication_date_l10n_long": "January 21, 2025", "publication_date_l10n_medium": "Jan 21, 2025", "resource_type": {"id": "dataset", "title_l10n": "Dataset"}, "rights": [{"description_l10n": "A short and simple permissive license with conditions only requiring preservation of copyright and license notices. Licensed works, modifications, and larger works may be distributed under different terms and without source code.", "id": "mit", "props": {"scheme": "spdx", "url": "https://opensource.org/licenses/MIT"}, "title_l10n": "MIT License"}], "updated_date_l10n_long": "January 21, 2025", "version": "0.1"}, "updated": "2025-01-21T14:28:32.025475+00:00", "versions": {"index": 1, "is_latest": true}}' data-preview='false'>
+        <div class="rel-p-1"></div>
+        <div class="ui fluid placeholder rel-mr-1 rel-ml-1"></div>
+        <div class="header">
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><div class="sidebar-container">
+  <h2 class="ui small top attached header">External resources</h2>
+  <dl id="external-resource" aria-label="External resources" class="ui bottom attached segment rdm-sidebar external resource details-list">
+
+    <dt class="ui tiny header">Indexed in</dt>
+      <ul class="ui list no-bullet m-0">
+              <li class="item flex align-items-center">
+
+                
+                  <img class="ui image" src="/static/images/openaire.svg" alt="" width="32">
+                
+
+                <div class="content">
+                  <a
+                    class="header"
+                    href="https://explore.openaire.eu/search/result?pid=10.5281/zenodo.14712442"
+                    target="_blank"
+                    rel="noreferrer"
+                  >OpenAIRE
+                  </a>
+
+                  </div>
+              </li></ul></dl>
+</div>
+<div
+  id="sidebar-communities-manage"
+  data-user-communities-memberships='{}'
+  data-record-community-endpoint='https://zenodo.org/api/records/14712442/communities'
+  data-record-community-search-endpoint='https://zenodo.org/api/records/14712442/communities-suggestions'
+  data-record-community-search-config='{"aggs": [{"aggName": "type", "field": "type", "title": "Type"}, {"aggName": "funder", "field": "metadata.funding.funder", "title": "Funders"}, {"aggName": "organization", "field": "metadata.organizations", "title": "Organizations"}], "appId": "InvenioAppRdm.RecordCommunitiesSuggestions", "defaultSortingOnEmptyQueryString": {"sortBy": "newest"}, "initialQueryState": {"filters": [], "hiddenParams": null, "layout": "list", "page": 1, "size": 10, "sortBy": "bestmatch"}, "layoutOptions": {"gridView": false, "listView": true}, "paginationOptions": {"defaultValue": 10, "maxTotalResults": 10000, "resultsPerPage": [{"text": "10", "value": 10}, {"text": "20", "value": 20}]}, "searchApi": {"axios": {"headers": {"Accept": "application/vnd.inveniordm.v1+json"}, "url": "https://zenodo.org/api/records/14712442/communities-suggestions", "withCredentials": true}, "invenio": {"requestSerializer": "InvenioRecordsResourcesRequestSerializer"}}, "sortOptions": [{"sortBy": "bestmatch", "text": "Best match"}, {"sortBy": "newest", "text": "Newest"}, {"sortBy": "oldest", "text": "Oldest"}], "sortOrderDisabled": true}'
+  data-record-user-community-search-endpoint=''
+  data-record-user-community-search-config='{"aggs": [{"aggName": "type", "field": "type", "title": "Type"}, {"aggName": "funder", "field": "metadata.funding.funder", "title": "Funders"}, {"aggName": "organization", "field": "metadata.organizations", "title": "Organizations"}], "appId": "InvenioAppRdm.RecordUserCommunitiesSuggestions", "defaultSortingOnEmptyQueryString": {"sortBy": "newest"}, "initialQueryState": {"filters": [], "hiddenParams": [["membership", "true"]], "layout": "list", "page": 1, "size": 10, "sortBy": "bestmatch"}, "layoutOptions": {"gridView": false, "listView": true}, "paginationOptions": {"defaultValue": 10, "maxTotalResults": 10000, "resultsPerPage": [{"text": "10", "value": 10}, {"text": "20", "value": 20}]}, "searchApi": {"axios": {"headers": {"Accept": "application/vnd.inveniordm.v1+json"}, "url": "https://zenodo.org/api/records/14712442/communities-suggestions", "withCredentials": true}, "invenio": {"requestSerializer": "InvenioRecordsResourcesRequestSerializer"}}, "sortOptions": [{"sortBy": "bestmatch", "text": "Best match"}, {"sortBy": "newest", "text": "Newest"}, {"sortBy": "oldest", "text": "Oldest"}], "sortOrderDisabled": true}'
+  data-pending-communities-search-config='{"aggs": [{"aggName": "type", "field": "type", "title": "Type"}, {"aggName": "status", "field": "status", "title": "Status"}], "appId": "InvenioAppRdm.RecordRequests", "defaultSortingOnEmptyQueryString": {"sortBy": "newest"}, "initialQueryState": {"filters": [], "hiddenParams": [["expand", "1"], ["is_open", "true"], ["type", "community-inclusion"], ["type", "community-submission"]], "layout": "list", "page": 1, "size": 10, "sortBy": "bestmatch"}, "layoutOptions": {"gridView": false, "listView": true}, "paginationOptions": {"defaultValue": 10, "maxTotalResults": 10000, "resultsPerPage": [{"text": "10", "value": 10}, {"text": "20", "value": 20}, {"text": "50", "value": 50}]}, "searchApi": {"axios": {"headers": {"Accept": "application/json"}, "url": "https://zenodo.org/api/records/14712442/requests", "withCredentials": true}, "invenio": {"requestSerializer": "InvenioRecordsResourcesRequestSerializer"}}, "sortOptions": [{"sortBy": "bestmatch", "text": "Best match"}, {"sortBy": "newest", "text": "Newest"}, {"sortBy": "oldest", "text": "Oldest"}, {"sortBy": "newestactivity", "text": "Newest activity"}, {"sortBy": "oldestactivity", "text": "Oldest activity"}], "sortOrderDisabled": true}'
+  data-permissions='{"can_edit": false, "can_immediately_delete": false, "can_manage": false, "can_media_read_files": true, "can_moderate": false, "can_new_version": false, "can_read_files": true, "can_remove_community_from_record": false, "can_request_deletion": false, "can_review": false, "can_update_draft": false, "can_view": false, "removable_community_ids": []}'
+  data-record='{"access": {"embargo": {"active": false, "reason": null}, "files": "public", "record": "public", "status": "open"}, "created": "2025-01-21T14:28:29.701848+00:00", "custom_fields": {"code:codeRepository": "https://github.com/atlarge-research/cloud-uptime-archive"}, "deletion_status": {"is_deleted": false, "status": "P"}, "expanded": {"parent": {"access": {"owned_by": {"active": null, "blocked_at": null, "confirmed_at": null, "email": "", "id": "245960", "is_current_user": false, "links": {"avatar": "https://zenodo.org/api/users/245960/avatar.svg", "records_html": "https://zenodo.org/search?q=parent.access.owned_by.user:245960", "self": "https://zenodo.org/api/users/245960"}, "profile": {"affiliations": "", "full_name": "Sacheendra Talluri"}, "username": "sacheendra", "verified_at": null}}}}, "files": {"count": 37, "enabled": true, "entries": {"2018_fixed_infra_cloud.parquet": {"access": {"hidden": false}, "checksum": "md5:85d488c2ba0cfb0be39337ce47a91206", "ext": "bin", "id": "3f0a8667-45a6-4821-9d43-0d140d93c67b", "key": "2018_fixed_infra_cloud.parquet", "links": {"content": "https://zenodo.org/api/records/14712442/files/2018_fixed_infra_cloud.parquet/content", "self": "https://zenodo.org/api/records/14712442/files/2018_fixed_infra_cloud.parquet"}, "metadata": {}, "mimetype": "application/octet-stream", "size": 351119, "storage_class": "L"}, "2019_fixed_infra_cloud.parquet": {"access": {"hidden": false}, "checksum": "md5:fc6b5a8fec1ebc58a0bf96bb93a9bc11", "ext": "bin", "id": "94bcc79b-3de7-4853-80ff-c5930af43d0a", "key": "2019_fixed_infra_cloud.parquet", "links": {"content": "https://zenodo.org/api/records/14712442/files/2019_fixed_infra_cloud.parquet/content", "self": "https://zenodo.org/api/records/14712442/files/2019_fixed_infra_cloud.parquet"}, "metadata": {}, "mimetype": "application/octet-stream", "size": 233851, "storage_class": "L"}, "2020_fixed_infra_cloud.parquet": {"access": {"hidden": false}, "checksum": "md5:dfd8b9f3078f3ba4c224db52484e3053", "ext": "bin", "id": "2beb80d6-fcef-4cb1-bb5e-8542e8270b14", "key": "2020_fixed_infra_cloud.parquet", "links": {"content": "https://zenodo.org/api/records/14712442/files/2020_fixed_infra_cloud.parquet/content", "self": "https://zenodo.org/api/records/14712442/files/2020_fixed_infra_cloud.parquet"}, "metadata": {}, "mimetype": "application/octet-stream", "size": 185103, "storage_class": "L"}, "Apple_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:d3f268d4142391a81fa05e7e03de78bd", "ext": "csv", "id": "add161d8-29a6-471b-bdba-b6faf2dbd2e1", "key": "Apple_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Apple_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Apple_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 1771, "storage_class": "L"}, "FB Msgr_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:68aeb8355e583c860f39fc07c718efec", "ext": "csv", "id": "bc4cb2e8-0334-4a2a-997e-0bc129dfe6cf", "key": "FB Msgr_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/FB%20Msgr_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/FB%20Msgr_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 10151, "storage_class": "L"}, "Facebook_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:42aa5fcf950fd0d78a9ba478836497a0", "ext": "csv", "id": "46a311ae-131a-49c5-9c69-598710059ef8", "key": "Facebook_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Facebook_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Facebook_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 165649, "storage_class": "L"}, "Github_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:abc216847ac285fcf096a683183e9d41", "ext": "csv", "id": "dfe52b4a-1e46-48c9-a59d-08147a050910", "key": "Github_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Github_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Github_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 3206, "storage_class": "L"}, "Gmail_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:e095f8ad837133a0c02c2b7a09482003", "ext": "csv", "id": "4565c3a0-4373-48fb-a9cd-78c61d6a81b5", "key": "Gmail_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Gmail_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Gmail_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 14665, "storage_class": "L"}, "Instagram_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:acfbbbef54098434d779a78b81acd63b", "ext": "csv", "id": "caac8749-0642-4aa1-8a19-49037b5c395d", "key": "Instagram_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Instagram_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Instagram_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 191384, "storage_class": "L"}, "Netflix_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:d2cb45f5725b00471e0bd4903f95154e", "ext": "csv", "id": "5b758505-d46d-4dbc-8c7e-947eb606cf38", "key": "Netflix_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Netflix_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Netflix_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 158860, "storage_class": "L"}, "Skype_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:7084f055c67f30da06de4868f861006b", "ext": "csv", "id": "93b0158c-a76d-44a5-8b53-ca1d7a4424d1", "key": "Skype_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Skype_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Skype_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 4164, "storage_class": "L"}, "Snapchat_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:9961612ca81e7db7b55c4dc19d912220", "ext": "csv", "id": "c30138b9-c454-4bda-ad99-191823b21010", "key": "Snapchat_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Snapchat_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Snapchat_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 101829, "storage_class": "L"}, "Twitter_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:c5ebbb62368e2c6b8dcfbfdf1ceb1f8e", "ext": "csv", "id": "3eb559ad-0cb7-46df-b1b7-16e4f1b5b3ed", "key": "Twitter_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Twitter_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Twitter_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 136058, "storage_class": "L"}, "Whatsapp_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:b714bf6d85820711fe18afbf92404e25", "ext": "csv", "id": "269ec097-82a3-498c-9c8a-cbaf22baeae0", "key": "Whatsapp_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/Whatsapp_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/Whatsapp_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 33408, "storage_class": "L"}, "YouTube_user_reported.csv": {"access": {"hidden": false}, "checksum": "md5:e520bf1d7e845b91c8645aa5f4a2f868", "ext": "csv", "id": "e8123a98-aa76-49e5-ae9c-80da6c26c4a7", "key": "YouTube_user_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/YouTube_user_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/YouTube_user_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 202391, "storage_class": "L"}, "atlassian_access_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:e74319f03df1d6bbe0328a83484f3e9e", "ext": "csv", "id": "812b1ff6-9af3-451e-a1dc-fdc2e868fc8d", "key": "atlassian_access_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_access_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_access_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 531, "storage_class": "L"}, "atlassian_bitbucket_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:ed2544289b464907e693b307b411a51b", "ext": "csv", "id": "b909f7ff-22db-4deb-8090-e3b9493dd334", "key": "atlassian_bitbucket_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_bitbucket_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_bitbucket_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 3828, "storage_class": "L"}, "atlassian_confluence_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:0290b9afb8140eac1bb6e587bf76c9b9", "ext": "csv", "id": "9d37570e-8c59-40e4-9cd1-4e0e257e9b29", "key": "atlassian_confluence_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_confluence_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_confluence_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 2450, "storage_class": "L"}, "atlassian_developers_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:cea7aed2e0dc6dcd4371300d9e090a33", "ext": "csv", "id": "00233b28-5a49-4cbc-9ac9-8ea223532a80", "key": "atlassian_developers_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_developers_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_developers_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 8548, "storage_class": "L"}, "atlassian_global-status_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:db4b0865edeec1d60862490c35a0e7bf", "ext": "csv", "id": "43fe1e21-8898-4621-971a-b471efe30c6a", "key": "atlassian_global-status_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_global-status_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_global-status_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 563, "storage_class": "L"}, "atlassian_jira-align_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:222779357b82a89101fabd809ceb2018", "ext": "csv", "id": "9b12e67f-ed35-4b6c-8704-a912fbd0675d", "key": "atlassian_jira-align_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_jira-align_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_jira-align_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 182, "storage_class": "L"}, "atlassian_jira-core_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:50f66e293177df62852204e1286af654", "ext": "csv", "id": "3105ba72-dac0-4e27-aa8c-7d9b85d9e8f2", "key": "atlassian_jira-core_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_jira-core_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_jira-core_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 1952, "storage_class": "L"}, "atlassian_jira-service-desk_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:9a9a736b06785ce2df890f3d8e87bf88", "ext": "csv", "id": "f6dadc34-08fe-4556-aa54-38b30bc1ab99", "key": "atlassian_jira-service-desk_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_jira-service-desk_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_jira-service-desk_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 2533, "storage_class": "L"}, "atlassian_jira-software_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:4eab5c1499f406f07ac1568f79f88f28", "ext": "csv", "id": "a4c3c698-b6a2-4c00-a6d7-245b1183ee9c", "key": "atlassian_jira-software_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_jira-software_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_jira-software_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 2284, "storage_class": "L"}, "atlassian_opsgenie_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:a3f07831af250cbe53a9f85d49b7f4d9", "ext": "csv", "id": "ffd723fd-6d9e-46a8-af36-63a0b4beefe4", "key": "atlassian_opsgenie_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_opsgenie_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_opsgenie_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 1668, "storage_class": "L"}, "atlassian_partners_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:e6cbb20beb73c6884215d5c8db5232de", "ext": "csv", "id": "199e6279-d629-423f-b72a-46344912717b", "key": "atlassian_partners_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_partners_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_partners_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 496, "storage_class": "L"}, "atlassian_statuspage_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:5e57c23270d81e41af4454ea1404750a", "ext": "csv", "id": "4f3909d5-9e47-41f0-8fab-4951db023ff2", "key": "atlassian_statuspage_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_statuspage_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_statuspage_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 713, "storage_class": "L"}, "atlassian_support_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:c5276ee88703163d6061af76c4dbd237", "ext": "csv", "id": "b73084ca-0fd0-49f3-98ca-209925092458", "key": "atlassian_support_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_support_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_support_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 2600, "storage_class": "L"}, "atlassian_trello_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:28296b7045a63f952a8ca60e381d59f8", "ext": "csv", "id": "0bc35c17-4caa-4cb9-a1e4-d3aec04d512f", "key": "atlassian_trello_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/atlassian_trello_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/atlassian_trello_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 1406, "storage_class": "L"}, "cubecraft_online_game.csv": {"access": {"hidden": false}, "checksum": "md5:3d4b30863e838aa438897ddb72fc22b9", "ext": "csv", "id": "f0947c10-29d8-42cb-808f-fbc1ab7995eb", "key": "cubecraft_online_game.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/cubecraft_online_game.csv/content", "self": "https://zenodo.org/api/records/14712442/files/cubecraft_online_game.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 2622, "storage_class": "L"}, "discord_global-status_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:aa0eab5f042b1005f261144eb2c78e58", "ext": "csv", "id": "a0c8e950-01d3-4621-ac42-83cbefabeec0", "key": "discord_global-status_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/discord_global-status_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/discord_global-status_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 2224, "storage_class": "L"}, "github-status_global-status_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:e563bd47cfa40546de75a8685b548116", "ext": "csv", "id": "a78a1625-0ee4-4b40-a8c7-62944c920c49", "key": "github-status_global-status_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/github-status_global-status_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/github-status_global-status_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 16372, "storage_class": "L"}, "hive_online_game.csv": {"access": {"hidden": false}, "checksum": "md5:9ebf2d6c13d882b90d4b6a07c9caad2e", "ext": "csv", "id": "37760c33-42ea-46d4-bc26-618fd00778b1", "key": "hive_online_game.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/hive_online_game.csv/content", "self": "https://zenodo.org/api/records/14712442/files/hive_online_game.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 3286, "storage_class": "L"}, "hypixel_online_game.csv": {"access": {"hidden": false}, "checksum": "md5:83ec0347440ab54a2fedaedc097007f4", "ext": "csv", "id": "02c87506-32e1-4633-975b-bba471b85999", "key": "hypixel_online_game.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/hypixel_online_game.csv/content", "self": "https://zenodo.org/api/records/14712442/files/hypixel_online_game.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 4372, "storage_class": "L"}, "minehut_online_game.csv": {"access": {"hidden": false}, "checksum": "md5:0d0d04189283dda1374a485bf07bf94b", "ext": "csv", "id": "89a210ba-5db5-4cd7-b31e-f65c23dec509", "key": "minehut_online_game.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/minehut_online_game.csv/content", "self": "https://zenodo.org/api/records/14712442/files/minehut_online_game.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 13264, "storage_class": "L"}, "runescape_online_game.csv": {"access": {"hidden": false}, "checksum": "md5:c13c0bcd35d8ca848201dfce4a2ca096", "ext": "csv", "id": "8e95e26c-e59b-4ae2-b2fd-aacc7a6a68ed", "key": "runescape_online_game.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/runescape_online_game.csv/content", "self": "https://zenodo.org/api/records/14712442/files/runescape_online_game.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 121555, "storage_class": "L"}, "slack_global-status_operator_reported.csv": {"access": {"hidden": false}, "checksum": "md5:5a92ffedfda8c826e5ba4aeec4ace6fb", "ext": "csv", "id": "5bf794f1-2a8b-4c0a-948e-5e448d6ccda4", "key": "slack_global-status_operator_reported.csv", "links": {"content": "https://zenodo.org/api/records/14712442/files/slack_global-status_operator_reported.csv/content", "self": "https://zenodo.org/api/records/14712442/files/slack_global-status_operator_reported.csv"}, "metadata": {}, "mimetype": "text/csv", "size": 16010, "storage_class": "L"}}, "order": [], "total_bytes": 2003068}, "id": "14712442", "is_draft": false, "is_published": true, "links": {"access": "https://zenodo.org/api/records/14712442/access", "access_grants": "https://zenodo.org/api/records/14712442/access/grants", "access_links": "https://zenodo.org/api/records/14712442/access/links", "access_request": "https://zenodo.org/api/records/14712442/access/request", "access_users": "https://zenodo.org/api/records/14712442/access/users", "communities": "https://zenodo.org/api/records/14712442/communities", "communities-suggestions": "https://zenodo.org/api/records/14712442/communities-suggestions", "doi": "https://doi.org/10.5281/zenodo.14712442", "draft": "https://zenodo.org/api/records/14712442/draft", "file_modification": "https://zenodo.org/api/records/14712442/file-modification", "files": "https://zenodo.org/api/records/14712442/files", "latest": "https://zenodo.org/api/records/14712442/versions/latest", "latest_html": "https://zenodo.org/records/14712442/latest", "media_files": "https://zenodo.org/api/records/14712442/media-files", "parent": "https://zenodo.org/api/records/14712441", "parent_doi": "https://doi.org/10.5281/zenodo.14712441", "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14712441", "parent_html": "https://zenodo.org/records/14712441", "preview_html": "https://zenodo.org/records/14712442?preview=1", "quota_increase": "https://zenodo.org/api/records/14712442/quota-increase", "request_deletion": "https://zenodo.org/api/records/14712442/request-deletion", "requests": "https://zenodo.org/api/records/14712442/requests", "reserve_doi": "https://zenodo.org/api/records/14712442/draft/pids/doi", "self": "https://zenodo.org/api/records/14712442", "self_doi": "https://doi.org/10.5281/zenodo.14712442", "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14712442", "self_html": "https://zenodo.org/records/14712442", "self_iiif_manifest": "https://zenodo.org/api/iiif/record:14712442/manifest", "self_iiif_sequence": "https://zenodo.org/api/iiif/record:14712442/sequence/default", "versions": "https://zenodo.org/api/records/14712442/versions"}, "media_files": {"count": 0, "enabled": false, "entries": {}, "order": [], "total_bytes": 0}, "metadata": {"creators": [{"affiliations": [{"id": "008xxew50", "identifiers": [{"identifier": "008xxew50", "scheme": "ror"}, {"identifier": "grid.12380.38", "scheme": "grid"}, {"identifier": "0000 0004 1754 9227", "scheme": "isni"}], "name": "Vrije Universiteit Amsterdam"}], "person_or_org": {"family_name": "Talluri", "given_name": "Sacheendra", "identifiers": [{"identifier": "0000-0003-3461-4919", "scheme": "orcid"}], "name": "Talluri, Sacheendra", "type": "personal"}, "role": {"id": "projectleader", "title": {"de": "ProjektleiterIn", "en": "Project leader"}}}, {"person_or_org": {"family_name": "Niewenhuis", "given_name": "Dante", "identifiers": [{"identifier": "0000-0002-9114-1364", "scheme": "orcid"}], "name": "Niewenhuis, Dante", "type": "personal"}, "role": {"id": "researcher", "title": {"de": "WissenschaftlerIn", "en": "Researcher"}}}, {"affiliations": [{"id": "008xxew50", "identifiers": [{"identifier": "008xxew50", "scheme": "ror"}, {"identifier": "grid.12380.38", "scheme": "grid"}, {"identifier": "0000 0004 1754 9227", "scheme": "isni"}], "name": "Vrije Universiteit Amsterdam"}], "person_or_org": {"family_name": "Chu", "given_name": "Xiaoyu", "identifiers": [{"identifier": "0000-0002-0353-7968", "scheme": "orcid"}], "name": "Chu, Xiaoyu", "type": "personal"}, "role": {"id": "researcher", "title": {"de": "WissenschaftlerIn", "en": "Researcher"}}}, {"affiliations": [{"name": "Vrije Universiteit Amsterdam"}], "person_or_org": {"family_name": "Iosup", "given_name": "Alexandru", "identifiers": [{"identifier": "0000-0001-8030-9398", "scheme": "orcid"}], "name": "Iosup, Alexandru", "type": "personal"}, "role": {"id": "supervisor", "title": {"de": "SupervisorIn", "en": "Supervisor"}}}, {"affiliations": [{"id": "008xxew50", "identifiers": [{"identifier": "008xxew50", "scheme": "ror"}, {"identifier": "grid.12380.38", "scheme": "grid"}, {"identifier": "0000 0004 1754 9227", "scheme": "isni"}], "name": "Vrije Universiteit Amsterdam"}], "person_or_org": {"family_name": "Kyselica", "given_name": "Jakob", "name": "Kyselica, Jakob", "type": "personal"}, "role": {"id": "datacollector", "title": {"de": "DatensammlerIn", "en": "Data collector"}}}, {"affiliations": [{"id": "008xxew50", "identifiers": [{"identifier": "008xxew50", "scheme": "ror"}, {"identifier": "grid.12380.38", "scheme": "grid"}, {"identifier": "0000 0004 1754 9227", "scheme": "isni"}], "name": "Vrije Universiteit Amsterdam"}], "person_or_org": {"family_name": "Cetin", "given_name": "Mehmet", "name": "Cetin, Mehmet", "type": "personal"}, "role": {"id": "datacollector", "title": {"de": "DatensammlerIn", "en": "Data collector"}}}, {"affiliations": [{"id": "008xxew50", "identifiers": [{"identifier": "008xxew50", "scheme": "ror"}, {"identifier": "grid.12380.38", "scheme": "grid"}, {"identifier": "0000 0004 1754 9227", "scheme": "isni"}], "name": "Vrije Universiteit Amsterdam"}], "person_or_org": {"family_name": "Balgavy", "given_name": "Alexander", "name": "Balgavy, Alexander", "type": "personal"}, "role": {"id": "annotator", "title": {"de": "Kommentator", "en": "Annotator", "sv": "Annotator"}}}], "dates": [{"date": "2025-01-21", "type": {"id": "available", "title": {"de": "Verf\u00fcgbar", "en": "Available"}}}], "description": "\u003cp\u003eThe cloud uptime archive is a collection of failure traces from different cloud services. For some services, the traces have been collected from both the service operator and user reports to failure reporting websites such as Outage Report.\u003c/p\u003e\n\u003cp\u003eThe traces folder contains a different csv file for each service-source pair. Each trace is in the following format:\u003c/p\u003e\n\u003ctable\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd\u003e\u003cstrong\u003eStart time\u003c/strong\u003e\u003c/td\u003e\n\u003ctd\u003e\u003cstrong\u003eEnd time\u003c/strong\u003e\u003c/td\u003e\n\u003ctd\u003e\u003cstrong\u003eSeverity\u003c/strong\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003etimestamp\u003c/td\u003e\n\u003ctd\u003etimestamp\u003c/td\u003e\n\u003ctd\u003evalue between 0-1\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003e...\u003c/td\u003e\n\u003ctd\u003e...\u003c/td\u003e\n\u003ctd\u003e...\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e", "publication_date": "2025-01-21", "publisher": "Zenodo", "resource_type": {"id": "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "A short and simple permissive license with conditions only requiring preservation of copyright and license notices. Licensed works, modifications, and larger works may be distributed under different terms and without source code."}, "id": "mit", "props": {"scheme": "spdx", "url": "https://opensource.org/licenses/MIT"}, "title": {"en": "MIT License"}}], "subjects": [{"id": "mesh:D000067917", "scheme": "MeSH", "subject": "Cloud Computing"}, {"id": "mesh:D003199", "scheme": "MeSH", "subject": "Computer Systems"}, {"subject": "Availability"}, {"subject": "Reliability"}, {"id": "mesh:D003198", "scheme": "MeSH", "subject": "Computer Simulation"}], "title": "Cloud Uptime Archive - Traces of Cloud/Web/Games Failure and Availability", "version": "0.1"}, "parent": {"access": {"owned_by": {"user": "245960"}, "settings": {"accept_conditions_text": null, "allow_guest_requests": false, "allow_user_requests": false, "secret_link_expiration": 0}}, "communities": {}, "id": "14712441", "pids": {"doi": {"client": "datacite", "identifier": "10.5281/zenodo.14712441", "provider": "datacite"}}}, "pids": {"doi": {"client": "datacite", "identifier": "10.5281/zenodo.14712442", "provider": "datacite"}, "oai": {"identifier": "oai:zenodo.org:14712442", "provider": "oai"}}, "revision_id": 4, "stats": {"all_versions": {"data_volume": 224344003.0, "downloads": 3939, "unique_downloads": 3851, "unique_views": 732, "views": 778}, "this_version": {"data_volume": 224344003.0, "downloads": 3939, "unique_downloads": 3851, "unique_views": 732, "views": 778}}, "status": "published", "swh": {}, "ui": {"access_status": {"description_l10n": "The record and files are publicly accessible.", "embargo_date_l10n": null, "icon": "unlock", "id": "open", "message_class": "", "title_l10n": "Open"}, "created_date_l10n_long": "January 21, 2025", "creators": {"affiliations": [[1, "Vrije Universiteit Amsterdam", "008xxew50"]], "creators": [{"affiliations": [[1, "Vrije Universiteit Amsterdam"]], "person_or_org": {"family_name": "Talluri", "given_name": "Sacheendra", "identifiers": [{"identifier": "0000-0003-3461-4919", "scheme": "orcid"}], "name": "Talluri, Sacheendra", "type": "personal"}, "role": {"id": "projectleader", "title": "Project leader"}}, {"person_or_org": {"family_name": "Niewenhuis", "given_name": "Dante", "identifiers": [{"identifier": "0000-0002-9114-1364", "scheme": "orcid"}], "name": "Niewenhuis, Dante", "type": "personal"}, "role": {"id": "researcher", "title": "Researcher"}}, {"affiliations": [[1, "Vrije Universiteit Amsterdam"]], "person_or_org": {"family_name": "Chu", "given_name": "Xiaoyu", "identifiers": [{"identifier": "0000-0002-0353-7968", "scheme": "orcid"}], "name": "Chu, Xiaoyu", "type": "personal"}, "role": {"id": "researcher", "title": "Researcher"}}, {"affiliations": [[1, "Vrije Universiteit Amsterdam"]], "person_or_org": {"family_name": "Iosup", "given_name": "Alexandru", "identifiers": [{"identifier": "0000-0001-8030-9398", "scheme": "orcid"}], "name": "Iosup, Alexandru", "type": "personal"}, "role": {"id": "supervisor", "title": "Supervisor"}}, {"affiliations": [[1, "Vrije Universiteit Amsterdam"]], "person_or_org": {"family_name": "Kyselica", "given_name": "Jakob", "name": "Kyselica, Jakob", "type": "personal"}, "role": {"id": "datacollector", "title": "Data collector"}}, {"affiliations": [[1, "Vrije Universiteit Amsterdam"]], "person_or_org": {"family_name": "Cetin", "given_name": "Mehmet", "name": "Cetin, Mehmet", "type": "personal"}, "role": {"id": "datacollector", "title": "Data collector"}}, {"affiliations": [[1, "Vrije Universiteit Amsterdam"]], "person_or_org": {"family_name": "Balgavy", "given_name": "Alexander", "name": "Balgavy, Alexander", "type": "personal"}, "role": {"id": "annotator", "title": "Annotator"}}]}, "custom_fields": {"code:codeRepository": "https://github.com/atlarge-research/cloud-uptime-archive"}, "dates": [{"date": "2025-01-21", "type": {"id": "available", "title_l10n": "Available"}}], "description_stripped": "The cloud uptime archive is a collection of failure traces from different cloud services. For some services, the traces have been collected from both the service operator and user reports to failure reporting websites such as Outage Report.\n\nThe traces folder contains a different csv file for each service-source pair. Each trace is in the following format:\n\n\n\n\nStart time\nEnd time\nSeverity\n\n\ntimestamp\ntimestamp\nvalue between 0-1\n\n\n...\n...\n...", "is_draft": false, "publication_date_l10n_long": "January 21, 2025", "publication_date_l10n_medium": "Jan 21, 2025", "resource_type": {"id": "dataset", "title_l10n": "Dataset"}, "rights": [{"description_l10n": "A short and simple permissive license with conditions only requiring preservation of copyright and license notices. Licensed works, modifications, and larger works may be distributed under different terms and without source code.", "id": "mit", "props": {"scheme": "spdx", "url": "https://opensource.org/licenses/MIT"}, "title_l10n": "MIT License"}], "updated_date_l10n_long": "January 21, 2025", "version": "0.1"}, "updated": "2025-01-21T14:28:32.025475+00:00", "versions": {"index": 1, "is_latest": true}}'
+  data-record-requests='{}'
+  class='sidebar-container'
+>
+
+  <h2 class="ui medium top attached header">Communities</h2>
+
+  <div class="ui segment bottom attached rdm-sidebar">
+    <div class="ui fluid placeholder">
+      <div class="image header">
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+      <div class="image header">
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+      <div class="image header">
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <div class="sidebar-container">
+    <h2 class="ui medium top attached header mt-0">Keywords and subjects</h2>
+    <div id="keywords-and-subjects" aria-label="Keywords and subjects"
+            class="ui segment bottom attached rdm-sidebar">
+  
+  
+  <h3 class="hidden">Keywords</h3>
+  <ul class="ui horizontal list no-bullets subjects">
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22Availability%22"
+          class="subject"
+          title="Search results for Availability"
+      >
+        Availability
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.subject:%22Reliability%22"
+          class="subject"
+          title="Search results for Reliability"
+      >
+        Reliability
+      </a>
+    </li>
+  </ul>
+  
+  <h3 class="ui tiny header">MeSH</h3>
+  <ul class="ui horizontal list no-bullets subjects">
+    <li class="item">
+      <a href="/search?q=metadata.subjects.id:%22mesh:D000067917%22"
+         class="subject"
+         title="Search results for Cloud Computing"
+      >
+        Cloud Computing
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.id:%22mesh:D003199%22"
+         class="subject"
+         title="Search results for Computer Systems"
+      >
+        Computer Systems
+      </a>
+    </li>
+    <li class="item">
+      <a href="/search?q=metadata.subjects.id:%22mesh:D003198%22"
+         class="subject"
+         title="Search results for Computer Simulation"
+      >
+        Computer Simulation
+      </a>
+    </li>
+  </ul>
+
+    </div>
+  </div>
+
+
+<div class="sidebar-container">
+  <h2 class="ui medium top attached header mt-0">Details</h2>
+  <div id="record-details" class="ui segment bottom attached rdm-sidebar">
+
+    <dl class="details-list">
+      
+
+ 
+  <dt class="ui tiny header">DOI
+    
+  </dt>
+  <dd>
+    <span class="get-badge details-doi-section" data-toggle="tooltip" data-placement="bottom">
+      <img id='record-doi-badge' data-target="[data-modal='10.5281/zenodo.14712442']" title="Get the DOI badge!"
+        src="/badge/DOI/10.5281/zenodo.14712442.svg" alt="10.5281/zenodo.14712442" />
+      <div id="copy-button-record-doi-badge" class="copy-doi-button" data-value=https://doi.org/10.5281/zenodo.14712442 data-size="mini"></div>
+    </span>
+
+    <div id="doi-modal" class="ui modal fade badge-modal" data-modal="10.5281/zenodo.14712442">
+      <div class="header">DOI Badge</div>
+      <div class="content">
+        <h4>
+          <small>DOI</small>
+        </h4>
+        <h4>
+          <pre>10.5281/zenodo.14712442</pre>
+        </h4>
+        
+        
+
+    <h3 class="ui small header">
+      Markdown
+    </h3>
+    <div class="ui message code">
+      <pre>[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.14712442.svg)](https://doi.org/10.5281/zenodo.14712442)</pre>
+    </div>
+
+    <h3 class="ui small header">
+      reStructuredText
+    </h3>
+      <div class="ui message code">
+        <pre>.. image:: https://zenodo.org/badge/DOI/10.5281/zenodo.14712442.svg
+  :target: https://doi.org/10.5281/zenodo.14712442</pre>
+      </div>
+
+    <h3 class="ui small header">
+      HTML
+    </h3>
+    <div class="ui message code">
+      <pre>&lt;a href="https://doi.org/10.5281/zenodo.14712442"&gt;&lt;img src="https://zenodo.org/badge/DOI/10.5281/zenodo.14712442.svg" alt="DOI"&gt;&lt;/a&gt;</pre>
+    </div>
+
+    <h3 class="ui small header">
+      Image URL
+    </h3>
+    <div class="ui message code">
+      <pre>https://zenodo.org/badge/DOI/10.5281/zenodo.14712442.svg</pre>
+    </div>
+
+    <h3 class="ui small header">
+    Target URL
+    </h3>
+    <div class="ui message code">
+      <pre>https://doi.org/10.5281/zenodo.14712442</pre>
+    </div>
+      </div>
+    </div>
+  </dd>
+
+      
+      
+  <dt class="ui tiny header">Resource type</dt>
+  <dd>Dataset</dd>
+      
+      
+  <dt class="ui tiny header">Publisher</dt>
+  <dd>Zenodo</dd>
+      
+      
+      
+      
+      
+      
+      
+    </dl>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+  <div class="sidebar-container">
+    <h2 class="ui medium top attached header mt-0">Rights</h2>
+    <div id="licenses" class="ui segment bottom attached rdm-sidebar">
+      <dl class="details-list">
+      
+        <dt class="ui tiny header">License</dt>
+            
+            
+            <dd id="license-mit-1">
+              <div class="license">
+                
+                  <a class="license-content" href="https://opensource.org/licenses/MIT" target="_blank"
+                     rel="noopener noreferrer" title="Opens in new tab">
+                    
+  
+  <span class="title-text">
+    MIT License
+  </span>
+
+                  </a>
+                
+              </div>
+            </dd>
+          
+      
+      
+      </dl>
+    </div>
+  </div>
+
+<div class="sidebar-container">
+  <h2 class="ui medium top attached header mt-0">Citation</h2>
+  <div id="citation" class="ui segment bottom attached rdm-sidebar"><div id="recordCitation"
+  data-record-links='{"access": "https://zenodo.org/api/records/14712442/access", "access_grants": "https://zenodo.org/api/records/14712442/access/grants", "access_links": "https://zenodo.org/api/records/14712442/access/links", "access_request": "https://zenodo.org/api/records/14712442/access/request", "access_users": "https://zenodo.org/api/records/14712442/access/users", "communities": "https://zenodo.org/api/records/14712442/communities", "communities-suggestions": "https://zenodo.org/api/records/14712442/communities-suggestions", "doi": "https://doi.org/10.5281/zenodo.14712442", "draft": "https://zenodo.org/api/records/14712442/draft", "file_modification": "https://zenodo.org/api/records/14712442/file-modification", "files": "https://zenodo.org/api/records/14712442/files", "latest": "https://zenodo.org/api/records/14712442/versions/latest", "latest_html": "https://zenodo.org/records/14712442/latest", "media_files": "https://zenodo.org/api/records/14712442/media-files", "parent": "https://zenodo.org/api/records/14712441", "parent_doi": "https://doi.org/10.5281/zenodo.14712441", "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14712441", "parent_html": "https://zenodo.org/records/14712441", "preview_html": "https://zenodo.org/records/14712442?preview=1", "quota_increase": "https://zenodo.org/api/records/14712442/quota-increase", "request_deletion": "https://zenodo.org/api/records/14712442/request-deletion", "requests": "https://zenodo.org/api/records/14712442/requests", "reserve_doi": "https://zenodo.org/api/records/14712442/draft/pids/doi", "self": "https://zenodo.org/api/records/14712442", "self_doi": "https://doi.org/10.5281/zenodo.14712442", "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14712442", "self_html": "https://zenodo.org/records/14712442", "self_iiif_manifest": "https://zenodo.org/api/iiif/record:14712442/manifest", "self_iiif_sequence": "https://zenodo.org/api/iiif/record:14712442/sequence/default", "versions": "https://zenodo.org/api/records/14712442/versions"}'
+  data-record-citation='"Talluri, S., Niewenhuis, D., Chu, X., Iosup, A., Kyselica, J., Cetin, M., \u0026 Balgavy, A. (2025). Cloud Uptime Archive - Traces of Cloud/Web/Games Failure and Availability (Version 0.1) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.14712442"'
+  data-styles='[["apa", "APA"], ["harvard-cite-them-right", "Harvard"], ["modern-language-association", "MLA"], ["nlm-citation-sequence", "Vancouver"], ["chicago-notes-bibliography", "Chicago"], ["ieee", "IEEE"]]'
+  data-defaultstyle='"apa"'
+  data-include-deleted='false'>
+</div>
+  </div>
+</div>
+  <div class="sidebar-container">
+    <h2 class="ui medium top attached header mt-0">Export</h2>
+    <div id="export-record" class="ui segment bottom attached exports rdm-sidebar">
+
+      
+      
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        <div id="recordExportDownload" data-formats='[{"export_url": "/records/14712442/export/json", "name": "JSON"}, {"export_url": "/records/14712442/export/json-ld", "name": "JSON-LD"}, {"export_url": "/records/14712442/export/csl", "name": "CSL"}, {"export_url": "/records/14712442/export/datacite-json", "name": "DataCite JSON"}, {"export_url": "/records/14712442/export/datacite-xml", "name": "DataCite XML"}, {"export_url": "/records/14712442/export/dublincore", "name": "Dublin Core XML"}, {"export_url": "/records/14712442/export/marcxml", "name": "MARCXML"}, {"export_url": "/records/14712442/export/bibtex", "name": "BibTeX"}, {"export_url": "/records/14712442/export/geojson", "name": "GeoJSON"}, {"export_url": "/records/14712442/export/dcat-ap", "name": "DCAT"}, {"export_url": "/records/14712442/export/codemeta", "name": "Codemeta"}, {"export_url": "/records/14712442/export/cff", "name": "Citation File Format"}, {"export_url": "/records/14712442/export/datapackage", "name": "Data Package JSON"}]'></div>
+    </div>
+  </div>
+
+<section
+  id="upload-info"
+  role="note"
+  aria-label="Upload information"
+  class="sidebar-container ui segment rdm-sidebar text-muted"
+>
+  <h2 class="ui small header text-muted p-0 mb-5"><small>Technical metadata</small></h2>
+  <dl class="m-0">
+    <dt class="inline"><small>Created</small></dt>
+    <dd class="inline">
+      <small>January 21, 2025</small>
+    </dd>
+    <div>
+      <dt class="rel-mt-1 inline"><small>Modified</small></dt>
+      <dd class="inline">
+        <small>January 21, 2025</small>
+      </dd>
+    </div>
+  </dl>
+</section>
+          
+        </aside>
+      </div>
+    </div>
+
+    <div class="ui container">
+      <div class="ui relaxed grid">
+        <div class="two column row">
+          <div class="sixteen wide tablet eleven wide computer column">
+            <div class="ui grid">
+                <div class="centered row rel-mt-1">
+                  <button id="jump-btn" class="jump-to-top ui button labeled icon"
+                          aria-label="Jump to top of page">
+                    <i class="arrow alternate circle up outline icon"></i>
+                    Jump up
+                  </button>
+                </div>
+              </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+    </div>
+  </main>
+    <footer id="rdm-footer-element">
+        
+
+  <div class="footer-top">
+    <div class="ui container app-rdm-footer">
+<div class="ui equal width stackable grid zenodo-footer">
+  <div class="column">
+    <h2 class="ui inverted tiny header">About</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://about.zenodo.org">About</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/policies">Policies</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/infrastructure">Infrastructure</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/principles">Principles</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/projects/">Projects</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/roadmap/">Roadmap</a>
+      </li>
+      <li class="item">
+        <a href="https://about.zenodo.org/contact">Contact</a>
+      </li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2 class="ui inverted tiny header">Blog</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://blog.zenodo.org">Blog</a>
+      </li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2 class="ui inverted tiny header">Support</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://help.zenodo.org/">Help</a>
+      </li>
+      <li class="item">
+        <a href="https://support.zenodo.org/help/">FAQ</a>
+      </li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2 class="ui inverted tiny header">Developers</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://developers.zenodo.org">REST API</a>
+      </li>
+      <li class="item">
+        <a href="https://developers.zenodo.org#oai-pmh">OAI-PMH</a>
+      </li>
+    </ul>
+  </div>
+  <div class="column">
+    <h2 class="ui inverted tiny header">Contribute</h2>
+    <ul class="ui inverted link list">
+      <li class="item">
+        <a href="https://github.com/zenodo/zenodo-rdm">
+          <i class="icon external" aria-hidden="true"></i>
+          GitHub
+        </a>
+      </li>
+      <li class="item">
+        <a href="/donate">
+          <i class="icon external" aria-hidden="true"></i>
+          Donate
+        </a>
+      </li>
+    </ul>
+  </div>
+      <div class="six wide column right aligned">
+  <h2 class="ui inverted tiny header">Funded by</h2>
+  <ul class="ui horizontal link list">
+    <li class="item">
+      <a href="https://home.cern" aria-label="CERN">
+        <img src="/static/images/cern.png" width="60" height="60" alt="" />
+      </a>
+    </li>
+    <li class="item">
+      <a href="https://www.openaire.eu" aria-label="OpenAIRE">
+        <img src="/static/images/openaire.png" width="60" height="60" alt="" />
+      </a>
+    </li>
+    <li class="item">
+      <a href="https://commission.europa.eu/index_en" aria-label="European Commission">
+        <img src="/static/images/eu.png" width="88" height="60" alt="" />
+      </a>
+    </li>
+  </ul>
+      </div>
+      </div>
+    </div>
+
+  </div>
+        
+<div class="footer-bottom">
+  <div class="ui inverted container">
+    <div class="ui grid">
+      <div class="eight wide column left middle aligned">
+        <p class="m-0">
+          Powered by
+          <a href="https://home.cern/science/computing/data-centre">CERN Data Centre</a> & <a href="https://inveniordm.docs.cern.ch/">InvenioRDM</a>
+        </p>
+      </div>
+      <div class="eight wide column right aligned">
+        <ul class="ui inverted horizontal link list">
+          <li class="item">
+            <a href="https://stats.uptimerobot.com/vlYOVuWgM/">Status</a>
+          </li>
+          <li class="item">
+            <a href="https://about.zenodo.org/privacy-policy">Privacy policy</a>
+          </li>
+          <li class="item">
+            <a href="https://about.zenodo.org/cookie-policy">Cookie policy</a>
+          </li>
+          <li class="item">
+            <a href="https://about.zenodo.org/terms">Terms of Use</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+    </footer>
+  
+  
+    
+
+        
+          <script type="text/javascript">
+            window.MathJax = {
+              tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                processEscapes: true // Allows escaping $ signs if needed
+              }
+            };
+          </script>
+          <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js?config=TeX-AMS-MML_HTMLorMML"></script>
+        
+
+        
+<script src="/static/dist/js/manifest.14806f97361fb304.js"></script>
+<script src="/static/dist/js/2210.fea8dceff8145a9a.js"></script>
+<script src="/static/dist/js/6874.c72e69d9ad93526c.js"></script>
+<script src="/static/dist/js/theme.d57cde58071708b2.js"></script>
+<script src="/static/dist/js/6666.913ce602fa14ba66.js"></script>
+<script src="/static/dist/js/5433.6beba29343cddb7f.js"></script>
+<script src="/static/dist/js/2766.02f997dd8ece6836.js"></script>
+<script src="/static/dist/js/1514.12396ad6cd2e2510.js"></script>
+<script src="/static/dist/js/6687.9da0615b07f68248.js"></script>
+<script src="/static/dist/js/6555.aa25376b1fded416.js"></script>
+<script src="/static/dist/js/2028.c57ae520c67d7980.js"></script>
+<script src="/static/dist/js/8357.67a4750d36a9102e.js"></script>
+<script src="/static/dist/js/240.e1579e3bbea081ac.js"></script>
+<script src="/static/dist/js/1242.c2941c5c3427f42b.js"></script>
+<script src="/static/dist/js/1930.a0de8f269e9b21ce.js"></script>
+<script src="/static/dist/js/700.41d4db9b1acaf33c.js"></script>
+<script src="/static/dist/js/8532.62893a19641117c5.js"></script>
+<script src="/static/dist/js/1246.9f735180cf0fdac7.js"></script>
+<script src="/static/dist/js/2487.4c60275889e3a88c.js"></script>
+<script src="/static/dist/js/2620.93244637e7f912e0.js"></script>
+<script src="/static/dist/js/7954.b138e1d07d1df074.js"></script>
+<script src="/static/dist/js/5631.b8b89c3c3a18c37f.js"></script>
+<script src="/static/dist/js/base-theme-rdm.b836615218340d0a.js"></script>
+<script src="/static/dist/js/i18n_app.7abb5289d7660b6b.js"></script>
+<script src="/static/dist/js/6035.26c215eabbbd8071.js"></script>
+<script src="/static/dist/js/1947.9d965477cc24e57b.js"></script>
+<script src="/static/dist/js/5250.36ed3409404f86f5.js"></script>
+<script src="/static/dist/js/overridable-registry.d3b7ce57346c8823.js"></script>
+  
+    
+      <script type='application/ld+json'>{"@context": "http://schema.org", "@id": "https://doi.org/10.5281/zenodo.14712442", "@type": "https://schema.org/Dataset", "author": [{"@id": "https://orcid.org/0000-0003-3461-4919", "@type": "Person", "affiliation": [{"@id": "https://ror.org/008xxew50", "@type": "Organization", "name": "Vrije Universiteit Amsterdam"}], "familyName": "Talluri", "givenName": "Sacheendra", "name": "Talluri, Sacheendra"}, {"@id": "https://orcid.org/0000-0002-9114-1364", "@type": "Person", "familyName": "Niewenhuis", "givenName": "Dante", "name": "Niewenhuis, Dante"}, {"@id": "https://orcid.org/0000-0002-0353-7968", "@type": "Person", "affiliation": [{"@id": "https://ror.org/008xxew50", "@type": "Organization", "name": "Vrije Universiteit Amsterdam"}], "familyName": "Chu", "givenName": "Xiaoyu", "name": "Chu, Xiaoyu"}, {"@id": "https://orcid.org/0000-0001-8030-9398", "@type": "Person", "affiliation": [{"@type": "Organization", "name": "Vrije Universiteit Amsterdam"}], "familyName": "Iosup", "givenName": "Alexandru", "name": "Iosup, Alexandru"}, {"@type": "Person", "affiliation": [{"@id": "https://ror.org/008xxew50", "@type": "Organization", "name": "Vrije Universiteit Amsterdam"}], "familyName": "Kyselica", "givenName": "Jakob", "name": "Kyselica, Jakob"}, {"@type": "Person", "affiliation": [{"@id": "https://ror.org/008xxew50", "@type": "Organization", "name": "Vrije Universiteit Amsterdam"}], "familyName": "Cetin", "givenName": "Mehmet", "name": "Cetin, Mehmet"}, {"@type": "Person", "affiliation": [{"@id": "https://ror.org/008xxew50", "@type": "Organization", "name": "Vrije Universiteit Amsterdam"}], "familyName": "Balgavy", "givenName": "Alexander", "name": "Balgavy, Alexander"}], "contentSize": "1.91 MB", "creator": [{"@id": "https://orcid.org/0000-0003-3461-4919", "@type": "Person", "affiliation": [{"@id": "https://ror.org/008xxew50", "@type": "Organization", "name": "Vrije Universiteit Amsterdam"}], "familyName": "Talluri", "givenName": "Sacheendra", "name": "Talluri, Sacheendra"}, {"@id": "https://orcid.org/0000-0002-9114-1364", "@type": "Person", "familyName": "Niewenhuis", "givenName": "Dante", "name": "Niewenhuis, Dante"}, {"@id": "https://orcid.org/0000-0002-0353-7968", "@type": "Person", "affiliation": [{"@id": "https://ror.org/008xxew50", "@type": "Organization", "name": "Vrije Universiteit Amsterdam"}], "familyName": "Chu", "givenName": "Xiaoyu", "name": "Chu, Xiaoyu"}, {"@id": "https://orcid.org/0000-0001-8030-9398", "@type": "Person", "affiliation": [{"@type": "Organization", "name": "Vrije Universiteit Amsterdam"}], "familyName": "Iosup", "givenName": "Alexandru", "name": "Iosup, Alexandru"}, {"@type": "Person", "affiliation": [{"@id": "https://ror.org/008xxew50", "@type": "Organization", "name": "Vrije Universiteit Amsterdam"}], "familyName": "Kyselica", "givenName": "Jakob", "name": "Kyselica, Jakob"}, {"@type": "Person", "affiliation": [{"@id": "https://ror.org/008xxew50", "@type": "Organization", "name": "Vrije Universiteit Amsterdam"}], "familyName": "Cetin", "givenName": "Mehmet", "name": "Cetin, Mehmet"}, {"@type": "Person", "affiliation": [{"@id": "https://ror.org/008xxew50", "@type": "Organization", "name": "Vrije Universiteit Amsterdam"}], "familyName": "Balgavy", "givenName": "Alexander", "name": "Balgavy, Alexander"}], "dateCreated": "2025-01-21T14:28:29.701848+00:00", "dateModified": "2025-01-21T14:28:32.025475+00:00", "datePublished": "2025-01-21", "description": "\u003cp\u003eThe cloud uptime archive is a collection of failure traces from different cloud services. For some services, the traces have been collected from both the service operator and user reports to failure reporting websites such as Outage Report.\u003c/p\u003e\n\u003cp\u003eThe traces folder contains a different csv file for each service-source pair. Each trace is in the following format:\u003c/p\u003e\n\u003ctable\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd\u003e\u003cstrong\u003eStart time\u003c/strong\u003e\u003c/td\u003e\n\u003ctd\u003e\u003cstrong\u003eEnd time\u003c/strong\u003e\u003c/td\u003e\n\u003ctd\u003e\u003cstrong\u003eSeverity\u003c/strong\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003etimestamp\u003c/td\u003e\n\u003ctd\u003etimestamp\u003c/td\u003e\n\u003ctd\u003evalue between 0-1\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003e...\u003c/td\u003e\n\u003ctd\u003e...\u003c/td\u003e\n\u003ctd\u003e...\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e", "distribution": [{"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/Twitter_user_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/cubecraft_online_game.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/Facebook_user_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/atlassian_access_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/atlassian_global-status_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/Netflix_user_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/2019_fixed_infra_cloud.parquet/content", "encodingFormat": "application/octet-stream"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/Apple_user_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/atlassian_confluence_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/atlassian_jira-service-desk_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/atlassian_bitbucket_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/2020_fixed_infra_cloud.parquet/content", "encodingFormat": "application/octet-stream"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/minehut_online_game.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/Whatsapp_user_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/YouTube_user_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/atlassian_support_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/2018_fixed_infra_cloud.parquet/content", "encodingFormat": "application/octet-stream"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/atlassian_partners_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/Skype_user_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/atlassian_opsgenie_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/github-status_global-status_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/Github_user_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/atlassian_trello_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/atlassian_statuspage_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/atlassian_developers_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/atlassian_jira-align_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/Instagram_user_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/runescape_online_game.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/atlassian_jira-core_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/atlassian_jira-software_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/FB Msgr_user_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/discord_global-status_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/hypixel_online_game.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/slack_global-status_operator_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/Gmail_user_reported.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/hive_online_game.csv/content", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "contentUrl": "https://zenodo.org/api/records/14712442/files/Snapchat_user_reported.csv/content", "encodingFormat": "text/csv"}], "identifier": "https://doi.org/10.5281/zenodo.14712442", "keywords": "Cloud Computing, Computer Systems, Availability, Reliability, Computer Simulation", "license": "https://opensource.org/license/mit/", "name": "Cloud Uptime Archive - Traces of Cloud/Web/Games Failure and Availability", "publisher": {"@type": "Organization", "name": "Zenodo"}, "size": "1.91 MB", "temporal": ["2025-01-21"], "url": "https://zenodo.org/records/14712442", "version": "0.1"}</script>
+
+  <script src="/static/dist/js/invenio-app-rdm-landing-page-theme.e4f48acfe896a45d.js"></script>
+  <script src="/static/dist/js/7860.09298b96a14a9a88.js"></script>
+<script src="/static/dist/js/5004.fff44b4ded973d62.js"></script>
+<script src="/static/dist/js/7864.a4b3877ab28c84d7.js"></script>
+<script src="/static/dist/js/8397.d611e917f9f69a4b.js"></script>
+<script src="/static/dist/js/3557.5fad24832a67a1cc.js"></script>
+<script src="/static/dist/js/6437.26d21e315511b42a.js"></script>
+<script src="/static/dist/js/9530.03304ce22c90c2a3.js"></script>
+<script src="/static/dist/js/3646.17fe86d51d80b7f9.js"></script>
+<script src="/static/dist/js/8193.6d2e40b729a249d2.js"></script>
+<script src="/static/dist/js/5729.d5a3da40f81289da.js"></script>
+<script src="/static/dist/js/9075.49e2e6779fa05182.js"></script>
+<script src="/static/dist/js/6039.9732ae5d03a786c7.js"></script>
+<script src="/static/dist/js/9002.b8e23cbfad13cbfb.js"></script>
+<script src="/static/dist/js/1030.89fab506e7d17dc4.js"></script>
+<script src="/static/dist/js/invenio-app-rdm-landing-page.beda8a758c10dc88.js"></script>
+  <script src="/static/dist/js/previewer_theme.bb8c64d490ae24f0.js"></script>
+  <script src="/static/dist/js/zenodo-rdm-citations.308216df2bc70b9f.js"></script>
+  
+
+        <div class="ui container info message cookie-banner hidden">
+  <i class="close icon"></i>
+  <div>
+    <i aria-hidden="true" class="info icon"></i>
+    <p class="inline">This site uses cookies. Find out more on <a href="https://about.zenodo.org/cookie-policy">how we use cookies</a></p>
+  </div>
+  <div class="buttons">
+    <button class="ui button small primary" id="cookies-all">Accept all cookies</button>
+    <button class="ui button small" id="cookies-essential">Accept only essential cookies</button>
+  </div>
+</div>
+
+<script>
+  var _paq = window._paq = window._paq || [];
+  _paq.push(['requireCookieConsent']);
+
+  (function() {
+    var u="https://webanalytics.web.cern.ch/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '366']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+
+  const cookieConsent = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith("cookie_consent="))
+    ?.split("=")[1];
+
+  if (cookieConsent) {
+    if (cookieConsent === "all") {
+      matomo();
+    }
+  } else {
+    document.querySelector(".cookie-banner").classList.remove("hidden")
+    _paq.push(['forgetConsentGiven']);
+  }
+
+  $('.cookie-banner .close')
+    .on('click', function () {
+      $(this)
+        .closest('.message')
+        .transition('fade');
+      setCookie("cookie_consent","essential");
+    });
+
+  $('#cookies-essential')
+    .on('click', function () {
+      $(this)
+        .closest('.message')
+        .transition('fade');
+      setCookie("cookie_consent","essential");
+    });
+
+  $('#cookies-all')
+    .on('click', function () {
+      $(this)
+        .closest('.message')
+        .transition('fade');
+      setCookie("cookie_consent","all");
+      _paq.push(['rememberCookieConsentGiven']);
+      matomo();
+    });
+
+  function matomo() {
+    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+  }
+
+  function setCookie(cname, cvalue) {
+    var d = new Date();
+    d.setTime(d.getTime() + (365 * 24 * 60 * 60 * 1000)); // one year
+    var expires = "expires=" + d.toUTCString();
+    var cookie = cname + "=" + cvalue + ";" + expires + ";"
+    cookie += "Domain=zenodo.org;Path=/;SameSite=None; Secure";
+    document.cookie = cookie;
+  }
+</script>
+  </body>
+</html>

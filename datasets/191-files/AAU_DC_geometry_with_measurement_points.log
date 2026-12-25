@@ -1,0 +1,756 @@
+[ AutoCAD - Tue Oct 08 09:14:50 2024  ]----------------------------------------
+
+Command: LIST
+
+Select objects: Specify opposite corner: 75 found
+
+Select objects: 
+
+                  3DSOLID   Layer: "Anemometer"
+                            Space: Model space
+                   Handle = 980
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1200.000  Y = 2180.000  Z = 2720.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "Anemometer"
+                            Space: Model space
+                   Handle = 97a
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1200.000  Y = 4680.000  Z = 2720.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "Anemometer"
+                            Space: Model space
+Press ENTER to continue: 
+                   Handle = 958
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 520.000   Y = 1740.000  Z = 2350.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "Anemometer"
+                            Space: Model space
+                   Handle = 954
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 430.000   Y = 1740.000  Z = 2350.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "Anemometer"
+                            Space: Model space
+                   Handle = 950
+         History = None
+    Show History = No
+      Solid type = Sphere
+Press ENTER to continue: 
+         Position, X = 340.000   Y = 1740.000  Z = 2350.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "Anemometer"
+                            Space: Model space
+                   Handle = 94c
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 520.000   Y = 3180.000  Z = 2350.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "Anemometer"
+                            Space: Model space
+                   Handle = 948
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 430.000   Y = 3180.000  Z = 2350.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "Anemometer"
+Press ENTER to continue: 
+                            Space: Model space
+                   Handle = 944
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 340.000   Y = 3180.000  Z = 2350.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "Anemometer"
+                            Space: Model space
+                   Handle = 940
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 520.000   Y = 4590.000  Z = 2350.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "Anemometer"
+                            Space: Model space
+                   Handle = 93c
+         History = None
+    Show History = No
+Press ENTER to continue: 
+      Solid type = Sphere
+         Position, X = 430.000   Y = 4590.000  Z = 2350.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "Anemometer"
+                            Space: Model space
+                   Handle = 938
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 340.000   Y = 4590.000  Z = 2350.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "Anemometer"
+                            Space: Model space
+                   Handle = 91c
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 2565.000  Y = 3700.000  Z = 450.000  
+           Radius: 10.000   
+
+Press ENTER to continue: 
+                  3DSOLID   Layer: "Anemometer"
+                            Space: Model space
+                   Handle = 918
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 2565.000  Y = 3700.000  Z = 580.000  
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "Anemometer"
+                            Space: Model space
+                   Handle = 914
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 2565.000  Y = 3700.000  Z = 810.000  
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "Anemometer"
+                            Space: Model space
+                   Handle = 910
+         History = None
+Press ENTER to continue: 
+    Show History = No
+      Solid type = Sphere
+         Position, X = 2565.000  Y = 3700.000  Z = 1120.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "Anemometer"
+                            Space: Model space
+                   Handle = 90c
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 2565.000  Y = 3700.000  Z = 1560.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 8d2
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 270.000   Y = 3770.000  Z = 300.000  
+           Radius: 10.000   
+Press ENTER to continue: 
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 8ce
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 270.000   Y = 3770.000  Z = 840.000  
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 8ca
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 270.000   Y = 3770.000  Z = 1330.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 8c6
+Press ENTER to continue: 
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 270.000   Y = 3770.000  Z = 1840.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 8c2
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 270.000   Y = 3770.000  Z = 2300.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 8af
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 550.000   Y = 2100.000  Z = 2760.000 
+Press ENTER to continue: 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 8ab
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 550.000   Y = 4650.000  Z = 2760.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 8a0
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1164.000  Y = 4960.000  Z = 2760.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+Press ENTER to continue: 
+                   Handle = 89c
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1164.000  Y = 4370.000  Z = 2760.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 898
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1164.000  Y = 2320.000  Z = 2760.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 894
+         History = None
+    Show History = No
+      Solid type = Sphere
+Press ENTER to continue: 
+         Position, X = 1164.000  Y = 1700.000  Z = 2760.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 87b
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1935.000  Y = 3660.000  Z = 360.000  
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 877
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1935.000  Y = 3660.000  Z = 890.000  
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+Press ENTER to continue: 
+                            Space: Model space
+                   Handle = 873
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1935.000  Y = 3660.000  Z = 1540.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 86f
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1935.000  Y = 3660.000  Z = 1910.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 86b
+         History = None
+    Show History = No
+Press ENTER to continue: 
+      Solid type = Sphere
+         Position, X = 1935.000  Y = 4260.000  Z = 1190.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 867
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1935.000  Y = 3060.000  Z = 1190.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 863
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1935.000  Y = 2460.000  Z = 1190.000 
+           Radius: 10.000   
+
+Press ENTER to continue: 
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 85f
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1935.000  Y = 1870.000  Z = 1190.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 85b
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1935.000  Y = 1250.000  Z = 1190.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 83f
+         History = None
+Press ENTER to continue: 
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 4320.000  Z = 740.000  
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 83b
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 4320.000  Z = 1760.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 834
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3840.000  Z = 300.000  
+           Radius: 10.000   
+Press ENTER to continue: 
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 830
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3840.000  Z = 760.000  
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 82c
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3840.000  Z = 1150.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 828
+Press ENTER to continue: 
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3840.000  Z = 1560.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 824
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3840.000  Z = 1920.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 813
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3570.000  Z = 300.000  
+Press ENTER to continue: 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 80f
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3570.000  Z = 760.000  
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 80b
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3570.000  Z = 1150.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+Press ENTER to continue: 
+                   Handle = 807
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3570.000  Z = 1560.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 803
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3570.000  Z = 1920.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 7f0
+         History = None
+    Show History = No
+      Solid type = Sphere
+Press ENTER to continue: 
+         Position, X = 1135.000  Y = 3710.000  Z = 530.000  
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 7ec
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3710.000  Z = 930.000  
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 7e8
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3710.000  Z = 1340.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+Press ENTER to continue: 
+                            Space: Model space
+                   Handle = 7e4
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3710.000  Z = 1730.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 775
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3510.000  Z = 530.000  
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 771
+         History = None
+    Show History = No
+Press ENTER to continue: 
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3510.000  Z = 930.000  
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 76d
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3510.000  Z = 1340.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 769
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3510.000  Z = 1730.000 
+           Radius: 10.000   
+
+Press ENTER to continue: 
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 75d
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3110.000  Z = 760.000  
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 759
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 3110.000  Z = 1760.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 750
+         History = None
+Press ENTER to continue: 
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 2510.000  Z = 780.000  
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 74c
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 2510.000  Z = 1760.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 745
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 1910.000  Z = 780.000  
+           Radius: 10.000   
+Press ENTER to continue: 
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 741
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 1135.000  Y = 1910.000  Z = 1760.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 733
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 885.000   Y = 1307.284  Z = 830.000  
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "PT100"
+                            Space: Model space
+                   Handle = 72f
+Press ENTER to continue: 
+         History = None
+    Show History = No
+      Solid type = Sphere
+         Position, X = 885.000   Y = 1307.284  Z = 1800.000 
+           Radius: 10.000   
+
+                  3DSOLID   Layer: "Fancoil 2"
+                            Space: Model space
+                   Handle = 347
+         History = None
+    Show History = No
+      Solid type = Box
+         Position, X = 857.000   Y = 2040.000  Z = 2900.000 
+           Normal: X = 0.000     Y = 0.000     Z = -1.000   
+           Length: 614.000  
+            Width: 1820.000 
+           Height: 263.000  
+         Rotation: 0.00
+
+                  3DSOLID   Layer: "Fancoil 1"
+                            Space: Model space
+                   Handle = 338
+Press ENTER to continue: 
+         History = None
+    Show History = No
+      Solid type = Box
+         Position, X = 857.000   Y = 4660.000  Z = 2900.000 
+           Normal: X = 0.000     Y = 0.000     Z = -1.000   
+           Length: 614.000  
+            Width: 1820.000 
+           Height: 263.000  
+         Rotation: 0.00
+
+                  3DSOLID   Layer: "Cabinet 6"
+                            Space: Model space
+                   Handle = 32e
+         History = None
+    Show History = No
+      Solid type = Box
+         Position, X = 1535.000  Y = 4250.000  Z = 100.000  
+           Length: 800.000  
+            Width: 600.000  
+           Height: 2000.000 
+         Rotation: 180.00
+
+Press ENTER to continue: 
+                  3DSOLID   Layer: "Cabinet 5"
+                            Space: Model space
+                   Handle = 32a
+         History = None
+    Show History = No
+      Solid type = Box
+         Position, X = 1535.000  Y = 3650.000  Z = 100.000  
+           Length: 800.000  
+            Width: 600.000  
+           Height: 2000.000 
+         Rotation: 180.00
+
+                  3DSOLID   Layer: "Cabinet 4"
+                            Space: Model space
+                   Handle = 326
+         History = None
+    Show History = No
+      Solid type = Box
+         Position, X = 1535.000  Y = 3050.000  Z = 100.000  
+           Length: 800.000  
+            Width: 600.000  
+           Height: 2000.000 
+Press ENTER to continue: 
+         Rotation: 180.00
+
+                  3DSOLID   Layer: "Cabinet 3"
+                            Space: Model space
+                   Handle = 322
+         History = None
+    Show History = No
+      Solid type = Box
+         Position, X = 1535.000  Y = 2450.000  Z = 100.000  
+           Length: 800.000  
+            Width: 600.000  
+           Height: 2000.000 
+         Rotation: 0.00
+
+                  3DSOLID   Layer: "Cabinet 2"
+                            Space: Model space
+                   Handle = 31e
+         History = None
+    Show History = No
+      Solid type = Box
+         Position, X = 1535.000  Y = 1850.000  Z = 100.000  
+           Length: 800.000  
+Press ENTER to continue: 
+            Width: 600.000  
+           Height: 2000.000 
+         Rotation: 180.00
+
+                  3DSOLID   Layer: "Cabinet 1"
+                            Space: Model space
+                   Handle = 31a
+         History = None
+    Show History = No
+      Solid type = Box
+         Position, X = 1410.000  Y = 1250.000  Z = 100.000  
+           Length: 1050.000 
+            Width: 600.000  
+           Height: 2050.000 
+         Rotation: 0.00
+
+                  3DSOLID   Layer: "Lockers"
+                            Space: Model space
+                   Handle = 2fb
+         History = None
+    Show History = No
+      Solid type = Box
+Press ENTER to continue: 
+         Position, X = 3935.000  Y = 3490.000  Z = 100.000  
+           Length: 730.000  
+            Width: 4080.000 
+           Height: 1930.000 
+         Rotation: 180.00
+
+                  3DSOLID   Layer: "0"
+                            Space: Model space
+                   Handle = 2d9
+         History = None
+    Show History = No
+   Bounding Box: Lower Bound X = 100.000  , Y = 100.000  , Z = 100.000  
+                 Upper Bound X = 4300.000 , Y = 6050.000 , Z = 2900.000 
+
+                  3DSOLID   Layer: "Radiator inclosure"
+                            Space: Model space
+                   Handle = 2d1
+         History = None
+    Show History = No
+      Solid type = Box
+         Position, X = 2200.000  Y = 5625.000  Z = 200.000  
+           Length: 4200.000 
+Press ENTER to continue: 
+            Width: 190.000  
+           Height: 360.000  
+         Rotation: 180.00
+
+Command: 
+LIST
+
+Select objects: *Cancel*
+
+Command: *Cancel*
+
+Command: *Cancel*
+
+Command: LOGFILEOFF

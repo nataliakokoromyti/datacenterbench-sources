@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="utf-8" />
+<link rel="canonical" href="https://research.computing.yale.edu/system-status" />
+<meta name="ai_disable_indexing" content="enabled" />
+<meta property="og:site_name" content="Yale Center for Research Computing" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://research.computing.yale.edu/system-status" />
+<meta property="og:title" content="Computing Systems - Status and Maintenance" />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="apple-touch-icon" href="/profiles/custom/yalesites_profile/modules/custom/ys_media/images/favicons/apple-touch-icon.png" />
+<link sizes="32x32" rel="icon" type="image/png" href="/profiles/custom/yalesites_profile/modules/custom/ys_media/images/favicons/favicon-32x32.png" />
+<link sizes="16x16" rel="icon" type="image/png" href="/profiles/custom/yalesites_profile/modules/custom/ys_media/images/favicons/favicon-16x16.png" />
+<link rel="shortcut icon" href="/profiles/custom/yalesites_profile/modules/custom/ys_media/images/favicons/favicon.ico" />
+<style>#environment-indicator { font-weight: normal !important; }</style>
+<script>window.a2a_config=window.a2a_config||{};a2a_config.callbacks=[];a2a_config.overlays=[];a2a_config.templates={};a2a_config.icon_color = "transparent, black";</script>
+<style>.page-title__social-links .addtoany_list {
+  display: flex;
+  gap: 1rem;
+}
+  
+.page-title__social-links .addtoany_list a.share-links__link {
+  padding:0;
+}
+
+.share-links__link  .share-links__icon {
+  fill: var(--color-gray-900);
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.share-links__link:hover  .share-links__icon {
+  fill: var(--color-gray-600);
+}
+</style>
+
+    <title>Status and Maintenance | Yale Center for Research Computing</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_GOd78Z0zSjww4lkOM3klDvheB1BK1xBATZy6lbD0kKI.css?delta=0&amp;language=en&amp;theme=atomic&amp;include=eJxtjVEKwyAQBS9ks0eSp24SwbjirgRv35a2KYX-DfMeDFIyQZ2ENyxrl2oOmZD9ViSgOJgcOdL6GHCyysEf9XsomDLsFkYuibtr6Ng62q6U-mgoy9cso7YRStadk9OpxgcFKDubTbae10kXuak-MKJUijvMnzltbE_7Cipd6ANqfaT_blI5SrkD4j5fyg" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_H6b0L777xwANkuTYaB_HJsPEAJdXUcqDINVpqPOAhv0.css?delta=1&amp;language=en&amp;theme=atomic&amp;include=eJxtjVEKwyAQBS9ks0eSp24SwbjirgRv35a2KYX-DfMeDFIyQZ2ENyxrl2oOmZD9ViSgOJgcOdL6GHCyysEf9XsomDLsFkYuibtr6Ng62q6U-mgoy9cso7YRStadk9OpxgcFKDubTbae10kXuak-MKJUijvMnzltbE_7Cipd6ANqfaT_blI5SrkD4j5fyg" />
+<link rel="stylesheet" media="all" href="https://yale-webfonts.yalespace.org/fonts.min.css" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_ZD53o7pO-R8bTl_pv_IDkO3y36fXO590trxkgCtv9qI.css?delta=3&amp;language=en&amp;theme=atomic&amp;include=eJxtjVEKwyAQBS9ks0eSp24SwbjirgRv35a2KYX-DfMeDFIyQZ2ENyxrl2oOmZD9ViSgOJgcOdL6GHCyysEf9XsomDLsFkYuibtr6Ng62q6U-mgoy9cso7YRStadk9OpxgcFKDubTbae10kXuak-MKJUijvMnzltbE_7Cipd6ANqfaT_blI5SrkD4j5fyg" />
+
+    
+  </head>
+  <body class="ys-content-type-page" data-heading-font="yalenew" data-heading-numerals="oldstyle" data-body-numerals="oldstyle" page-title-hidden="true">
+    
+        
+    
+        
+
+<a href=#main-content  data-heading-font="yalenew" data-heading-numerals="oldstyle" data-body-numerals="oldstyle" page-title-hidden="true" class="link-skip__link visually-hidden focusable ys-content-type-page">
+  Skip to main content</a>
+
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+
+  
+
+<div  class="layout-container" data-global-theme="five" >
+        
+<div id="block-alert-block">
+  
+    
+      
+
+
+
+        
+
+<section  data-component-width="site" data-alert-id="ys-alert-id-1797855740" data-alert-state="expanded" data-alert-type="emergency" aria-label="announcement" class="alert">
+  <div  class="alert__inner">
+          <div  class="alert__icon alert__icon--type">
+        
+
+
+
+<svg  class="icon"
+
+      aria-hidden="true" role="img"
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#triangle-exclamation"></use>
+</svg>
+
+      </div>
+        <div  class="alert__content">
+      <div  class="alert__content-inner">
+                  
+
+<h2  class="alert__heading" >
+    Scratch on Bouchet is critically full | Reduced Compute Capacity on McCleary </h2>
+                          
+
+
+<div  class="alert__text">Please delete any files you no longer need from Bouchet scratch to keep it from shutting down. 
+McCleary Commons nodes and some PI nodes shut down due to a cooling issue. 
+Visit System Status Details for more information.
+</div>
+              </div>
+              
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="alert__link" href="/status-and-maintenance">
+  System Status Details</a>
+          </div>
+        
+
+        
+    
+        
+
+<button  aria-expanded="true" class="alert__toggle">      <span  class="visually-hidden">Hide alert details</span>
+      
+
+
+
+<svg  class="icon"
+
+      aria-hidden="true" role="img"
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#angle-down"></use>
+</svg>
+
+    </button>
+  </div>
+</section>
+
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<header  data-main-menu-state="loaded" data-component-width="site" data-site-header-nav-position="left" data-site-header-border-thickness="8" data-header-theme="one" data-header-accent="one" class="site-header">
+  <div  class="site-header__inner">
+    <div  class="site-header__mobile-header">
+              <div  class="site-header__site-branding-container">
+      
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="site-header__site-branding site-header__site-branding--mobile" href="/">
+  Yale Center for Research Computing</a>
+
+          </div>
+  
+
+            
+
+
+
+        
+    
+        
+
+<button  aria-expanded="false" class="menu-toggle">  <span  class="menu-toggle__text">Menu</span>
+  <span  class="menu-toggle__bars">
+    <span  class="menu-toggle__bar"></span>
+    <span  class="menu-toggle__bar"></span>
+    <span  class="menu-toggle__bar"></span>
+  </span>
+</button>
+    </div>
+    <div  class="site-header__menu-wrapper">
+              <div  class="site-header__menu-secondary site-header__menu-secondary--desktop">
+  <div  class="site-header__secondary">
+  <div  class="site-header__yale-branding">
+        
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="site-header__yale-branding" href="https://www.yale.edu">
+  Yale University</a>
+  </div>
+
+    <div  class="site-header__utility-nav">
+    
+
+<div  class="utility-bar">
+  
+      
+
+
+
+
+<nav  class="utility-nav" aria-label="Utility" data-menu-variation="basic">
+                      
+
+
+<ul  class="utility-nav__menu utility-nav__menu--level-0">
+                  
+
+
+
+
+
+
+
+
+
+ 
+<li  class="utility-nav__item utility-nav__item--level-0">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="utility-nav__link utility-nav__link--level-0" href="/get-help#account_requests">
+  Cluster Account Requests</a>
+  </li>
+          
+
+
+
+
+
+
+
+
+
+ 
+<li  class="utility-nav__item utility-nav__item--level-0">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="utility-nav__link utility-nav__link--level-0" href="/hpc-policies">
+  HPC Policies </a>
+  </li>
+          
+
+
+
+
+
+
+
+
+
+ 
+<li  class="utility-nav__item utility-nav__item--level-0">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="utility-nav__link utility-nav__link--level-0" href="/contact-us-new">
+  Contact Us</a>
+  </li>
+      
+  </ul>
+      
+  </nav>
+
+
+  
+    
+        <div  class="utility-nav__search">
+      <form action="/search" class="form--inline" method="get" id="header-search-form-desktop" accept-charset="UTF-8">
+        <div class="form-item form-item-keywords">
+          <label for="edit-keywords--header-search-form-desktop">
+            
+
+
+
+<svg  class="utility-nav__icon utility-nav__icon--search"
+
+      aria-hidden="true" role="img"
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#magnifying-glass"></use>
+</svg>
+
+            <span class="visually-hidden">Search</span>
+          </label>
+          <input placeholder="Search this site" type="text" id="edit-keywords--header-search-form-desktop" name="keywords" value="" size="30" maxlength="128" class="form-text">
+        </div>
+        <div class="form-actions form-wrapper" id="edit-actions--header-search-form-desktop">
+          <input class="visually-hidden button form-submit" type="submit" id="edit-submit-search--header-search-form-desktop" value="Search">
+        </div>
+      </form>
+    </div>
+          
+
+
+  
+
+
+        
+
+<a  data-cta-hover-style="fade" data-cta-radius="pill" data-cta-style="filled" data-cta-outline-weight="2" data-cta-control-type="link" data-cta-theme="none" href="https://docs.ycrc.yale.edu/" class="utility-nav__cta">User Documentation</a>
+  </div>
+  </div>
+</div>
+</div>
+    <div  class="site-header__primary">
+            <div  class="site-header__site-branding-container">
+      
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="site-header__site-branding site-header__site-branding--desktop" href="/">
+  Yale Center for Research Computing</a>
+
+          </div>
+  
+
+        <div  class="site-header__primary-nav">
+                
+
+
+
+  
+
+
+<nav  class="primary-nav menu-with-toggle" aria-label="primary" data-menu-variation="basic">
+                      
+
+
+<ul  class="primary-nav__menu primary-nav__menu--level-0">
+                  
+
+
+  
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-0 primary-nav__item--with-sub">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-0 primary-nav__link--with-sub" href="/who-we-are-and-our-mission">
+  About Us</a>
+                      
+
+        
+    
+        
+
+<button  aria-expanded="false" class="primary-nav__toggle primary-nav__toggle--level-0 primary-nav__toggle--with-sub">          About Us
+          
+
+
+
+<svg  class="primary-nav__toggle-icon"
+
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#angle-down"></use>
+</svg>
+
+
+        </button>
+                              
+
+
+<ul  class="primary-nav__menu primary-nav__menu--level-1">
+                  
+
+
+
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-1">
+          
+              
+          
+        
+  
+
+        
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-1" href="/who-we-are-and-our-mission">
+  Who We Are and Our Mission</a>
+  </li>
+          
+
+
+
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-1">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-1" href="/about-us/meet-the-team">
+  Meet the Team</a>
+  </li>
+          
+
+
+
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-1">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-1" href="/who-we-are-and-our-mission/2024-2025-ycrc-steering-committee">
+  YCRC Steering Committee</a>
+  </li>
+          
+
+
+
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-1">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-1" href="/careers-at-ycrc">
+  Careers at YCRC</a>
+  </li>
+          
+
+
+
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-1">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-1" href="/ycrc-news-and-announcements">
+  News and Announcements</a>
+  </li>
+      
+  </ul>
+      
+      </li>
+          
+
+
+  
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-0 primary-nav__item--with-sub">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-0 primary-nav__link--with-sub" href="/research-support/team">
+  Research Support</a>
+                      
+
+        
+    
+        
+
+<button  aria-expanded="false" class="primary-nav__toggle primary-nav__toggle--level-0 primary-nav__toggle--with-sub">          Research Support
+          
+
+
+
+<svg  class="primary-nav__toggle-icon"
+
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#angle-down"></use>
+</svg>
+
+
+        </button>
+                              
+
+
+<ul  class="primary-nav__menu primary-nav__menu--level-1">
+                  
+
+
+
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-1">
+          
+              
+          
+        
+  
+
+        
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-1" href="/research-support/team">
+  Research Support Team</a>
+  </li>
+          
+
+
+
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-1">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-1" href="/research-support/services">
+  Our Services</a>
+  </li>
+          
+
+
+
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-1">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-1" href="/science-research-software-core">
+  Science Research Software Core</a>
+  </li>
+      
+  </ul>
+      
+      </li>
+          
+
+
+  
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-0 primary-nav__item--with-sub">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-0 primary-nav__link--with-sub" href="/ycrc-computing-systems">
+  Computing Resources</a>
+                      
+
+        
+    
+        
+
+<button  aria-expanded="false" class="primary-nav__toggle primary-nav__toggle--level-0 primary-nav__toggle--with-sub">          Computing Resources
+          
+
+
+
+<svg  class="primary-nav__toggle-icon"
+
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#angle-down"></use>
+</svg>
+
+
+        </button>
+                              
+
+
+<ul  class="primary-nav__menu primary-nav__menu--level-1">
+                  
+
+
+
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-1">
+          
+              
+          
+        
+  
+
+        
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-1" href="/ycrc-computing-systems">
+  Our Computing Systems </a>
+  </li>
+          
+
+
+
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-1">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-1" href="/priority-tier-service">
+  Priority Tier Service</a>
+  </li>
+          
+
+
+
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-1">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-1" href="/hpc-policies">
+  HPC Policies</a>
+  </li>
+          
+
+
+
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-1">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-1" href="/computing-resources/other-computing-resources">
+  External Computing Resources</a>
+  </li>
+      
+  </ul>
+      
+      </li>
+          
+
+
+  
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-0 primary-nav__item--with-sub">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-0 primary-nav__link--with-sub" href="/training-overview">
+  Training</a>
+                      
+
+        
+    
+        
+
+<button  aria-expanded="false" class="primary-nav__toggle primary-nav__toggle--level-0 primary-nav__toggle--with-sub">          Training
+          
+
+
+
+<svg  class="primary-nav__toggle-icon"
+
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#angle-down"></use>
+</svg>
+
+
+        </button>
+                              
+
+
+<ul  class="primary-nav__menu primary-nav__menu--level-1">
+                  
+
+
+
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-1">
+          
+              
+          
+        
+  
+
+        
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-1" href="/training-overview">
+  Overview </a>
+  </li>
+          
+
+
+
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-1">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-1" href="/self-guided-training-resources">
+  Self-Guided Learning</a>
+  </li>
+          
+
+
+
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-1">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-1" href="/training-events">
+  Training and Events Calendar</a>
+  </li>
+      
+  </ul>
+      
+      </li>
+          
+
+
+
+
+
+
+
+
+
+ 
+<li  class="primary-nav__item primary-nav__item--level-0">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="primary-nav__link primary-nav__link--level-0" href="/get-help">
+  Get Help</a>
+  </li>
+      
+  </ul>
+      
+  </nav>
+
+
+          </div>
+  </div>
+
+<div  class="site-header__menu-secondary site-header__menu-secondary--mobile">
+  <div  class="site-header__secondary">
+  <div  class="site-header__yale-branding">
+        
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="site-header__yale-branding" href="https://www.yale.edu">
+  Yale University</a>
+  </div>
+
+    <div  class="site-header__utility-nav">
+    
+
+<div  class="utility-bar">
+  
+      
+
+
+
+
+<nav  class="utility-nav" aria-label="Utility" data-menu-variation="basic">
+                      
+
+
+<ul  class="utility-nav__menu utility-nav__menu--level-0">
+                  
+
+
+
+
+
+
+
+
+
+ 
+<li  class="utility-nav__item utility-nav__item--level-0">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="utility-nav__link utility-nav__link--level-0" href="/get-help#account_requests">
+  Cluster Account Requests</a>
+  </li>
+          
+
+
+
+
+
+
+
+
+
+ 
+<li  class="utility-nav__item utility-nav__item--level-0">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="utility-nav__link utility-nav__link--level-0" href="/hpc-policies">
+  HPC Policies </a>
+  </li>
+          
+
+
+
+
+
+
+
+
+
+ 
+<li  class="utility-nav__item utility-nav__item--level-0">
+          
+              
+          
+        
+  
+
+  
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="utility-nav__link utility-nav__link--level-0" href="/contact-us-new">
+  Contact Us</a>
+  </li>
+      
+  </ul>
+      
+  </nav>
+
+
+  
+    
+        <div  class="utility-nav__search">
+      <form action="/search" class="form--inline" method="get" id="header-search-form-mobile" accept-charset="UTF-8">
+        <div class="form-item form-item-keywords">
+          <label for="edit-keywords--header-search-form-mobile">
+            
+
+
+
+<svg  class="utility-nav__icon utility-nav__icon--search"
+
+      aria-hidden="true" role="img"
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#magnifying-glass"></use>
+</svg>
+
+            <span class="visually-hidden">Search</span>
+          </label>
+          <input placeholder="Search this site" type="text" id="edit-keywords--header-search-form-mobile" name="keywords" value="" size="30" maxlength="128" class="form-text">
+        </div>
+        <div class="form-actions form-wrapper" id="edit-actions--header-search-form-mobile">
+          <input class="visually-hidden button form-submit" type="submit" id="edit-submit-search--header-search-form-mobile" value="Search">
+        </div>
+      </form>
+    </div>
+          
+
+
+  
+
+
+        
+
+<a  data-cta-hover-style="fade" data-cta-radius="pill" data-cta-style="filled" data-cta-outline-weight="2" data-cta-control-type="link" data-cta-theme="none" href="https://docs.ycrc.yale.edu/" class="utility-nav__cta">User Documentation</a>
+  </div>
+  </div>
+</div>
+</div>
+        </div>
+  </div>
+  </header>
+<div  class="site-header__overlay"></div>
+
+
+            <div>
+    
+<div data-drupal-messages-fallback class="hidden"></div>
+
+  </div>
+
+      <div  class="main" id="main-content">
+    <main  class="main-content">
+                
+
+  <div class="layout layout--banner">
+    <div >
+      
+    </div>
+  </div>
+
+
+
+
+  <div class="layout layout--onecol page-meta">
+    <div  class="layout__region layout__region--content">
+              
+
+
+
+
+
+
+
+
+
+
+      
+        
+      <div>
+  
+    
+      
+
+
+
+  <div  data-component-width="site" class="page-title visually-hidden">
+    <div  class="page-title__inner">
+      <div  class="page-title__top">
+        <div  class="page-title__title-wrap">
+                    
+
+<h1  class="page-title__heading" >
+    Status and Maintenance </h1>
+                  </div>
+              </div>
+                                    </div>
+  </div>
+
+  </div>
+
+    </div>
+  </div>
+        
+
+
+
+
+<div  data-component-has-divider="false" data-component-padding="default" data-section-theme="default" data-component-layout="one-column" data-component-width="site" class="yds-layout layout layout--onecol">
+            <div  class="layout__region layout__region--content">
+        
+    <div class="ys-block-wrapper ys-block-wrapper--padding-no-bottom">
+
+  
+    
+  
+  
+
+            
+  
+
+
+<div  data-component-width="site" data-component-alignment="left" data-component-variation="default" class="text-field">
+      <div  class="text-field__inner">
+    
+
+
+<div  class="text">  <h2>Computing Systems Status</h2>
+<h4><strong>12/20/26 11 am: Reduced Compute Capacity on McCleary&nbsp;</strong></h4>
+<p>Due to a cooling issue in one of the McCleary racks at WestCampus, all Commons McCleary nodes as well as nodes in certain PI partitions have shut down. &nbsp;We are working with the vendor to resolve the issue as quickly as possible.</p>
+<h4><strong>12/18/26 7:30 pm: </strong><span><strong>Scratch on Bouchet is critically full.&nbsp;</strong></span></h4>
+<p><span>Please delete any files you no longer need. If scratch runs out of space, jobs writing to scratch will fail until scratch is under quota again.</span></p>
+
+</div>
+  </div>
+</div>
+
+
+</div>
+
+      </div>
+      </div>
+          
+
+
+
+
+<div  data-component-has-divider="false" data-component-padding="default" data-section-theme="default" data-component-layout="one-column" data-component-width="site" class="yds-layout layout layout--onecol">
+            <div  class="layout__region layout__region--content">
+        
+    <div class="ys-block-wrapper ys-block-wrapper--padding-default">
+
+  
+    
+  
+  
+
+            
+  
+
+
+<div  data-component-width="site" data-component-alignment="left" data-component-variation="default" class="text-field">
+      <div  class="text-field__inner">
+    
+
+
+<div  class="text">  <h2><strong>Bouchet is critically low on storage and ways you can help&nbsp;</strong><span>&nbsp;</span></h2>
+<p dir="ltr"><span>Due to overwhelming demand for storage and significantly more interest than anticipated in Bouchet from new and current users, we are critically low on storage. As of early August, Roberts (Bouchet’s storage system) is at 92% with only 274 TiB of available capacity. If Roberts runs out of free space, all jobs across the cluster will fail, and we will need to close the queues until more storage is available.&nbsp;</span></p>
+
+<p dir="ltr"><strong>Ways you can help</strong></p>
+<p dir="ltr"><span>If you have access to another cluster, please hold off on any data transfers from that cluster to Bouchet and continue to use that cluster for your workflows until additional storage is available.</span></p>
+<p dir="ltr"><span>If you have data duplicated on another cluster and Bouchet, please delete the Bouchet copy until additional storage is available.</span></p>
+<p dir="ltr"><span>If you have any data on Bouchet that you do not immediately need for computation (in home, project, scratch or purchased storage), please consider copying it off the cluster (if applicable) and deleting it.</span></p>
+<p dir="ltr"><span>In general, please hold off on any data transfers onto Bouchet unless that data is immediately needed for computation.</span></p>
+<p dir="ltr"><span>We have added a cap on Scratch (as a whole) as it is the most elastic storage space on Bouchet. Only use scratch for temporary files and please delete those files as soon as they are no longer needed instead of waiting for the 60-day purge.</span></p>
+<p dir="ltr"><span>Let us know if people have left your group and their data are no longer needed and therefore can be deleted.</span></p>
+<p dir="ltr"><span>Thank you for your assistance. The YCRC staff are available if you need any help with data management. We are closely monitoring the situation and may need to take additional measures to temporarily constrain data growth.</span></p>
+
+<p dir="ltr"><strong>Solution</strong></p>
+<p dir="ltr"><span>Additional HPC Storage. We are purchasing several additional petabytes of HPC storage and hope it will be available this fall.</span></p>
+
+<p dir="ltr"><span>Alternative Storage Options. If you have any data in paid allocations on Roberts that is not immediately needed for computation and you are open to moving it to other (potentially cheaper) storage, please contact us, and we can assist with finding alternative storage options.</span></p>
+
+<p dir="ltr"><span>Please contact us at&nbsp;</span><a href="mailto:ycrc@yale.edu"><span>ycrc@yale.edu</span></a><span> with any questions.&nbsp;</span></p>
+
+</div>
+  </div>
+</div>
+
+
+</div>
+
+      </div>
+      </div>
+          
+
+
+
+
+<div  data-component-has-divider="false" data-component-padding="default" data-section-theme="default" data-component-layout="one-column" data-component-width="site" class="yds-layout layout layout--onecol">
+            <div  class="layout__region layout__region--content">
+        
+    <div class="ys-block-wrapper ys-block-wrapper--padding-no-top">
+
+  
+    
+  
+  
+
+            
+  
+
+
+<div  data-component-width="site" data-component-alignment="left" data-component-variation="default" class="text-field">
+      <div  class="text-field__inner">
+    
+
+
+<div  class="text">  <h2>Scheduled Cluster Maintenance</h2>
+<p><strong>Next scheduled maintenance: December 15, 2026, all clusters</strong></p>
+
+</div>
+  </div>
+</div>
+
+
+</div>
+
+    <div class="ys-block-wrapper ys-block-wrapper--padding-no-bottom">
+
+  
+    
+  
+  
+
+            
+  
+
+
+<div  data-component-width="site" data-component-alignment="left" data-component-variation="default" class="text-field">
+      <div  class="text-field__inner">
+    
+
+
+<div  class="text">  <h2>Previous System Status Updates</h2>
+
+</div>
+  </div>
+</div>
+
+
+</div>
+
+    <div class="ys-block-wrapper ys-block-wrapper--padding-no-top">
+
+  
+    
+  
+  
+
+            
+  
+
+
+
+
+
+
+<div  data-component-width="site" data-component-alignment="left" data-component-theme="one" class="accordion" data-embedded-components>
+      <div  class="accordion__inner">
+        
+<ul  style="display: none" aria-label="Section controls" class="accordion__controls">
+          
+
+ 
+<li  class="item">
+              
+
+        
+    
+  
+
+<button  aria-expanded="false" class="accordion__toggle-all">Expand All
+  
+
+
+
+<svg  class="accordion__icon"
+
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#angle-down"></use>
+</svg>
+
+</button>
+          </li>
+      </ul>
+          
+      <div>
+              <div>
+
+
+
+
+<div  data-accordion-expanded="true" class="accordion-item" >
+  
+  
+<h2  class="accordion-item__heading" id="accordion-item-396" tabindex="-1" >
+      
+
+        
+    
+        
+
+<button  aria-expanded="true" class="accordion-item__toggle">    Bouchet experiencing latency
+
+  
+
+
+
+<svg  class="accordion-item__icon"
+
+      aria-hidden="true" role="img"
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#angle-down"></use>
+</svg>
+
+</button>
+</h2>
+  <div  class="accordion-item__content">
+          
+
+
+<div  data-component-width="site" data-component-alignment="center" data-component-variation="default" class="text-field">
+      <div  class="text-field__inner">
+    
+
+
+<div  class="text">  
+    
+  
+
+
+
+<div  data-component-width="site" data-component-alignment="left" data-component-variation="default" class="inner-text-field">
+      <div  class="inner-text-field__inner">
+    
+
+
+<div  class="text">  <p>12/11/26: Since approximately 7AM on &nbsp;filesystem(s) on Bouchet have been<br>experiencing high latency. Symptoms include slow logins, hanging<br>commands (ls, module load), and slower job I/O. The YCRC is investigating<br>and have contacted the vendor. Thank you for your patience.</p>
+
+</div>
+  </div>
+</div>
+
+</div>
+  </div>
+</div>
+      </div>
+</div>
+</div>
+              <div>
+
+
+
+
+<div  data-accordion-expanded="true" class="accordion-item" >
+  
+  
+<h2  class="accordion-item__heading" id="accordion-item-372" tabindex="-1" >
+      
+
+        
+    
+        
+
+<button  aria-expanded="true" class="accordion-item__toggle">    Bouchet expansion: Electrical work affecting node performance, September 28-October 2, 2026
+
+  
+
+
+
+<svg  class="accordion-item__icon"
+
+      aria-hidden="true" role="img"
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#angle-down"></use>
+</svg>
+
+</button>
+</h2>
+  <div  class="accordion-item__content">
+          
+
+
+<div  data-component-width="site" data-component-alignment="center" data-component-variation="default" class="text-field">
+      <div  class="text-field__inner">
+    
+
+
+<div  class="text">  
+    
+  
+
+
+
+<div  data-component-width="site" data-component-alignment="left" data-component-variation="default" class="inner-text-field">
+      <div  class="inner-text-field__inner">
+    
+
+
+<div  class="text">  <h3>Bouchet expansion: Electrical work affecting node performance, September 28-October 2, 2026</h3>
+<p>We are continuing our efforts to increase overall compute capacity on Bouchet. This requires electrical work at the data center during the week of September 28-October 2, 2026. This work may impact the performance of Bouchet compute nodes, as it will temporarily reduce power feeds to certain compute racks. Users should expect some jobs to run more slowly than usual during the planned work.</p>
+<p>Standard job partitions will still be available, though certain compute nodes may be more affected than others.&nbsp;</p>
+<p><strong>Scope</strong></p>
+
+<p><strong>The following 216 Bouchet nodes will be impacted by planned data center work September 28-October 2:</strong></p>
+<ul>
+<li>All 10 H200 nodes (gpu_h200, gpu_devel, priority_gpu*)</li>
+<li>All 12 RTX 5000 Ada nodes (gpu, gpu_devel, priority_gpu*, education_gpu)</li>
+<li>All 12 A5000 nodes (gpu)</li>
+<li>10 L40S (pi_co54) nodes with names beginning with a1118</li>
+<li>172 non-GPU Intel (day, bigmem, devel, priority_mpi*, education) nodes with names beginning with a1130, a1132, c1102, c1104 &amp; c1106</li>
+</ul>
+<p>* Nodes affected by the electrical work will be excluded from accepting priority-tier jobs during the period of reduced performance. Thus, the priority_gpu and priority_tier partitions will effectively have reduced capacity during this time.</p>
+<p><strong>Performance Impact</strong><br><br>We expect minor impact to RTX 5000 Ada, A5000, and non-GPU Intel 8268 nodes during planned electrical work. We estimate a 2x slowdown for the L40S and non-GPU Intel 8562Y+ nodes.</p>
+<p><strong>We expect significant performance impact on the H200 nodes</strong>. However, the extent of performance degradation will depend on the specific workflow, ranging from minimal to significant.</p>
+<p>Please adjust your job wall-times when submitting jobs as needed and use checkpointing when possible. Let us know if you would like assistance doing so. We recognize that the reduced performance will impact your work, and we apologize for the inconvenience.&nbsp;</p>
+<p>The scheduled work is expected to be completed by the end of the day on October 2, 2026. YCRC will send an email communication when the work is completed. We are committed to keeping you as informed as possible at every stage of the work. Please visit the system status page&nbsp;for the most up-to-date information.</p>
+<p>If you have questions, comments, or need assistance with your jobs, please contact us at <a href="mailto:ycrc@yale.edu">ycrc@yale.edu</a>.</p>
+<p><strong>Status Updates for this project:</strong></p>
+<p><strong>Friday, 10.2.26, 1 pm: </strong>Electrical work on Bouchet is complete. <span>All 216 affected Bouchet nodes, including the H200, RTX 5000 Ada, A5000, L40S (pi_co54), and non-GPU Intel nodes, have returned to normal power and performance. You should no longer see the slowdowns that were expected during the planned work.</span><br><br><span>Priority-tier partitions (priority_gpu*, priority_mpi*) have returned to full capacity, and the affected nodes are again accepting priority-tier jobs.</span></p>
+<p><strong>Monday, 9.28.26, 10.45 am: </strong>Electrical work on Bouchet started at 8 am this morning and is progressing as planned.&nbsp;</p>
+
+</div>
+  </div>
+</div>
+
+</div>
+  </div>
+</div>
+      </div>
+</div>
+</div>
+              <div>
+
+
+
+
+<div  data-accordion-expanded="true" class="accordion-item" >
+  
+  
+<h2  class="accordion-item__heading" id="accordion-item-370" tabindex="-1" >
+      
+
+        
+    
+        
+
+<button  aria-expanded="true" class="accordion-item__toggle">    September 15, 2026&nbsp;: Bouchet and Hopper Maintenance
+
+  
+
+
+
+<svg  class="accordion-item__icon"
+
+      aria-hidden="true" role="img"
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#angle-down"></use>
+</svg>
+
+</button>
+</h2>
+  <div  class="accordion-item__content">
+          
+
+
+<div  data-component-width="site" data-component-alignment="center" data-component-variation="default" class="text-field">
+      <div  class="text-field__inner">
+    
+
+
+<div  class="text">  
+    
+  
+
+
+
+<div  data-component-width="site" data-component-alignment="left" data-component-variation="default" class="inner-text-field">
+      <div  class="inner-text-field__inner">
+    
+
+
+<div  class="text">  <p>9/15/26 1.45 pm: All maintenance activities have been completed. Clusters and storage are online and fully operational. <span>Compute node availability will be reduced for a few days after the maintenance; users may experience temporary increases in wait times.&nbsp;</span></p>
+<p>9/15/26 11.45 am: Reboot of Bouchet login, ondemand, scheduler &amp; monitor service nodes is complete; reboot of Globus &amp; transfer nodes is in progress. Reboot of Bouchet compute nodes is in progress.</p>
+<p>9/15/26, 8 am: Bouchet and Hopper login nodes rebooted and back online. Compute nodes will reboot after completing the current running jobs.</p>
+<p>9/15/26, 7.30 am: Bouchet login nodes are being rebooted.</p>
+<h3><strong>Scheduled Bouchet and Hopper Maintenance, September 15th&nbsp;</strong></h3>
+<p dir="ltr"><span>We will perform scheduled maintenance on the Bouchet and Hopper clusters on Tuesday, September 15th.</span></p>
+<p dir="ltr"><span>This will not be a full downtime, but will instead have limited disruptions. The clusters and storage will remain online and available throughout the maintenance period. Compute node availability will be reduced during and for a few days after the maintenance, so users may experience temporary increases in wait times.</span></p>
+<p dir="ltr"><span>The login and Open OnDemand nodes for each cluster will be rebooted one at a time early in the morning of the maintenance. This may interrupt login sessions but should not impact running batch jobs.</span></p>
+<p dir="ltr"><span>We will send an email once maintenance is complete.</span></p>
+
+</div>
+  </div>
+</div>
+
+</div>
+  </div>
+</div>
+      </div>
+</div>
+</div>
+              <div>
+
+
+
+
+<div  data-accordion-expanded="true" class="accordion-item" >
+  
+  
+<h2  class="accordion-item__heading" id="accordion-item-368" tabindex="-1" >
+      
+
+        
+    
+        
+
+<button  aria-expanded="true" class="accordion-item__toggle">    September 7-8, 2026: Significant networking disruptions to several of our clusters
+
+  
+
+
+
+<svg  class="accordion-item__icon"
+
+      aria-hidden="true" role="img"
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#angle-down"></use>
+</svg>
+
+</button>
+</h2>
+  <div  class="accordion-item__content">
+          
+
+
+<div  data-component-width="site" data-component-alignment="center" data-component-variation="default" class="text-field">
+      <div  class="text-field__inner">
+    
+
+
+<div  class="text">  
+    
+  
+
+
+
+<div  data-component-width="site" data-component-alignment="left" data-component-variation="default" class="inner-text-field">
+      <div  class="inner-text-field__inner">
+    
+
+
+<div  class="text">  <p><span>We are aware of significant networking disruptions to several of our clusters, including Bouchet, Hopper, and Milgram. We are working with ITS to identify the root cause and address it as soon as possible.&nbsp;</span></p>
+
+</div>
+  </div>
+</div>
+
+</div>
+  </div>
+</div>
+      </div>
+</div>
+</div>
+              <div>
+
+
+
+
+<div  data-accordion-expanded="true" class="accordion-item" >
+  
+  
+<h2  class="accordion-item__heading" id="accordion-item-350" tabindex="-1" >
+      
+
+        
+    
+        
+
+<button  aria-expanded="true" class="accordion-item__toggle">    July 20-24, 2026: Bouchet expansion electrical work
+
+  
+
+
+
+<svg  class="accordion-item__icon"
+
+      aria-hidden="true" role="img"
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#angle-down"></use>
+</svg>
+
+</button>
+</h2>
+  <div  class="accordion-item__content">
+          
+
+
+<div  data-component-width="site" data-component-alignment="center" data-component-variation="default" class="text-field">
+      <div  class="text-field__inner">
+    
+
+
+<div  class="text">  
+    
+  
+
+
+
+<div  data-component-width="site" data-component-alignment="left" data-component-variation="default" class="inner-text-field">
+      <div  class="inner-text-field__inner">
+    
+
+
+<div  class="text">  <h4>Latest updates:</h4>
+<p>Thursday, July 30, 9.45 am: All of the a1114 nodes suffering from performance degradation have rebooted and are fully operational again</p>
+<p><strong>Friday, July 24, 2.30 pm:</strong> The electrical work required for Bouchet expansion has been completed. <strong>172 out of 180 Bouchet nodes affected by the expansion work are now back online and </strong><span><strong>performing as normal.</strong>&nbsp;Eight nodes in the week partition are still operating at reduced performance</span>. These nodes have been set to not accept new jobs, and each of these nodes will be rebooted once currently running jobs on that node finish. &nbsp;As the nodes are rebooted, they will return to normal operation at full performance. &nbsp;The last of these reboots should complete by the end of the day on July 29.</p>
+<h4>Description</h4>
+<p dir="ltr"><span>We are working to increase overall compute capacity on Bouchet, which involves electrical work at the data center during the week of July 20-24, 2026. This work may impact the performance of Bouchet compute nodes, as it will temporarily reduce power feeds to the compute racks. Users should expect jobs to run more slowly than usual during the planned work.&nbsp;</span></p>
+<p dir="ltr"><span>Standard job partitions will still be available, though certain compute nodes may be more affected than others. &nbsp;Priority-Tier partitions will be disabled during the week.</span></p>
+<h4><strong>Scope</strong></h4>
+<h5><span>180 Bouchet nodes will be impacted by planned data center work July 20-24:</span></h5>
+<p dir="ltr"><strong>The following will be impacted during the entire week:</strong></p>
+<ul>
+<li dir="ltr"><span>10 H200 nodes (gpu_h200, gpu_devel partitions) with names beginning with a1122, a1124, and a1126&nbsp;</span></li>
+<li dir="ltr"><span>12 RTX 5000 Ada nodes (gpu, gpu_devel, education_gpu partitions) with names beginning with a1128</span></li>
+<li dir="ltr"><span>10 L40S (pi_co54 partition) nodes with names beginning with a1118</span></li>
+<li dir="ltr"><span>100 non-GPU Intel nodes (day, bigmem, devel, education, mpi* partitions) with names beginning with a1130 and a1132</span></li>
+</ul>
+<p dir="ltr"><strong>The following will be impacted only on Monday morning (July 20) and Wednesday afternoon (July 22):</strong></p>
+<ul>
+<li dir="ltr"><span>7 B200 nodes (gpu_b200 partition) with names beginning with a1116</span></li>
+<li dir="ltr"><span>8 RTX Pro 6000 Blackwell nodes (gpu_rtx6000, gpu_devel partitions) with names beginning with a1112&nbsp;</span></li>
+<li dir="ltr"><span>33 non-GPU AMD (day, week, devel partitions) nodes with names beginning with a1114</span></li>
+</ul>
+<p dir="ltr"><span>Bouchet nodes outside the scope of this electric work: 60 nodes in the mpi partition and one B200 node in the gpu_devel partition.&nbsp;</span></p>
+<p dir="ltr"><em>* Since MPI workflows can be sensitive to slow-performing nodes, we will temporarily move some affected nodes (20 non-GPU Intel nodes) from the mpi partition to the day partition to mitigate the impact of slower nodes.&nbsp; The remaining 60 nodes in the mpi partition will be unaffected by the electrical work.</em></p>
+<h4><strong>Performance Impact</strong></h4>
+<p dir="ltr"><span>We expect minor impact to the RTX Pro 6000 Blackwell, RTX 5000 Ada, and non-GPU AMD nodes during planned electrical work. We estimate a 2x slowdown for the L40S and non-GPU Intel nodes and H200 nodes.</span></p>
+<p dir="ltr"><strong>We expect significant performance impact on the B200 nodes.</strong><span> However, the extent of performance degradation will depend on the specific workflow, ranging from minimal to significant.&nbsp;</span></p>
+<p dir="ltr"><span>Once full power is restored to the B200 nodes, they will need to be restarted to restore normal performance. In preparation, we will create a scheduler reservation to drain all running jobs on the B200 nodes by the end of the work impacting them. During this time, the scheduler will not start jobs with requested run times that overlap with the reservation time. Once the nodes are restarted, they will resume normal operation.</span></p>
+<p dir="ltr"><span>Please adjust your job wall-times when submitting jobs as needed and use checkpointing when possible. Let us know if you would like assistance doing so.</span></p>
+<p dir="ltr"><strong>The anticipated completion of scheduled work is end of day, Friday, July 24, 2026</strong><span>. YCRC will send an email communication when the work is completed.&nbsp;We are committed to keeping you as informed as possible at every stage of the work. Updates will be posted on this page. We recognize the reduced performance will impact your work, and we apologize for the inconvenience. &nbsp;If you have questions, comments, or need assistance with your jobs, please contact us at&nbsp;</span><a href="http://mailto:ycrc@yale.edu/"><span>ycrc@yale.edu</span></a><span>.</span></p>
+<h5><span>Helpful tips and resources:</span></h5>
+<ul>
+<li dir="ltr"><span>Adjust the wall-time with&nbsp;&#8211;time SLURM option. For more information, visit&nbsp;</span><a href="https://docs.ycrc.yale.edu/clusters-at-yale/job-scheduling/"><span>Job Scheduling with Slurm</span></a><span> documentation page.</span></li>
+</ul>
+
+</div>
+  </div>
+</div>
+
+</div>
+  </div>
+</div>
+      </div>
+</div>
+</div>
+              <div>
+
+
+
+
+<div  data-accordion-expanded="true" class="accordion-item" >
+  
+  
+<h2  class="accordion-item__heading" id="accordion-item-346" tabindex="-1" >
+      
+
+        
+    
+        
+
+<button  aria-expanded="true" class="accordion-item__toggle">    July, 2026: MCleary r813 nodes repairs
+
+  
+
+
+
+<svg  class="accordion-item__icon"
+
+      aria-hidden="true" role="img"
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#angle-down"></use>
+</svg>
+
+</button>
+</h2>
+  <div  class="accordion-item__content">
+          
+
+
+<div  data-component-width="site" data-component-alignment="center" data-component-variation="default" class="text-field">
+      <div  class="text-field__inner">
+    
+
+
+<div  class="text">  
+    
+  
+
+
+
+<div  data-component-width="site" data-component-alignment="left" data-component-variation="default" class="inner-text-field">
+      <div  class="inner-text-field__inner">
+    
+
+
+<div  class="text">  <p dir="ltr">8/4/26&nbsp;: One GPU node (r813u23n03, in commons partition) remains offline. Vendor is scheduled to be on site today to make the necessary repairs.</p>
+<p dir="ltr"><span><strong>7/15/26; 4 pm: The faulty CDU has been repaired. 52 out of the 56 nodes affected by it are now back online.</strong></span></p>
+<p dir="ltr"><span>The following four nodes remain offline and require further repair or replacement:&nbsp;</span></p>
+<ul>
+<li dir="ltr"><span>r813u23n01 (a100 node in the commons partition)</span></li>
+<li dir="ltr"><span>r813u23n02 (pi_gerstein_gpu GPU node)</span></li>
+<li dir="ltr"><span>r813u29n03 (a regular node in the week partition)</span></li>
+<li dir="ltr"><span>r813u29n09 (a regular node in the week partition)</span></li>
+</ul>
+<p dir="ltr"><span>The issues with these nodes have been escalated with the vendor.</span></p>
+<p dir="ltr"><span><strong>Please check the status of your jobs and resubmit any jobs that failed due to the outage.&nbsp; Please contact us if you encounter any issues.</strong></span></p>
+<p dir="ltr"><strong>7/15 10 am:</strong> The CDU has gone through the overnight testing and test water samples are being collected for analysis to confirm it is functioning as expected. Number of nodes have been powered on and are undergoing testing with the goal of bringing the majority of affected equipment back online in the next several hours.</p>
+<p><strong>7/14/26 6 pm:</strong> Additional issues discovered during repairs to the faulty CDU required installation of replacement parts. CDU currently in testing. The timeline for completion and bringing nodes back online has been extended to Wednesday, 7/15.</p>
+<p><strong>7/14/26 9am:</strong> Vendors are on site and continuing with the repair work, as planned.&nbsp;</p>
+<p><strong>7/13/26 6.45 pm: </strong>Repairs to the faulty Cooling Distribution Unit (CDU) on McCleary are in progress.&nbsp;</p>
+<p>7/13/26 9am: The vendor has arrived at the West Campus and begun the work to repair the faulty Cooling Distribution Unit (CDU) on McCleary.</p>
+<p><span><strong>7/9/2026: &nbsp;Reduced capacity on McCleary. &nbsp;</strong>Due to a cooling issue in one of the McCleary racks at West Campus, McCleary nodes that have names beginning with r813 have again shut down. This outage is caused by a faulty Cooling Distribution Unit (CDU), causing equipment in the rack to overheat and shut down. We are working with the CDU vendor to resolve the issue as quickly as possible.</span></p>
+<p><span>This issue impacts the following McCleary scheduler partitions:</span></p>
+<ul>
+<li><span>26 of the 33 nodes in the day partition</span></li>
+<li><span>14 of the 16 nodes in the week partition</span></li>
+<li><span>3 of the 20 nodes in the gpu partition</span></li>
+<li><span>1 of the 3 nodes in the pi_gerstein_gpu partition</span></li>
+<li><span>2 of the 10 nodes in the pi_jetz partition</span></li>
+<li><span>4 of the 4 nodes in the pi_ohern partition</span></li>
+<li><span>2 of the 2 nodes in the pi_sestan partition</span></li>
+<li><span>4 of the 4 nodes in the pi_tsang partition</span></li>
+</ul>
+<p>Jobs running on the affected nodes have been terminated due to the failure. Please check the status of your jobs.</p>
+<p><span>Slurm jobs can be submitted as usual; however, any jobs that would start on the affected nodes won&#8217;t start until after the cooling issue is resolved.&nbsp;</span>&nbsp;</p>
+<p><span>We realize this is an impact to your work and apologize for the inconvenience.&nbsp; If you have any questions, comments, or concerns, please contact us at&nbsp;</span><a href="mailto:research.computing@yale.edu?subject=" title="research.computing@yale.edu"><span>research.computing@yale.edu</span></a><span>.</span></p>
+
+</div>
+  </div>
+</div>
+
+</div>
+  </div>
+</div>
+      </div>
+</div>
+</div>
+              <div>
+
+
+
+
+<div  data-accordion-expanded="true" class="accordion-item" >
+  
+  
+<h2  class="accordion-item__heading" id="accordion-item-348" tabindex="-1" >
+      
+
+        
+    
+        
+
+<button  aria-expanded="true" class="accordion-item__toggle">    Other resolved issues
+
+  
+
+
+
+<svg  class="accordion-item__icon"
+
+      aria-hidden="true" role="img"
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#angle-down"></use>
+</svg>
+
+</button>
+</h2>
+  <div  class="accordion-item__content">
+          
+
+
+<div  data-component-width="site" data-component-alignment="center" data-component-variation="default" class="text-field">
+      <div  class="text-field__inner">
+    
+
+
+<div  class="text">  
+    
+  
+
+
+
+<div  data-component-width="site" data-component-alignment="left" data-component-variation="default" class="inner-text-field">
+      <div  class="inner-text-field__inner">
+    
+
+
+<div  class="text">  <p><strong>8/13/2026:&nbsp; </strong>A power failure occurred at West Campus between 1:00 AM and 1:30 AM.&nbsp; This impacted the Grace, McCleary, Misha, and Milgram clusters.&nbsp; Compute nodes on these clusters rebooted, which affected running jobs. Please check the status of your jobs. YCRC is checking status and recovering nodes as needed. Cluster capacity may be reduced in the meantime.</p>
+<p><span><strong>6/15/2026 - 6/18/2026: &nbsp;Scheduled all-cluster maintenance complete.</strong></span></p>
+<p>6/4/2026 13:00: Hopper experienced a system issue that impacted availability. We engaged the storage vendor to resolve the issue. Hopper availability was restored by 15:30.</p>
+<p><span>5/11/2026: &nbsp;There was a power drop at the West Campus Data Center on the morning of 5/11/2026.&nbsp; This impacted running jobs on McCleary, Grace, Misha and Milgram.&nbsp; Please check your jobs to see how they were impacted.</span></p>
+<p>2/13/2026: Bouchet scheduler issues have been resolved. All systems are operational.&nbsp;</p>
+
+</div>
+  </div>
+</div>
+
+</div>
+  </div>
+</div>
+      </div>
+</div>
+</div>
+              <div>
+
+
+
+
+<div  data-accordion-expanded="true" class="accordion-item" >
+  
+  
+<h2  class="accordion-item__heading" id="accordion-item-398" tabindex="-1" >
+      
+
+        
+    
+        
+
+<button  aria-expanded="true" class="accordion-item__toggle">    Maintenance on all clusters has been completed successfully.
+
+  
+
+
+
+<svg  class="accordion-item__icon"
+
+      aria-hidden="true" role="img"
+  
+  
+  >
+      <use xlink:href="/themes/contrib/atomic/node_modules/@yalesites-org/component-library-twig/dist/assets/icons.svg#angle-down"></use>
+</svg>
+
+</button>
+</h2>
+  <div  class="accordion-item__content">
+          
+
+
+<div  data-component-width="site" data-component-alignment="center" data-component-variation="default" class="text-field">
+      <div  class="text-field__inner">
+    
+
+
+<div  class="text">  
+    
+  
+
+
+
+<div  data-component-width="site" data-component-alignment="left" data-component-variation="default" class="inner-text-field">
+      <div  class="inner-text-field__inner">
+    
+
+
+<div  class="text">  <p>12/15/26 7.15pm: M<span>aintenance on all clusters has been completed successfully. As rolling updates are applied, compute node availability will be reduced for the next few days compared with typical availability, so users may experience temporary increases in wait times.</span><br><span>Security updates have been applied to the operating system and related packages to ensure continued compliance with NIST 800-171 for Hopper and with the Yale Minimum Security Standards for other clusters.</span><br><br><span>For Bouchet and Hopper users, MGHPCC’s chiller issue has been resolved, so nodes are no longer shut down to reduce load.</span><br><br><span>As previously announced, Palmer Scratch was removed from production during maintenance. Gibbs Scratch is available now and will be the scratch space for Grace and McCleary going forward. If you have remaining files in Palmer, please contact us immediately.</span></p>
+
+</div>
+  </div>
+</div>
+
+</div>
+  </div>
+</div>
+      </div>
+</div>
+</div>
+          </div>
+  
+      </div>
+</div>
+
+
+</div>
+
+      </div>
+      </div>
+  
+
+
+
+      </main>
+  </div>
+        
+<div id="block-yalesitesfooterblock">
+  
+    
+      
+
+
+
+<footer  data-component-width="site" data-site-footer-border-thickness="8" data-footer-theme="one" data-footer-accent="six" data-footer-variation="mega" class="site-footer">
+  <div  class="site-footer__inner">
+              
+<div  class="site-footer__primary">
+    <div  class="site-footer__branding">
+    <div  class="site-footer__logo-group">
+                                          <img srcset="/sites/default/files/styles/1_1_150/public/2025-05/YCRC%20logo.png?h=0abee94d&amp;itok=lhOWp6wA 150w, /sites/default/files/styles/1_1_200/public/2025-05/YCRC%20logo.png?h=0abee94d&amp;itok=t9ieIOWb 200w, /sites/default/files/styles/1_1_250/public/2025-05/YCRC%20logo.png?h=0abee94d&amp;itok=dwDB3lrQ 250w, /sites/default/files/styles/1_1_300_/public/2025-05/YCRC%20logo.png?h=0abee94d&amp;itok=LphQbdjM 300w, /sites/default/files/styles/1_1_500/public/2025-05/YCRC%20logo.png?h=0abee94d&amp;itok=fhtyyWR9 500w, /sites/default/files/styles/1_1_600/public/2025-05/YCRC%20logo.png?h=0abee94d&amp;itok=sWJO7Epw 600w" sizes="(min-width:556px) 200px, 50vw" width="200" height="200" src="/sites/default/files/styles/1_1_200/public/2025-05/YCRC%20logo.png?h=0abee94d&amp;itok=t9ieIOWb" alt="YCRC Logo" loading="lazy" />
+
+
+                                  </div>
+
+    <div  class="site-footer__yale-logo">
+                            </div>
+  </div>
+    <div  class="site-footer__content">
+              <p>Address: 160 Saint Ronan St, New Haven, CT 06511 &nbsp;</p>
+<p><a href="mailto:research.computing@yale.edu">ycrc@yale.edu</a>&nbsp;</p>
+<p><a href="/contact-web-editor" data-entity-type="node" data-entity-uuid="71209e48-4831-438d-854f-d8447a6b0c7a" data-entity-substitution="canonical">Contact Web Editor&nbsp;</a></p>
+
+          </div>
+    <div  class="site-footer__columns">
+    <div  class="site-footer__columns-inner">
+                
+
+
+
+  
+
+<div  class="link-group">
+  <div  class="link-group__inner">
+          
+
+<h2  class="link-group__heading link-group__heading--two-headings link-group__heading--one" >
+    Affiliations</h2>
+              
+
+<h2  class="link-group__heading link-group__heading--two-headings link-group__heading--two" >
+    Training</h2>
+                                      <ul  class="link-group__links-column link-group__links-column--one">
+                                  
+<li  class="link-group__list-item">
+  
+
+  
+
+    
+
+
+<a  data-link-style="underline-with-icon" data-link-type="external" class="link-group__link link-group__link--with-icon" href="https://research.yale.edu/">
+  Research at Yale</a>
+</li>
+                                  
+<li  class="link-group__list-item">
+  
+
+  
+
+    
+
+
+<a  data-link-style="underline-with-icon" data-link-type="external" class="link-group__link link-group__link--with-icon" href="https://research.yale.edu/research-cores">
+  Yale Research Cores</a>
+</li>
+                                  
+<li  class="link-group__list-item">
+  
+
+  
+
+    
+
+
+<a  data-link-style="underline-with-icon" data-link-type="external" class="link-group__link link-group__link--with-icon" href="https://www.mghpcc.org/">
+  MGHPCC</a>
+</li>
+                                </ul>
+                                            <ul  class="link-group__links-column link-group__links-column--two">
+                                  
+<li  class="link-group__list-item">
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="link-group__link" href="/training-overview#upcoming_training">
+  Upcoming Training</a>
+</li>
+                                  
+<li  class="link-group__list-item">
+  
+
+  
+
+    
+
+
+<a  data-link-style="underline-with-icon" data-link-type="external" class="link-group__link link-group__link--with-icon" href="https://subscribe.yale.edu/login?returnURL=https%3A//subscribe.yale.edu/browse%3Farea%3Da0df40000006cQPAAY">
+  Notifications</a>
+</li>
+                                  
+<li  class="link-group__list-item">
+  
+
+  
+
+
+
+
+<a  data-link-style="underline" data-link-type="internal" class="link-group__link" href="/self-guided-training-resources">
+  Self-Guided </a>
+</li>
+                                </ul>
+                            </div>
+</div>
+            </div>
+  </div>
+</div>
+<div  class="site-footer__secondary">
+    <div  class="site-footer__social">
+              
+
+          </div>
+    <div  class="site-footer__logo">
+    <a data-link-style="no-underline" class="site-footer__site-branding site-footer__site-branding--primary" href="https://yale.edu">&#XF2A2;</a>
+  </div>
+    <div  class="site-footer__meta">
+    
+
+  
+
+    
+
+
+<a  data-link-style="underline-with-icon" data-link-type="external" class="link link--footer-link link--with-icon" href="https://usability.yale.edu/web-accessibility/accessibility-yale">
+  Accessibility at Yale</a>
+    <span  class="site-footer__divider">|</span>
+    
+
+  
+
+    
+
+
+<a  data-link-style="underline-with-icon" data-link-type="external" class="link link--footer-link link--with-icon" href="https://privacy.yale.edu/resources/privacy-statement">
+  Privacy Policy</a>
+    <span  class="site-footer__divider">|</span>
+    <span>Copyright © 2026 Yale University. All rights reserved.</span>
+  </div>
+</div>
+        </div>
+</footer>
+
+
+  </div>
+
+
+  </div>
+
+  </div>
+
+    
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/25","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"ys_beacon":{"conversation_url":"\/api\/ys-beacon\/v1\/conversation","initial_questions":"[]","disclaimer":"","footer":""},"user":{"uid":0,"permissionsHash":"9f7ba4a079604fc07630aaf16adf1056d59f171016b321216f85d50a3225eb70"}}</script>
+<script src="/sites/default/files/js/js_S2HnIBf7nI_B9bVfTWub9RE3-HmaDTeo-_xpOsB-7LM.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=atomic&amp;include=eJxVzlEOwjAMA9ALbfRIlZuGEaltpjQb9PYgRCfxZ78Py8jZFW0E_MLtbtp8gQRI3IomlAWuVSiASC2LtgsKm8-SjJHJjpr6pCwdqfBauR3T_id3kwoba8M5yfnly-gxMUhboAc8PiVv_NXPAw5dnKXupie_AcerSiM"></script>
+<script src="https://static.addtoany.com/menu/page.js" defer></script>
+<script src="/sites/default/files/js/js_2arp8R7MKZeuzVRTYeTZ9wFwX9JtEo668vKyl9ZCVKg.js?scope=footer&amp;delta=2&amp;language=en&amp;theme=atomic&amp;include=eJxVzlEOwjAMA9ALbfRIlZuGEaltpjQb9PYgRCfxZ78Py8jZFW0E_MLtbtp8gQRI3IomlAWuVSiASC2LtgsKm8-SjJHJjpr6pCwdqfBauR3T_id3kwoba8M5yfnly-gxMUhboAc8PiVv_NXPAw5dnKXupie_AcerSiM"></script>
+<script src="/profiles/custom/yalesites_profile/modules/custom/ys_beacon/react/static/assets/index.js?tq8rp6" type="module"></script>
+<script src="/sites/default/files/js/js_hbTrJvv97jZ0m2OxGD6OcVhkCyY5FDdArt1kVJmkcLo.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=atomic&amp;include=eJxVzlEOwjAMA9ALbfRIlZuGEaltpjQb9PYgRCfxZ78Py8jZFW0E_MLtbtp8gQRI3IomlAWuVSiASC2LtgsKm8-SjJHJjpr6pCwdqfBauR3T_id3kwoba8M5yfnly-gxMUhboAc8PiVv_NXPAw5dnKXupie_AcerSiM"></script>
+<script src="https://siteimproveanalytics.com/js/siteanalyze_66356571.js" async></script>
+
+  </body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #333;
+}
+
+li {
+    float: left;
+    font-family: Verdana;
+}
+
+li a, .dropbtn {
+    display: inline-block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+li a:hover, .dropdown:hover .dropbtn {
+    background-color: #CFB53B;
+}
+
+li.dropdown {
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+}
+
+.dropdown-content a:hover {background-color: #CFB53B}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+</style>
+</head>
+<body;>
+
+<ul>
+  <li><a href="#">Home</a></li>
+  <li class="dropdown">
+    <a href="javascript:void(0)" class="dropbtn">Anvil Data Sets</a>
+    <div class="dropdown-content">
+	<a href="https://www.datadepot.rcac.purdue.edu/sbagchi/fresco/repository/Anvil/JobAccounting/">Slurm Job Accounting Data</a>
+	<a href="https://www.datadepot.rcac.purdue.edu/sbagchi/fresco/repository/Anvil/JobResourceUsage/">XDMoD Job-level Resource Usage Data</a>
+    </div>
+  </li>
+  <li class="dropdown">
+    <a href="javascript:void(0)" class="dropbtn">Conte Data Sets</a>
+    <div class="dropdown-content">
+	<a href="https://www.datadepot.rcac.purdue.edu/sbagchi/fresco/repository/Conte/AccountingStatistics/">TORQUE PBS Accounting Logs</a>
+	<a href="https://www.datadepot.rcac.purdue.edu/sbagchi/fresco/repository/Conte/TACC_Stats/">TACC Stats Job-level Performance Data</a>
+	<a href="https://www.datadepot.rcac.purdue.edu/sbagchi/fresco/repository/Conte/liblist/">Software Library Usage during Job Execution</a>
+	<a href="https://www.datadepot.rcac.purdue.edu/sbagchi/fresco/repository/Conte/kickstand_2015.csv">Downtime and Unscheduled Outage Logs</a>
+	<a href="https://www.datadepot.rcac.purdue.edu/sbagchi/fresco/repository/Conte/Conte_outages.txt">Other Scheduled and Unscheduled Outages</a>
+    </div>
+  </li>
+  <li class="dropdown">
+    <a href="javascript:void(0)" class="dropbtn">Stampede I Data Sets</a>
+    <div class="dropdown-content">
+	<a href="https://www.datadepot.rcac.purdue.edu/sbagchi/fresco/repository/Stampede/AccountingStatistics/">TORQUE PBS Accounting Logs</a>
+	<a href="https://www.datadepot.rcac.purdue.edu/sbagchi/fresco/repository/Stampede/TACC_Stats/">TACC Stats Job-level Performance Data</a>
+    </div>
+  </li>
+  <li><a href="https://www.datadepot.rcac.purdue.edu/sbagchi/fresco/repository/FRESCO_Repository_Description.pdf">Documentation</a></li>
+  <li><a href="https://www.jupyter.fresco-hpc.org/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Fj-mckerracher%2Ffresco-updates&urlpath=lab%2Ftree%2Ffresco-updates%2FFRESCO-Analytics-Notebook.ipynb">Analytics Platform</a></li>
+  <li style="float:right"><a href="index_v1.0.html">Version 1.0 (older)</a></li>
+</ul>
+
+<h2>FRESCO Job Failure and Performance Data Repository</h2>
+<h3>Version 3.0</h3>
+<p>
+<b>06/2023 Update:</b><br/>
+1. The FRESCO repository has been updated and now contains data from Anvil for the period July 2022 - May 2023.<br/>
+2. The Anvil job accounting data now also includes anonymized job names to enable performance analysis of possibly repetitive jobs using the same underlying codes.
+<br/><br/>
+<b>12/2022 Update:</b> The FRESCO repository has been updated with data from the Anvil capacity HPC system at Purdue University that entered operations in 2022. <br/><br/>
+The Anvil data includes job accounting data from the Slurm scheduler and job-level resource usage timeseries data obtained from XDMoD for 480,728 jobs submitted between July 2022 and November 2022.<br/><br/>
+<b>Anvil Architecture Summary</b><br/>
+The Anvil cluster comprises 1000 CPU nodes with the 3rd generation AMD EPYC "Milan" processor and 100 Gbps HDR Infiniband interconnect.<br/>
+A separate sub-cluster comprises 16 GPU nodes with four NVIDIA A100 (40GB) GPUs each.<br/>
+Each CPU node has 256 GB DDR4-3200 memory, while the GPU nodes have 512 GB of memory.<br/><br/>
+
+Further details of Anvil's architecture and job queues can be found in the <a href="https://www.rcac.purdue.edu/anvil#docs">Anvil Documentation</a>.
+</p>
+<h3> Version 2.0 </h3>
+<p>
+This version of the FRESCO repository comprises event and performance data for scientific code execution jobs submitted to Purdue University's Conte cluster between March 2015 and June 2017, and, 
+to the University of Texas at Austin's Stampede 1 cluster between 2013 and 2016. <br />
+</p>
+<p>
+The Conte cluster comprises 580 nodes totaling 9280 cores with 40 Gbps Infiniband interconnects. Each node in the cluster has 64 GB of RAM and includes two additional 60-core Xeon Phi accelerators. <br/>
+The repository contains data for 10.8M jobs run on Conte over the 28-month period between March 2015 and June 2017.
+</p>
+</p>
+The Stampede 1 cluster at the time of decommissioning consisted of 6400 nodes with a total of 522,080 processing cores. The repository contains data for 8.7M jobs during the 2013 - 2016 period.
+</p>
+<div id="download">
+<p><b>Accessing the repository</b><br />
+You can browse and download individual datasets from this repository by visiting the links under the Data Sets menus, or use Globus to download the entire data repository.<br />
+-<i>Instructions on using Globus can be found in the Documentation.</i><br />
+</p>
+</div>
+<div id="citation">
+<p><b>How to cite this dataset:</b><br />
+<i>Saurabh Bagchi, Todd Evans, Rakesh Kumar, Rajesh Kalyanam, Stephen Harrell, Carolyn Ellis, Carol Song "FRESCO: Job failure and performance data repository from Purdue University", March, 2018. At: https://www.datadepot.rcac.purdue.edu/sbagchi/fresco </i></p><br />
+</div>
+<div id="contact">
+<p><b>Contacts</b> <br />
+- Dr. Rajesh Kalyanam <a href="mailto:rkalyana@purdue.edu">rkalyana@purdue.edu</a><br />
+- Stephen Harrell <a href="mailto:sharrell@tacc.utexas.edu">sharrell@tacc.utexas.edu</a><br />
+- Dr. Amiya Maji <a href="mailto:amaji@purdue.edu">amaji@purdue.edu</a><br/>
+- Dr. Carol Song <a href="mailto:cxsong@purdue.edu">cxsong@purdue.edu</a><br />
+- Dr. Saurabh Bagchi <a href="mailto:sbagchi@purdue.edu">sbagchi@purdue.edu</a><br />
+</p>
+</div>
+</body>
+</html>
+

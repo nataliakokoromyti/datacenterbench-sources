@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html class="client-nojs vector-feature-language-in-header-disabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-1 vector-feature-appearance-pinned-clientpref-1 skin-theme-clientpref-day vector-sticky-header-enabled vector-toc-available skin-thumbsize-clientpref-standard skin-underline-clientpref-browser" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>SRE/Dc-operations/Hardware Troubleshooting Runbook - Wikitech</title>
+<script>(function(){var className="client-js vector-feature-language-in-header-disabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-1 vector-feature-appearance-pinned-clientpref-1 skin-theme-clientpref-day vector-sticky-header-enabled vector-toc-available skin-thumbsize-clientpref-standard skin-underline-clientpref-browser";var cookie=document.cookie.match(/(?:^|; )labswikimwclientpreferences=([^;]+)/);if(cookie){cookie[1].split('%2C').forEach(function(pref){className=className.replace(new RegExp('(^| )'+pref.replace(/-clientpref-\w+$|[^\w-]+/g,'')+'-clientpref-\\w+( |$)'),'$1'+pref+'$2');});}document.documentElement.className=className;}());RLCONF={"wgBreakFrames":false,"wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgRequestId":"c57c6f64-cf32-4f70-8966-26541da7c5c2","wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"SRE/Dc-operations/Hardware_Troubleshooting_Runbook","wgTitle":"SRE/Dc-operations/Hardware Troubleshooting Runbook","wgCurRevisionId":2080003,"wgRevisionId":2080003,"wgArticleId":443364,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Runbooks"],"wgPageViewLanguage":"en","wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgRelevantPageName":"SRE/Dc-operations/Hardware_Troubleshooting_Runbook","wgRelevantArticleId":443364,"wgTempUserName":null,"wgIsProbablyEditable":false,"wgRelevantPageIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgRedirectedFrom":"Dc-operations/Hardware_Troubleshooting_Runbook","wgNoticeProject":"wikitech","wgConfirmEditCaptchaNeededForGenericEdit":"hcaptcha","wgConfirmEditForceShowCaptcha":false,"wgConfirmEditHCaptchaSiteKey":"5d0c670e-a5f4-4258-ad16-1f42792c9c62","wgMediaViewerOnClick":true,"wgMediaViewerEnabledByDefault":true,"wgMediaViewerDesktopVue":false,"wgVisualEditor":{"pageLanguageCode":"en","pageLanguageDir":"ltr","pageVariantFallbacks":"en","editCheckSuggestionsAvailable":false},"wgWMESchemaEditAttemptStepOversample":false,"wgWMEPageLength":20000,"wgInternalRedirectTargetUrl":"/wiki/SRE/Dc-operations/Hardware_Troubleshooting_Runbook","wgParsoidHtmlVersion":"2.8.0","parsermigration-parsoid":true,"wgTestKitchenUserExperiments":{"overrides":[],"enrolled":[],"assigned":[],"subject_ids":[]},"wgEditSubmitButtonLabelPublish":true,"wgVisualEditorPageIsDisambiguation":false,"wgDiscussionToolsFeaturesEnabled":{"replytool":true,"newtopictool":true,"sourcemodetoolbar":true,"topicsubscription":false,"autotopicsub":false,"visualenhancements":false},"wgDiscussionToolsFallbackEditMode":"visual","wgULSPosition":"personal","wgULSisCompactLinksEnabled":true,"wgULSContentLanguageSelectorEnabled":true,"wgULSLanguageSelectorV2Enabled":true,"wgCheckUserClientHintsHeadersJsApi":["brands","architecture","bitness","fullVersionList","mobile","model","platform","platformVersion"],"wgCheckUserClientHintsInEditRequest":true};
+RLSTATE={"ext.globalCssJs.user.styles":"ready","site.styles":"ready","user.styles":"ready","ext.globalCssJs.user":"ready","user":"ready","user.options":"loading","ext.discussionTools.init.styles":"ready","ext.wikimediamessages.styles":"ready","oojs-ui-core.styles":"ready","oojs-ui.styles.indicators":"ready","mediawiki.widgets.styles":"ready","oojs-ui-core.icons":"ready","skins.vector.search.codex.styles":"ready","skins.vector.styles":"ready","skins.vector.icons":"ready","mediawiki.skins.legacy":"ready","ext.visualEditor.desktopArticleTarget.noscript":"ready","ext.uls.pt":"ready","ext.readingLists.bookmark.icons":"ready","ext.readingLists.bookmark.styles":"ready"};RLPAGEMODULES=["mediawiki.action.view.redirect","site","mediawiki.page.ready","mediawiki.toc","skins.vector.js","ext.centralNotice.geoIP","ext.centralNotice.startUp","ext.gadget.site","ext.urlShortener.toolbar","ext.centralauth.centralautologin","ext.testKitchen","ext.wikimediaCustomizations.donorAccountCreation","mmv.bootstrap","ext.visualEditor.desktopArticleTarget.init","ext.echo.centralauth","ext.discussionTools.init","ext.eventLogging","ext.wikimediaEvents","ext.navigationTiming","ext.uls.compactlinks","ext.uls.interface","ext.checkUser.clientHints","ext.readingLists.bookmark.anonymous"];</script>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.loader.impl(function(){return["user.options@12s5i",function($,jQuery,require,module){mw.user.tokens.set({"patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});
+}];});});</script>
+<link rel="stylesheet" href="/w/load.php?lang=en&amp;modules=ext.discussionTools.init.styles%7Cext.readingLists.bookmark.icons%2Cstyles%7Cext.uls.pt%7Cext.visualEditor.desktopArticleTarget.noscript%7Cext.wikimediamessages.styles%7Cmediawiki.skins.legacy%7Cmediawiki.widgets.styles%7Coojs-ui-core.icons%2Cstyles%7Coojs-ui.styles.indicators%7Cskins.vector.icons%2Cstyles%7Cskins.vector.search.codex.styles&amp;only=styles&amp;skin=vector-2022">
+<script async="" src="/w/load.php?lang=en&amp;modules=startup&amp;only=scripts&amp;raw=1&amp;skin=vector-2022"></script>
+<meta name="ResourceLoaderDynamicStyles" content="">
+<link rel="stylesheet" href="/w/load.php?lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=vector-2022">
+<meta name="generator" content="MediaWiki 1.48.0-wmf.9">
+<meta name="referrer" content="origin">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="robots" content="max-image-preview:standard">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=1120">
+<meta property="og:title" content="SRE/Dc-operations/Hardware Troubleshooting Runbook - Wikitech">
+<meta property="og:type" content="website">
+<link rel="icon" href="/static/favicon/wikitech.ico">
+<link rel="search" type="application/opensearchdescription+xml" href="/w/rest.php/v1/search" title="Wikitech (en)">
+<link rel="EditURI" type="application/rsd+xml" href="//wikitech.wikimedia.org/w/api.php?action=rsd">
+<link rel="canonical" href="https://wikitech.wikimedia.org/wiki/SRE/Dc-operations/Hardware_Troubleshooting_Runbook">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<link rel="alternate" type="application/atom+xml" title="Wikitech Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom">
+<link rel="dns-prefetch" href="//meta.wikimedia.org" />
+<link rel="dns-prefetch" href="auth.wikimedia.org">
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt action-view ext-discussiontools-replytool-enabled ext-discussiontools-newtopictool-enabled ext-discussiontools-sourcemodetoolbar-enabled skin-vector-2022 ns-0 ns-subject page-SRE_Dc-operations_Hardware_Troubleshooting_Runbook rootpage-SRE skin--responsive skin-vector skin-vector-search-vue">
+<div id="mw-aria-live-region" class="mw-aria-live-region" aria-live="polite"></div><a class="mw-jump-link" href="#bodyContent">Jump to content</a>
+<div class="vector-header-container">
+	<header class="vector-header mw-header no-font-mode-scale">
+		<div class="vector-header-start">
+			<nav class="vector-main-menu-landmark" aria-label="Site">
+				
+<div id="vector-main-menu-dropdown" class="vector-dropdown vector-main-menu-dropdown vector-button-flush-left vector-button-flush-right"  title="Main menu" >
+	<input type="checkbox" id="vector-main-menu-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-main-menu-dropdown" class="vector-dropdown-checkbox "  aria-label="Main menu"   >
+	<label id="vector-main-menu-dropdown-label" for="vector-main-menu-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-menu mw-ui-icon-wikimedia-menu cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Main menu</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+				<div id="vector-main-menu-unpinned-container" class="vector-unpinned-container">
+		
+<div id="vector-main-menu" class="vector-main-menu vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-main-menu-pinnable-header vector-pinnable-header-unpinned"
+	data-feature-name="main-menu-pinned"
+	data-pinnable-element-id="vector-main-menu"
+	data-pinned-container-id="vector-main-menu-pinned-container"
+	data-unpinned-container-id="vector-main-menu-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Main menu</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-main-menu.pin" aria-label="Move Main menu to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-main-menu.unpin" aria-label="Hide Main menu">hide</button>
+</div>
+
+	
+<div id="p-navigation" class="vector-menu mw-portlet mw-portlet-navigation"  >
+	<div class="vector-menu-heading">
+		Navigation
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="n-mainpage-description" class="mw-list-item"><a href="/wiki/Main_Page" title="Visit the main page [z]" accesskey="z"><span>Main page</span></a></li><li id="n-Server-admin-log:-Prod" class="mw-list-item"><a href="/wiki/Server_Admin_Log"><span>Server admin log: Prod</span></a></li><li id="n-Admin-log:-RelEng" class="mw-list-item"><a href="/wiki/Release_Engineering/SAL"><span>Admin log: RelEng</span></a></li><li id="n-Incident-status" class="mw-list-item"><a href="/wiki/Incident_status"><span>Incident status</span></a></li><li id="n-Deployments" class="mw-list-item"><a href="/wiki/Deployments"><span>Deployments</span></a></li><li id="n-SRE-Team-Help" class="mw-list-item"><a href="/wiki/SRE/SRE_Team_requests"><span>SRE Team Help</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-Cloud_VPS_&amp;_Toolforge" class="vector-menu mw-portlet mw-portlet-Cloud_VPS_Toolforge"  >
+	<div class="vector-menu-heading">
+		Cloud VPS &amp; Toolforge
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="n-Cloud-VPS-portal" class="mw-list-item"><a href="/wiki/Portal:Cloud_VPS"><span>Cloud VPS portal</span></a></li><li id="n-Toolforge-portal" class="mw-list-item"><a href="/wiki/Portal:Toolforge"><span>Toolforge portal</span></a></li><li id="n-Request-VPS-project" class="mw-list-item"><a href="https://phabricator.wikimedia.org/project/view/2875/"><span>Request VPS project</span></a></li><li id="n-Admin-log:-Cloud-VPS" class="mw-list-item"><a href="/wiki/Cloud_VPS_Server_Admin_Log"><span>Admin log: Cloud VPS</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+<div id="p-wikitech.wikimedia.org" class="vector-menu mw-portlet mw-portlet-wikitech_wikimedia_org"  >
+	<div class="vector-menu-heading">
+		wikitech.wikimedia.org
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="n-recentchanges" class="mw-list-item"><a href="/wiki/Special:RecentChanges" title="A list of recent changes in the wiki [r]" accesskey="r"><span>Recent changes</span></a></li><li id="n-specialpages" class="mw-list-item"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q"><span>Special pages</span></a></li><li id="n-Village-pump" class="mw-list-item"><a href="/wiki/Wikitech:Village_pump"><span>Village pump</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+</div>
+
+				</div>
+
+	</div>
+</div>
+
+		</nav>
+			
+<a href="/wiki/Main_Page" class="mw-logo">
+	<img class="mw-logo-icon" src="/static/images/icons/wikitech.svg" alt="" aria-hidden="true" height="50" width="50">
+	<span class="mw-logo-container skin-invert">
+		<img class="mw-logo-wordmark" alt="Wikitech" src="/static/images/mobile/copyright/wikitech-wordmark.svg" style="width: 8.75em; height: 1.6875em;">
+	</span>
+</a>
+
+		</div>
+		<div class="vector-header-end">
+			
+<div id="p-search" role="search" class="vector-search-box-vue  vector-search-box-collapses vector-search-box">
+	<a href="/wiki/Special:Search" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only search-toggle" title="Search Wikitech [f]" accesskey="f"><span class="vector-icon mw-ui-icon-search mw-ui-icon-wikimedia-search cdx-button__icon"></span>
+
+<span>Search</span>
+	</a>
+	<div class="vector-typeahead-search-container">
+		<div class="cdx-typeahead-search">
+			<form action="/w/index.php" id="searchform" class="cdx-search-input cdx-search-input--has-end-button">
+				<div id="simpleSearch" class="cdx-search-input__input-wrapper"  data-search-loc="header-moved">
+					<div class="cdx-text-input cdx-text-input--has-start-icon">
+						<input
+							class="cdx-text-input__input mw-searchInput" autocomplete="off"
+							 type="search" name="search" placeholder="Search Wikitech" aria-label="Search Wikitech" autocapitalize="none" spellcheck="false" title="Search Wikitech [f]" accesskey="f" id="searchInput"
+							>
+						<span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
+					</div>
+					<input type="hidden" name="title" value="Special:Search">
+				</div>
+				<button class="cdx-button cdx-search-input__end-button">Search</button>
+			</form>
+		</div>
+	</div>
+</div>
+
+			<nav class="vector-user-links vector-user-links-wide" aria-label="Personal tools">
+	<div class="vector-user-links-main">
+	
+<div id="p-vector-user-menu-preferences" class="vector-menu mw-portlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="ca-uls" class="mw-list-item active vector-menu-item--collapsible"><a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet uls-trigger" id=""><span class="vector-icon mw-ui-icon-wikimedia-language mw-ui-icon-wikimedia-wikimedia-language cdx-button__icon"></span>
+
+<span>English</span>
+</a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-vector-user-menu-userpage" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	<nav class="vector-appearance-landmark" aria-label="Appearance">
+		
+<div id="vector-appearance-dropdown" class="vector-dropdown "  title="Change the appearance of the page&#039;s font size, width, and color" >
+	<input type="checkbox" id="vector-appearance-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-appearance-dropdown" class="vector-dropdown-checkbox "  aria-label="Appearance"   >
+	<label id="vector-appearance-dropdown-label" for="vector-appearance-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-appearance mw-ui-icon-wikimedia-appearance cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Appearance</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+			<div id="vector-appearance-unpinned-container" class="vector-unpinned-container">
+				
+			</div>
+		
+	</div>
+</div>
+
+	</nav>
+	
+<div id="p-vector-user-menu-notifications" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-vector-user-menu-overflow" class="vector-menu mw-portlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="pt-sitesupport-2" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="https://donate.wikimedia.org/?wmf_source=donate&amp;wmf_medium=sidebar&amp;wmf_campaign=wikitech.wikimedia.org&amp;uselang=en" data-mw-donate-attempt="top_link" class=""><span>Donate</span></a>
+</li>
+<li id="pt-createaccount-2" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=Special:CreateAccount&amp;returnto=SRE%2FDc-operations%2FHardware+Troubleshooting+Runbook" title="You are encouraged to create an account and log in; however, it is not mandatory" class=""><span>Create account</span></a>
+</li>
+<li id="pt-login-2" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=Special:UserLogin&amp;returnto=SRE%2FDc-operations%2FHardware+Troubleshooting+Runbook" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o" class=""><span>Log in</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+	</div>
+	
+<div id="vector-user-links-dropdown" class="vector-dropdown vector-user-menu vector-button-flush-right vector-user-menu-logged-out vector-user-links-dropdown--collapsible"  title="More options" >
+	<input type="checkbox" id="vector-user-links-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-user-links-dropdown" class="vector-dropdown-checkbox "  aria-label="Personal tools"   >
+	<label id="vector-user-links-dropdown-label" for="vector-user-links-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-userAvatar mw-ui-icon-wikimedia-userAvatar cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Personal tools</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+		
+<div id="p-personal" class="vector-menu mw-portlet mw-portlet-personal"  title="User menu" >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="pt-sitesupport" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="https://donate.wikimedia.org/?wmf_source=donate&amp;wmf_medium=sidebar&amp;wmf_campaign=wikitech.wikimedia.org&amp;uselang=en" data-mw-donate-attempt="top_link" class=""><span class="vector-icon mw-ui-icon-heart mw-ui-icon-wikimedia-heart cdx-button__icon"></span>
+
+<span>Donate</span></a>
+</li>
+<li id="pt-createaccount" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=Special:CreateAccount&amp;returnto=SRE%2FDc-operations%2FHardware+Troubleshooting+Runbook" title="You are encouraged to create an account and log in; however, it is not mandatory" class=""><span class="vector-icon mw-ui-icon-userAvatar mw-ui-icon-wikimedia-userAvatar cdx-button__icon"></span>
+
+<span>Create account</span></a>
+</li>
+<li id="pt-login" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=Special:UserLogin&amp;returnto=SRE%2FDc-operations%2FHardware+Troubleshooting+Runbook" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o" class=""><span class="vector-icon mw-ui-icon-logIn mw-ui-icon-wikimedia-logIn cdx-button__icon"></span>
+
+<span>Log in</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+	</div>
+</div>
+
+</nav>
+
+		</div>
+	</header>
+</div>
+<div class="mw-page-container">
+	<div class="mw-page-container-inner">
+		<div class="vector-sitenotice-container">
+			<div id="siteNotice"><!-- CentralNotice --></div>
+		</div>
+		<div class="vector-column-start">
+			<div class="vector-main-menu-container">
+		<div id="mw-navigation">
+			<nav id="mw-panel" class="vector-main-menu-landmark" aria-label="Site">
+				<div id="vector-main-menu-pinned-container" class="vector-pinned-container">
+				
+				</div>
+		</nav>
+		</div>
+	</div>
+	<div class="vector-sticky-pinned-container">
+				<nav id="mw-panel-toc" aria-label="Contents" data-event-name="ui.sidebar-toc" class="mw-table-of-contents-container vector-toc-landmark">
+					<div id="vector-toc-pinned-container" class="vector-pinned-container">
+					<div id="vector-toc" class="vector-toc vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-toc-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="toc-pinned"
+	data-pinnable-element-id="vector-toc"
+	data-pinned-container-id="vector-toc-pinned-container"
+	data-unpinned-container-id="vector-page-titlebar-toc-unpinned-container"
+>
+	<h2 class="vector-pinnable-header-label">Contents</h2>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-toc.pin" aria-label="Move Contents to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-toc.unpin" aria-label="Hide Contents">hide</button>
+</div>
+
+
+	<ul class="vector-toc-contents" id="mw-panel-toc-list">
+		<li id="toc-mw-content-text"
+			class="vector-toc-list-item vector-toc-level-1">
+			<a href="#" class="vector-toc-link">
+				<div class="vector-toc-text">Beginning</div>
+			</a>
+		</li>
+		<li id="toc-Part_1:_All_SRE_Teams"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Part_1:_All_SRE_Teams">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">1</span>
+				<span>Part 1: All SRE Teams</span>
+			</div>
+		</a>
+		
+			<button aria-controls="toc-Part_1:_All_SRE_Teams-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle Part 1: All SRE Teams subsection</span>
+			</button>
+		
+		<ul id="toc-Part_1:_All_SRE_Teams-sublist" class="vector-toc-list">
+			<li id="toc-All_Hardware"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#All_Hardware">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.1</span>
+					<span>All Hardware</span>
+				</div>
+			</a>
+			
+			<ul id="toc-All_Hardware-sublist" class="vector-toc-list">
+				<li id="toc-Hardware_Failure_Log_Gathering"
+			class="vector-toc-list-item vector-toc-level-3">
+			<a class="vector-toc-link" href="#Hardware_Failure_Log_Gathering">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.1.1</span>
+					<span>Hardware Failure Log Gathering</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Hardware_Failure_Log_Gathering-sublist" class="vector-toc-list">
+				<li id="toc-Any_System_with_OS_running"
+			class="vector-toc-list-item vector-toc-level-4">
+			<a class="vector-toc-link" href="#Any_System_with_OS_running">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.1.1.1</span>
+					<span>Any System with OS running</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Any_System_with_OS_running-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Dell_Systems"
+			class="vector-toc-list-item vector-toc-level-4">
+			<a class="vector-toc-link" href="#Dell_Systems">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.1.1.2</span>
+					<span>Dell Systems</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Dell_Systems-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-HP_Systems"
+			class="vector-toc-list-item vector-toc-level-4">
+			<a class="vector-toc-link" href="#HP_Systems">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.1.1.3</span>
+					<span>HP Systems</span>
+				</div>
+			</a>
+			
+			<ul id="toc-HP_Systems-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+		</li>
+	</ul>
+		</li>
+		<li id="toc-iLom_Command_Failures"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#iLom_Command_Failures">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.2</span>
+					<span>iLom Command Failures</span>
+				</div>
+			</a>
+			
+			<ul id="toc-iLom_Command_Failures-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Power_Supply_Failures"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Power_Supply_Failures">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.3</span>
+					<span>Power Supply Failures</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Power_Supply_Failures-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-HDD_&amp;_SSD_Failures"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#HDD_&amp;_SSD_Failures">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.4</span>
+					<span>HDD &amp; SSD Failures</span>
+				</div>
+			</a>
+			
+			<ul id="toc-HDD_&amp;_SSD_Failures-sublist" class="vector-toc-list">
+				<li id="toc-Determining_type_of_disk_raid"
+			class="vector-toc-list-item vector-toc-level-3">
+			<a class="vector-toc-link" href="#Determining_type_of_disk_raid">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.4.1</span>
+					<span>Determining type of disk raid</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Determining_type_of_disk_raid-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Software_Raid_Information_Gathering"
+			class="vector-toc-list-item vector-toc-level-3">
+			<a class="vector-toc-link" href="#Software_Raid_Information_Gathering">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.4.2</span>
+					<span>Software Raid Information Gathering</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Software_Raid_Information_Gathering-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Hardware_Raid_Information_Gathering"
+			class="vector-toc-list-item vector-toc-level-3">
+			<a class="vector-toc-link" href="#Hardware_Raid_Information_Gathering">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.4.3</span>
+					<span>Hardware Raid Information Gathering</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Hardware_Raid_Information_Gathering-sublist" class="vector-toc-list">
+				<li id="toc-Dell_Hardware_Raid_Information_Gathering"
+			class="vector-toc-list-item vector-toc-level-4">
+			<a class="vector-toc-link" href="#Dell_Hardware_Raid_Information_Gathering">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.4.3.1</span>
+					<span>Dell Hardware Raid Information Gathering</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Dell_Hardware_Raid_Information_Gathering-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-HP_Hardware_Raid_Information_Gathering"
+			class="vector-toc-list-item vector-toc-level-4">
+			<a class="vector-toc-link" href="#HP_Hardware_Raid_Information_Gathering">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.4.3.2</span>
+					<span>HP Hardware Raid Information Gathering</span>
+				</div>
+			</a>
+			
+			<ul id="toc-HP_Hardware_Raid_Information_Gathering-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+		</li>
+	</ul>
+		</li>
+		<li id="toc-All_Other_Failures"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#All_Other_Failures">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.5</span>
+					<span>All Other Failures</span>
+				</div>
+			</a>
+			
+			<ul id="toc-All_Other_Failures-sublist" class="vector-toc-list">
+				<li id="toc-Hardware_Failure_Log_Gathering_2"
+			class="vector-toc-list-item vector-toc-level-3">
+			<a class="vector-toc-link" href="#Hardware_Failure_Log_Gathering_2">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.5.1</span>
+					<span>Hardware Failure Log Gathering</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Hardware_Failure_Log_Gathering_2-sublist" class="vector-toc-list">
+				<li id="toc-Dell_Systems_2"
+			class="vector-toc-list-item vector-toc-level-4">
+			<a class="vector-toc-link" href="#Dell_Systems_2">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.5.1.1</span>
+					<span>Dell Systems</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Dell_Systems_2-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-HP_Systems_2"
+			class="vector-toc-list-item vector-toc-level-4">
+			<a class="vector-toc-link" href="#HP_Systems_2">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.5.1.2</span>
+					<span>HP Systems</span>
+				</div>
+			</a>
+			
+			<ul id="toc-HP_Systems_2-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+		</li>
+	</ul>
+		</li>
+		<li id="toc-Gathering_Support_Logs_for_Warranty_Replacement"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Gathering_Support_Logs_for_Warranty_Replacement">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.6</span>
+					<span>Gathering Support Logs for Warranty Replacement</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Gathering_Support_Logs_for_Warranty_Replacement-sublist" class="vector-toc-list">
+				<li id="toc-Dell_Support_Assist_Report"
+			class="vector-toc-list-item vector-toc-level-3">
+			<a class="vector-toc-link" href="#Dell_Support_Assist_Report">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.6.1</span>
+					<span>Dell Support Assist Report</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Dell_Support_Assist_Report-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-HP"
+			class="vector-toc-list-item vector-toc-level-3">
+			<a class="vector-toc-link" href="#HP">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.6.2</span>
+					<span>HP</span>
+				</div>
+			</a>
+			
+			<ul id="toc-HP-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+		</li>
+	</ul>
+	</li>
+	<li id="toc-Part_2:_DC_Operations_Team_Steps"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Part_2:_DC_Operations_Team_Steps">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">2</span>
+				<span>Part 2: DC Operations Team Steps</span>
+			</div>
+		</a>
+		
+			<button aria-controls="toc-Part_2:_DC_Operations_Team_Steps-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle Part 2: DC Operations Team Steps subsection</span>
+			</button>
+		
+		<ul id="toc-Part_2:_DC_Operations_Team_Steps-sublist" class="vector-toc-list">
+			<li id="toc-iLom_Command_Failures_2"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#iLom_Command_Failures_2">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.1</span>
+					<span>iLom Command Failures</span>
+				</div>
+			</a>
+			
+			<ul id="toc-iLom_Command_Failures_2-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Power_Supply_Failures_2"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Power_Supply_Failures_2">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.2</span>
+					<span>Power Supply Failures</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Power_Supply_Failures_2-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-HDD_&amp;_SSD_Failures_2"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#HDD_&amp;_SSD_Failures_2">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.3</span>
+					<span>HDD &amp; SSD Failures</span>
+				</div>
+			</a>
+			
+			<ul id="toc-HDD_&amp;_SSD_Failures_2-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-All_Other_Failures_2"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#All_Other_Failures_2">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.4</span>
+					<span>All Other Failures</span>
+				</div>
+			</a>
+			
+			<ul id="toc-All_Other_Failures_2-sublist" class="vector-toc-list">
+				<li id="toc-Memory_Failures"
+			class="vector-toc-list-item vector-toc-level-3">
+			<a class="vector-toc-link" href="#Memory_Failures">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.4.1</span>
+					<span>Memory Failures</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Memory_Failures-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+		</li>
+		<li id="toc-Warranty_Support_w/_Vendor"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Warranty_Support_w/_Vendor">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.5</span>
+					<span>Warranty Support w/ Vendor</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Warranty_Support_w/_Vendor-sublist" class="vector-toc-list">
+				<li id="toc-Dell"
+			class="vector-toc-list-item vector-toc-level-3">
+			<a class="vector-toc-link" href="#Dell">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.5.1</span>
+					<span>Dell</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Dell-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-HP_2"
+			class="vector-toc-list-item vector-toc-level-3">
+			<a class="vector-toc-link" href="#HP_2">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.5.2</span>
+					<span>HP</span>
+				</div>
+			</a>
+			
+			<ul id="toc-HP_2-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+		</li>
+	</ul>
+	</li>
+	<li id="toc-Part_3:_All_SRE_Teams"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Part_3:_All_SRE_Teams">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">3</span>
+				<span>Part 3: All SRE Teams</span>
+			</div>
+		</a>
+		
+			<button aria-controls="toc-Part_3:_All_SRE_Teams-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle Part 3: All SRE Teams subsection</span>
+			</button>
+		
+		<ul id="toc-Part_3:_All_SRE_Teams-sublist" class="vector-toc-list">
+			<li id="toc-Getting_your_server_back"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Getting_your_server_back">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">3.1</span>
+					<span>Getting your server back</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Getting_your_server_back-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+	</li>
+</ul>
+</div>
+
+					</div>
+		</nav>
+			</div>
+		</div>
+		<div class="mw-content-container">
+			<main id="content" class="mw-body">
+				<header class="mw-body-header vector-page-titlebar no-font-mode-scale">
+					<nav aria-label="Contents" class="vector-toc-landmark">
+						
+<div id="vector-page-titlebar-toc" class="vector-dropdown vector-page-titlebar-toc vector-button-flush-left"  title="Table of Contents" >
+	<input type="checkbox" id="vector-page-titlebar-toc-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-page-titlebar-toc" class="vector-dropdown-checkbox "  aria-label="Toggle the table of contents"   >
+	<label id="vector-page-titlebar-toc-label" for="vector-page-titlebar-toc-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-listBullet mw-ui-icon-wikimedia-listBullet cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Toggle the table of contents</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+							<div id="vector-page-titlebar-toc-unpinned-container" class="vector-unpinned-container">
+			</div>
+		
+	</div>
+</div>
+
+					</nav>
+					<h1 id="firstHeading" class="firstHeading mw-first-heading"><span lang="en" dir="ltr"><span class="mw-page-title-main">SRE/Dc-operations/Hardware Troubleshooting Runbook</span></span></h1>
+		<div class="mw-indicators">
+	</div>
+</header>
+				<div class="vector-page-toolbar">
+					<div class="vector-page-toolbar-container">
+						<div id="left-navigation">
+							<nav aria-label="Namespaces">
+								
+<div id="p-associated-pages" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-associated-pages"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="ca-nstab-main" class="selected mw-list-item vector-tab-noicon"><a data-mw-interface  href="/wiki/SRE/Dc-operations/Hardware_Troubleshooting_Runbook" title="View the content page [c]" accesskey="c" class=""><span>Page</span></a>
+</li>
+<li id="ca-talk" class="new mw-list-item vector-tab-noicon"><a data-mw-interface  href="/w/index.php?title=Talk:SRE/Dc-operations/Hardware_Troubleshooting_Runbook&amp;action=edit&amp;redlink=1" rel="discussion" class="new" title="Discussion about the content page (page does not exist) [t]" accesskey="t"><span>Discussion</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+								
+<div id="vector-variants-dropdown" class="vector-dropdown emptyPortlet"  >
+	<input type="checkbox" id="vector-variants-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-variants-dropdown" class="vector-dropdown-checkbox " aria-label="Change language variant"    >
+	<label id="vector-variants-dropdown-label" for="vector-variants-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" aria-hidden="true"  ><span class="vector-dropdown-label-text">English</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+					
+<div id="p-variants" class="vector-menu mw-portlet mw-portlet-variants emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+				
+	</div>
+</div>
+
+							</nav>
+						</div>
+						<div id="right-navigation" class="vector-collapsible">
+							<nav aria-label="Views">
+			    
+<div id="p-views" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-views"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="ca-view" class="selected mw-list-item vector-menu-item--collapsible vector-tab-noicon"><a data-mw-interface  href="/wiki/SRE/Dc-operations/Hardware_Troubleshooting_Runbook" class=""><span>Read</span></a>
+</li>
+<li id="ca-viewsource" class="mw-list-item vector-menu-item--collapsible vector-tab-noicon"><a data-mw-interface  href="/w/index.php?title=SRE/Dc-operations/Hardware_Troubleshooting_Runbook&amp;action=edit" title="This page is protected.
+You can view its source [e]" accesskey="e" class=""><span>View source</span></a>
+</li>
+<li id="ca-history" class="mw-list-item vector-menu-item--collapsible vector-tab-noicon"><a data-mw-interface  href="/w/index.php?title=SRE/Dc-operations/Hardware_Troubleshooting_Runbook&amp;action=history" title="Past revisions of this page [h]" accesskey="h" class=""><span>View history</span></a>
+</li>
+<li id="ca-bookmark" class="mw-list-item vector-menu-item--collapsible"><a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only reading-lists-bookmark" id="" title="Add this page to your saved items"><span class="vector-icon mw-ui-icon-bookmarkOutline mw-ui-icon-wikimedia-bookmarkOutline cdx-button__icon"></span>
+
+<span>Save</span>
+</a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+			</nav>
+
+							<nav class="vector-page-tools-landmark" aria-label="Page tools">
+								
+<div id="vector-page-tools-dropdown" class="vector-dropdown vector-page-tools-dropdown"  >
+	<input type="checkbox" id="vector-page-tools-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-page-tools-dropdown" class="vector-dropdown-checkbox "  aria-label="Tools"   >
+	<label id="vector-page-tools-dropdown-label" for="vector-page-tools-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-verticalEllipsis mw-ui-icon-wikimedia-verticalEllipsis cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Tools</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+									<div id="vector-page-tools-unpinned-container" class="vector-unpinned-container">
+						
+<div id="vector-page-tools" class="vector-page-tools vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-page-tools-pinnable-header vector-pinnable-header-unpinned"
+	data-feature-name="page-tools-pinned"
+	data-pinnable-element-id="vector-page-tools"
+	data-pinned-container-id="vector-page-tools-pinned-container"
+	data-unpinned-container-id="vector-page-tools-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Tools</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-page-tools.pin" aria-label="Move Tools to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-page-tools.unpin" aria-label="Hide Tools">hide</button>
+</div>
+
+	
+<div id="p-cactions" class="vector-menu mw-portlet mw-portlet-cactions emptyPortlet vector-has-collapsible-items"  >
+	<div class="vector-menu-heading">
+		Actions
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="ca-view-more" class="selected mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/wiki/SRE/Dc-operations/Hardware_Troubleshooting_Runbook" class=""><span class="vector-icon mw-ui-icon-eye mw-ui-icon-wikimedia-eye cdx-button__icon"></span>
+
+<span>Read</span></a>
+</li>
+<li id="ca-viewsource-more" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=SRE/Dc-operations/Hardware_Troubleshooting_Runbook&amp;action=edit" title="This page is protected.
+You can view its source [e]" class=""><span class="vector-icon mw-ui-icon-editLock mw-ui-icon-wikimedia-editLock cdx-button__icon"></span>
+
+<span>View source</span></a>
+</li>
+<li id="ca-history-more" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/w/index.php?title=SRE/Dc-operations/Hardware_Troubleshooting_Runbook&amp;action=history" title="Past revisions of this page [h]" class=""><span class="vector-icon mw-ui-icon-history mw-ui-icon-wikimedia-history cdx-button__icon"></span>
+
+<span>View history</span></a>
+</li>
+<li id="ca-bookmark-more" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="#" class="reading-lists-bookmark" title="Add this page to your saved items"><span class="vector-icon mw-ui-icon-bookmarkOutline mw-ui-icon-wikimedia-bookmarkOutline cdx-button__icon"></span>
+
+<span>Save</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+<div id="p-tb" class="vector-menu mw-portlet mw-portlet-tb"  >
+	<div class="vector-menu-heading">
+		General
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="t-whatlinkshere" class="mw-list-item"><a href="/wiki/Special:WhatLinksHere/SRE/Dc-operations/Hardware_Troubleshooting_Runbook" title="A list of all wiki pages that link here [j]" accesskey="j"><span>What links here</span></a></li><li id="t-recentchangeslinked" class="mw-list-item"><a href="/wiki/Special:RecentChangesLinked/SRE/Dc-operations/Hardware_Troubleshooting_Runbook" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k"><span>Related changes</span></a></li><li id="t-permalink" class="mw-list-item"><a href="/w/index.php?title=SRE/Dc-operations/Hardware_Troubleshooting_Runbook&amp;oldid=2080003" title="Permanent link to this revision of this page"><span>Permanent link</span></a></li><li id="t-info" class="mw-list-item"><a href="/w/index.php?title=SRE/Dc-operations/Hardware_Troubleshooting_Runbook&amp;action=info" title="More information about this page"><span>Page information</span></a></li><li id="t-cite" class="mw-list-item"><a href="/w/index.php?title=Special:CiteThisPage&amp;page=SRE%2FDc-operations%2FHardware_Troubleshooting_Runbook&amp;id=2080003&amp;wpFormIdentifier=titleform" title="Information on how to cite this page"><span>Cite this page</span></a></li><li id="t-urlshortener" class="mw-list-item"><a href="/w/index.php?title=Special:UrlShortener&amp;url=https%3A%2F%2Fwikitech.wikimedia.org%2Fwiki%2FSRE%2FDc-operations%2FHardware_Troubleshooting_Runbook"><span>Get shortened URL</span></a></li><li id="parsermigration-switch-to-legacy" class="mw-list-item"><a href="/w/index.php?title=SRE/Dc-operations/Hardware_Troubleshooting_Runbook&amp;useparsoid=0"><span>Switch to legacy parser</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+<div id="p-coll-print_export" class="vector-menu mw-portlet mw-portlet-coll-print_export"  >
+	<div class="vector-menu-heading">
+		Print/export
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="coll-create_a_book" class="mw-list-item"><a href="/w/index.php?title=Special:Book&amp;bookcmd=book_creator&amp;referer=SRE%2FDc-operations%2FHardware+Troubleshooting+Runbook"><span>Create a book</span></a></li><li id="coll-download-as-rl" class="mw-list-item"><a href="/w/index.php?title=Special:DownloadAsPdf&amp;page=SRE%2FDc-operations%2FHardware_Troubleshooting_Runbook&amp;action=show-download-screen"><span>Download as PDF</span></a></li><li id="t-print" class="mw-list-item"><a href="javascript:print();" rel="alternate" title="Printable version of this page [p]" accesskey="p"><span>Printable version</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+</div>
+
+									</div>
+				
+	</div>
+</div>
+
+							</nav>
+						</div>
+					</div>
+				</div>
+				<div class="vector-column-end no-font-mode-scale">
+					<div class="vector-sticky-pinned-container">
+						<nav class="vector-page-tools-landmark" aria-label="Page tools">
+							<div id="vector-page-tools-pinned-container" class="vector-pinned-container">
+				
+							</div>
+		</nav>
+						<nav class="vector-appearance-landmark" aria-label="Appearance">
+							<div id="vector-appearance-pinned-container" class="vector-pinned-container">
+				<div id="vector-appearance" class="vector-appearance vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-appearance-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="appearance-pinned"
+	data-pinnable-element-id="vector-appearance"
+	data-pinned-container-id="vector-appearance-pinned-container"
+	data-unpinned-container-id="vector-appearance-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Appearance</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-appearance.pin" aria-label="Move Appearance to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-appearance.unpin" aria-label="Hide Appearance">hide</button>
+</div>
+
+
+</div>
+
+							</div>
+		</nav>
+					</div>
+				</div>
+				<div id="bodyContent" class="vector-body" aria-labelledby="firstHeading" data-mw-ve-target-container>
+					<div class="vector-body-before-content">
+					
+						<div id="siteSub" class="noprint">From Wikitech</div>
+						<div id="contentSub"><div id="mw-content-subtitle"><div class="subpages">&lt; <bdi dir="ltr"><a href="/wiki/SRE" title="SRE">SRE</a></bdi> | <bdi dir="ltr"><a href="/wiki/SRE/Dc-operations" title="SRE/Dc-operations">Dc-operations</a></bdi></div><span class="mw-redirectedfrom">(Redirected from <a href="/w/index.php?title=Dc-operations/Hardware_Troubleshooting_Runbook&amp;redirect=no" class="mw-redirect" title="Dc-operations/Hardware Troubleshooting Runbook">Dc-operations/Hardware Troubleshooting Runbook</a>)</span></div></div>
+						
+					</div>
+					
+					<div id="mw-content-text" class="mw-body-content"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr" data-mw-parsoid-version="0.25.0.0-alpha7" data-mw-html-version="2.8.0"><section data-mw-section-id="0" id="mwAQ"><span class="mw-empty-elt" about="#mwt1" typeof="mw:Transclusion" id="mwAg" data-mw="{&quot;parts&quot;:[{&quot;template&quot;:{&quot;target&quot;:{&quot;wt&quot;:&quot;SRE/Dc-operations/Header&quot;,&quot;href&quot;:&quot;./Template:SRE/Dc-operations/Header&quot;},&quot;params&quot;:{},&quot;i&quot;:0}}]}"><style data-mw-deduplicate="TemplateStyles:r2199612" typeof="mw:Extension/templatestyles" about="#mwt2" data-mw="{&quot;name&quot;:&quot;templatestyles&quot;,&quot;attrs&quot;:{&quot;src&quot;:&quot;Template:FancyDoc/style.css&quot;}}">.mw-parser-output .fancydoc--blue-border{border-color:#36c}.mw-parser-output .fancydoc--red-border{border-color:#d33}.mw-parser-output .fancydoc--green-border{border-color:#00af89}.mw-parser-output .fancydoc--blue-text{color:#36c}.mw-parser-output .fancydoc--red-text{color:#d33}.mw-parser-output .fancydoc--green-text{color:#00af89}.mw-parser-output .fancydoc-header{background-color:var(--background-color-interactive,#eaecf0);color:var(--color-base,#202122);font-size:1.2em;margin:1em auto;text-align:center;padding:1em;border-style:solid;border-width:0;border-bottom-width:thick}.mw-parser-output .fancydoc-section-header{font-family:sans-serif;font-weight:bold;border-width:medium;border-style:solid;border-radius:2px;text-align:center;padding:0.25em 0.5em}@media only screen and (min-width:768px){.mw-parser-output .fancydoc-header{padding:2em;margin:2em auto;font-size:1.6em;width:80%}}</style><style data-mw-deduplicate="TemplateStyles:r2084555" typeof="mw:Extension/templatestyles" about="#mwt3" data-mw="{&quot;name&quot;:&quot;templatestyles&quot;,&quot;attrs&quot;:{&quot;src&quot;:&quot;Template:Portal_list_item/styles.css&quot;}}">.mw-parser-output .mw-tpl-portal-list{border-top:1px solid #a7d7f9}.mw-parser-output .mw-tpl-portal-list-caption{font-weight:bold;text-align:center}.mw-parser-output .mw-tpl-portal{border-bottom:1px solid #a7d7f9}.mw-parser-output .mw-tpl-portal-image,.mw-parser-output .mw-tpl-portal-name{font-size:160%;padding:0.5em 0;text-align:center}.mw-parser-output .mw-tpl-portal-name{vertical-align:middle}.mw-parser-output .mw-tpl-portal-description{vertical-align:middle;padding:0.5em}@media only screen and (min-width:768px){.mw-parser-output .mw-tpl-portal-list{display:table;margin:0 auto}.mw-parser-output .mw-tpl-portal-list-caption{display:table-caption}.mw-parser-output .mw-tpl-portal{display:table-row;border-bottom:none}.mw-parser-output .mw-tpl-portal-image,.mw-parser-output .mw-tpl-portal-description,.mw-parser-output .mw-tpl-portal-name{border-bottom:1px solid #a7d7f9;display:table-cell;width:25%}.mw-parser-output .mw-tpl-portal-description{width:75%}}</style></span><div class="fancydoc-header fancydoc--blue-border" about="#mwt1" id="mwAw">
+<p><span style="font-size: 1.5em;">SRE Data Center Operations</span></p>
+
+<p><span style="font-size: 0.75em;"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/SRE/Dc-operations" title="SRE/Dc-operations">DC Operations</a> | <a rel="mw:WikiLink/Interwiki" href="https://www.mediawiki.org/wiki/Wikimedia_Site_Reliability_Engineering#Data_Center_Operations" title="mw:Wikimedia Site Reliability Engineering" class="extiw">About</a> | <a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/SRE/Dc-operations/Projects" title="SRE/Dc-operations/Projects">Projects &amp; Workboards</a> | IRC: <style data-mw-deduplicate="TemplateStyles:r2371639" typeof="mw:Extension/templatestyles" about="#mwt4" data-mw="{&quot;name&quot;:&quot;templatestyles&quot;,&quot;attrs&quot;:{&quot;src&quot;:&quot;Irc/styles.css&quot;}}">.mw-parser-output .tpl-irc__link--hash{font-family:monospace,"JetBrains Mono",Menlo;white-space:pre-wrap;word-wrap:break-word;max-width:1200px;overflow:auto}.mw-parser-output a .tpl-irc__external_link--green,.mw-parser-output .tpl-irc__external_link--superscript>a{font-family:monospace,"JetBrains Mono",Menlo;color:var(--color-success,#099979)}.mw-parser-output a:hover .tpl-irc__external_link--green,.mw-parser-output .tpl-irc__external_link--superscript>a:hover{color:var(--color-content-added,#2cb491);text-decoration-color:inherit}</style><span class="tpl-irc__link--hash"><a rel="mw:WikiLink/Interwiki" href="ircs://irc.libera.chat/wikimedia-dcops" title="liberachat:wikimedia-dcops" class="extiw">#wikimedia-dcops</a></span> <sup class="tpl-irc__external_link--superscript plainlinks"><a rel="mw:ExtLink nofollow" href="https://web.libera.chat/?#wikimedia-dcops" class="external text"><span class="tpl-irc__external_link--green">connect</span></a></sup></span>
+<br>
+<span style="font-size: 0.75em;"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/SRE/Dc-operations/Hardware_Troubleshooting_Runbook" class="mw-selflink selflink">HW Troubleshooting</a> | <a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/SRE/Dc-operations/Platform-specific_documentation" title="SRE/Dc-operations/Platform-specific documentation">HW Specific Documentation</a> </span></p>
+
+</div>
+<span class="mw-empty-elt" about="#mwt5" typeof="mw:Transclusion" id="mwBA" data-mw="{&quot;parts&quot;:[{&quot;template&quot;:{&quot;target&quot;:{&quot;wt&quot;:&quot;Navigation Wikimedia infrastructure&quot;,&quot;href&quot;:&quot;./Template:Navigation_Wikimedia_infrastructure&quot;},&quot;params&quot;:{&quot;expand&quot;:{&quot;wt&quot;:&quot;dc&quot;}},&quot;i&quot;:0}}]}"><style data-mw-deduplicate="TemplateStyles:r2230541" typeof="mw:Extension/templatestyles" about="#mwt6" data-mw="{&quot;name&quot;:&quot;templatestyles&quot;,&quot;attrs&quot;:{&quot;src&quot;:&quot;Navigation Wikimedia infrastructure/style.css&quot;}}">.mw-parser-output .tpl-navinfra--portal{float:none}.mw-parser-output .tpl-navinfra--portal .tpl-navsidebar-contents{margin:0 8px;display:flex;flex-flow:row wrap;gap:16px}.mw-parser-output .tpl-navinfra--portal .tpl-navsidebar-content{break-inside:avoid}.mw-parser-output .tpl-navinfra--sidebar .tpl-navsidebar-content{margin:0}.mw-parser-output .tpl-navinfra--sidebar .tpl-navsidebar-heading{font-weight:normal;margin:1px 0 0 0}.mw-parser-output .tpl-navinfra--sidebar .tpl-navsidebar-heading a{display:block;border-top:1px solid var(--border-color-muted,#eaecf0);background-color:var(--background-color-neutral-subtle,#f8f9fa);color:var(--color-base,#202122);margin:0 -8px;padding:4px 8px 0px 8px}.mw-parser-output .tpl-navinfra--sidebar .tpl-navsidebar-heading a:hover{background-color:var(--background-color-base,#fff);color:var(--color-emphasized,#000)}.mw-parser-output ul{margin-top:unset!important}</style><style data-mw-deduplicate="TemplateStyles:r2241375" typeof="mw:Extension/templatestyles" about="#mwt7" data-mw="{&quot;name&quot;:&quot;templatestyles&quot;,&quot;attrs&quot;:{&quot;src&quot;:&quot;Navigation sidebar/styles.css&quot;}}">.mw-parser-output .tpl-navsidebar{max-width:22em;background:var(--background-color-base,#fff);color:var(--color-base,#202122);border:1px solid var(--border-color-base,#a2a9b1);float:right;clear:right;margin:.5em 0 1em 1em}.mw-parser-output .tpl-navsidebar-floatright{float:right;clear:right;margin:.5em 0 1em 1em}.mw-parser-output .tpl-navsidebar-floatleft{float:left;clear:left;margin:.5em 1em 1em 0}.mw-parser-output .tpl-navsidebar-floatnone{float:none;clear:both;margin:.5em 0}.mw-parser-output .tpl-navsidebar-topimage{margin:0 0 16px 0}.mw-parser-output .tpl-navsidebar-title{margin:8px 16px;border-bottom:3px solid var(--border-color-muted,#eaecf0);font-size:20px;text-align:center}.mw-parser-output .tpl-navsidebar-image{margin:0 0 8px}.mw-parser-output .tpl-navsidebar-content{margin:0 0 16px 0;padding:0 8px}.mw-parser-output .tpl-navsidebar-heading{margin:8px 0;font-weight:bold}.mw-parser-output .tpl-navsidebar-foot{padding:0 8px;margin:0;text-align:right;font-size:smaller}@media not (min-width:720px){.mw-parser-output .tpl-navsidebar{float:none;clear:both;margin:.5em 0;max-width:none}}</style></span><div role="navigation" class="navigation-not-searchable tpl-navsidebar  tpl-navinfra--sidebar" style="" about="#mwt5" id="mwBQ"><p class="tpl-navsidebar-title"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Wikimedia_infrastructure" title="Wikimedia infrastructure">Wikimedia infrastructure</a></p><div class="tpl-navsidebar-contents"><div class="tpl-navsidebar-content">
+<p class="tpl-navsidebar-heading"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Data_centers" title="Data centers">Data centers</a></p>
+<ul><li><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Data_centers" title="Data centers">Data center locations</a>:
+<ul><li><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Eqiad_data_center" title="Eqiad data center">eqiad data center</a> (Ashburn, USA)</li>
+<li><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Codfw_data_center" title="Codfw data center">codfw data center</a> (Dallas, USA)</li>
+<li><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Esams_data_center" title="Esams data center">esams data center</a> (Amsterdam, NL)</li>
+<li><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Ulsfo_data_center" title="Ulsfo data center">ulsfo data center</a> (San Francisco, USA)</li>
+<li><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Eqsin_data_center" title="Eqsin data center">eqsin data center</a> (Singapore, SG)</li>
+<li><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Drmrs_data_center" title="Drmrs data center">drmrs data center</a> (Marseille, FR)</li>
+<li><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Magru_data_center" title="Magru data center">magru data center</a> (São Paulo, BR)</li></ul></li>
+<li><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/SRE/Dc-operations" title="SRE/Dc-operations">Data center operations</a>
+<ul><li><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/SRE/Dc-operations/Common_Data_center_Specifications" title="SRE/Dc-operations/Common Data center Specifications">Common data center spec</a></li>
+<li><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/SRE/Dc-operations/Platform-specific_documentation" title="SRE/Dc-operations/Platform-specific documentation">Platform-specific doc</a></li></ul></li>
+<li><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Infrastructure_naming_conventions" title="Infrastructure naming conventions" class="mw-redirect">Naming conventions</a></li></ul>
+</div><div class="tpl-navsidebar-content">
+<p class="tpl-navsidebar-heading"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Network_design" title="Network design">Networking</a></p>
+
+</div><div class="tpl-navsidebar-content">
+<p class="tpl-navsidebar-heading"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Global_traffic_routing" title="Global traffic routing">Global traffic routing</a></p>
+
+</div><div class="tpl-navsidebar-content">
+<p class="tpl-navsidebar-heading"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/MediaWiki_at_WMF" title="MediaWiki at WMF">MediaWiki SRE</a></p>
+
+</div><div class="tpl-navsidebar-content">
+<p class="tpl-navsidebar-heading"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/MediaWiki_Engineering" title="MediaWiki Engineering">MediaWiki Engineering</a></p>
+
+</div><div class="tpl-navsidebar-content">
+<p class="tpl-navsidebar-heading"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Upload.wikimedia.org" title="Upload.wikimedia.org">Multimedia</a></p>
+
+</div><div class="tpl-navsidebar-content">
+<p class="tpl-navsidebar-heading"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Data_Engineering" title="Data Engineering" class="mw-redirect">Data Engineering</a></p>
+
+</div><div class="tpl-navsidebar-content">
+<p class="tpl-navsidebar-heading"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Search" title="Search">Search</a></p>
+
+</div><div class="tpl-navsidebar-content">
+<p class="tpl-navsidebar-heading"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/SRE/Data_Persistence/Documentation" title="SRE/Data Persistence/Documentation">SRE Data Persistence</a></p>
+
+</div><div class="tpl-navsidebar-content">
+<p class="tpl-navsidebar-heading"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/SRE/Infrastructure_Foundations/Documentation" title="SRE/Infrastructure Foundations/Documentation">SRE Infra Foundations</a></p>
+
+</div><div class="tpl-navsidebar-content">
+<p class="tpl-navsidebar-heading"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/SRE/Observability/Documentation" title="SRE/Observability/Documentation">SRE Observability</a></p>
+
+</div><div class="tpl-navsidebar-content">
+<p class="tpl-navsidebar-heading"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Wikidata_Platform" title="Wikidata Platform">Wikidata Platform</a></p>
+
+</div><div class="tpl-navsidebar-content">
+<p class="tpl-navsidebar-heading"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Performance" title="Performance">Wikimedia Performance</a></p>
+
+</div><div class="tpl-navsidebar-content">
+<p class="tpl-navsidebar-heading"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Event_Platform" title="Event Platform">Event Platform</a></p>
+
+</div><div class="tpl-navsidebar-content">
+<p class="tpl-navsidebar-heading"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Release_Engineering" title="Release Engineering">Release Engineering</a></p>
+
+</div><div class="tpl-navsidebar-content">
+<p class="tpl-navsidebar-heading"><a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Fundraising" title="Fundraising">Fundraising</a></p>
+
+</div></div><p class="tpl-navsidebar-foot">[<span class="noprint plainlinks"><a rel="mw:ExtLink" href="https://wikitech.wikimedia.org/w/index.php?title=Template:Navigation_Wikimedia_infrastructure&amp;action=edit" class="external text" data-mw-original-href="//wikitech.wikimedia.org/w/index.php?title=Template:Navigation_Wikimedia_infrastructure&amp;action=edit"><span title="Edit this template">edit</span></a></span>]</p></div>
+<p id="mwBg">This workbook should be applied in the following manner:</p>
+
+<p id="mwBw">All Hardware =&gt; Hardware Failure Log Gathering =&gt; Type of Hardware Failure</p>
+
+<p id="mwCA">Each step assumes the failure of the step preceding it.</p>
+
+<p id="mwCQ">There are two parts to this workbook.  Part 1 is for any/all SRE team members.  Part 2 is specific to DC Operations sub-team.</p>
+
+<meta property="mw:PageProp/toc" id="mwCg" data-mw="{&quot;autoGenerated&quot;:true}"></section><section data-mw-section-id="1" id="mwCw" aria-labelledby="Part_1:_All_SRE_Teams"><div class="mw-heading mw-heading1"><h1 id="Part_1:_All_SRE_Teams" data-mw-thread-id="h-Part_1:_All_SRE_Teams"><span data-mw-comment-start="" id="h-Part_1:_All_SRE_Teams"></span>Part 1: All SRE Teams<span data-mw-comment-end="h-Part_1:_All_SRE_Teams"></span></h1></div>
+
+<section data-mw-section-id="2" id="mwDA" aria-labelledby="All_Hardware"><div class="mw-heading mw-heading2 ext-discussiontools-init-section"><h2 id="All_Hardware" data-mw-thread-id="h-All_Hardware-Part_1:_All_SRE_Teams"><span data-mw-comment-start="" id="h-All_Hardware-Part_1:_All_SRE_Teams"></span>All Hardware<span data-mw-comment-end="h-All_Hardware-Part_1:_All_SRE_Teams"></span></h2></div>
+
+<p id="mwDQ">Theses steps apply to all hardware troubleshooting steps and tasks.</p>
+
+<ul id="mwDg"><li id="mwDw">Open a phabricator task using the <a rel="mw:ExtLink" href="https://phabricator.wikimedia.org/maniphest/task/edit/form/55/" class="external text" id="mwEA">Hardware Troubleshooting Phabricator Template</a>.</li>
+<li id="mwEQ">Determine the location of the server via <a rel="mw:ExtLink" href="https://netbox.wikimedia.org/" class="external text" id="mwEg">netbox</a> or via <a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Infrastructure_naming_conventions" title="Infrastructure naming conventions" class="mw-redirect" id="mwEw">Infrastructure_naming_conventions</a>.  You will need to apply the project for that on-site queue to the task.  Example: A server in eqiad needs #ops-eqiad project applied to its troubleshooting task.</li>
+<li id="mwFA">Determine the warranty status of the server via <a rel="mw:ExtLink" href="https://netbox.wikimedia.org/" class="external text" id="mwFQ">netbox</a>.  You need to state
+<ul id="mwFg"><li id="mwFw">In warranty items will be replaced with in warranty replacements from the vendor, which take one business day to ship to us once the appropriate steps have been taken by the on-site for the vendor.</li>
+<li id="mwGA">Out of warranty items will have their replacement reviewed, if a system is 5+ years old, it will need to be slated for replacement.  Systems between 3-5 years old will have their replacement reviewed at time of hardware failure.</li></ul></li>
+<li id="mwGQ">Gather the hardware failure information for the system in question.</li>
+<li id="mwGg">After setting the status to "failed" in <a rel="mw:ExtLink" href="https://netbox.wikimedia.org/" class="external text" id="mwGw">netbox</a>, run the <code id="mwHA">sre.dns.netbox</code> cookbook.</li></ul>
+
+<section data-mw-section-id="3" id="mwHQ" aria-labelledby="Hardware_Failure_Log_Gathering"><div class="mw-heading mw-heading3"><h3 id="Hardware_Failure_Log_Gathering" data-mw-thread-id="h-Hardware_Failure_Log_Gathering-All_Hardware"><span data-mw-comment-start="" id="h-Hardware_Failure_Log_Gathering-All_Hardware"></span>Hardware Failure Log Gathering<span data-mw-comment-end="h-Hardware_Failure_Log_Gathering-All_Hardware"></span></h3></div>
+<ul id="mwHg"><li id="mwHw">Please note the following directions require root and mgmt access to the system in question.  This limits the steps to the SRE team and very few outside of it.</li>
+<li id="mwIA">The system hardware log sometimes shows disk failures, and sometimes does not.  There are additional log gathering steps later in the runbook for disk logging.</li></ul>
+
+<section data-mw-section-id="4" id="mwIQ" aria-labelledby="Any_System_with_OS_running"><div class="mw-heading mw-heading4"><h4 id="Any_System_with_OS_running" data-mw-thread-id="h-Any_System_with_OS_running-Hardware_Failure_Log_Gathering"><span data-mw-comment-start="" id="h-Any_System_with_OS_running-Hardware_Failure_Log_Gathering"></span>Any System with OS running<span data-mw-comment-end="h-Any_System_with_OS_running-Hardware_Failure_Log_Gathering"></span></h4></div>
+
+<ul id="mwIg"><li id="mwIw">SSH in and run: <code id="mwJA">sudo ipmi-sel</code>
+<ul id="mwJQ"><li id="mwJg">Save the output and paste as comment on the hardware repair/troubleshooting task.</li></ul></li></ul>
+
+</section><section data-mw-section-id="5" id="mwJw" aria-labelledby="Dell_Systems"><div class="mw-heading mw-heading4"><h4 id="Dell_Systems" data-mw-thread-id="h-Dell_Systems-Hardware_Failure_Log_Gathering"><span data-mw-comment-start="" id="h-Dell_Systems-Hardware_Failure_Log_Gathering"></span>Dell Systems<span data-mw-comment-end="h-Dell_Systems-Hardware_Failure_Log_Gathering"></span></h4></div>
+<ul id="mwKA"><li id="mwKQ">Only use the ilom directions below if the OS is offline and you cannot simply run: sudo ipmi-sel</li>
+<li id="mwKg">login via ssh to the mgmt/drac interface of the system.
+<ul id="mwKw"><li id="mwLA">You will need to have basic shell access to the cluster (via a bastion host) setup, all mgmt ssh access is restricted to bastions and cumin hosts.</li>
+<li id="mwLQ">the mgmt address is hostname.mgmt.sitename.wmnet.  Example: bast1001 = bast1001.mgmt.eqiad.wmnet.  So ssh root@bast1001.mgmt.eqiad.wmnet to login to it.</li>
+<li id="mwLg">You will need to provide the mgmt password, which is stored in <a rel="mw:ExtLink" href="https://office.wikimedia.org/wiki/Pwstore" class="external text" id="mwLw">pwstore</a>.</li></ul></li>
+<li id="mwMA">Once logged in, run: <code id="mwMQ">racadm getsel</code>
+<ul id="mwMg"><li id="mwMw">Save the output and paste as comment on the hardware repair/troubleshooting task.</li>
+<li id="mwNA">If no log matches the times, sometimes <code id="mwNQ">racadm getraclog</code> has some additional info.</li></ul></li></ul>
+
+</section><section data-mw-section-id="6" id="mwNg" aria-labelledby="HP_Systems"><div class="mw-heading mw-heading4"><h4 id="HP_Systems" data-mw-thread-id="h-HP_Systems-Hardware_Failure_Log_Gathering"><span data-mw-comment-start="" id="h-HP_Systems-Hardware_Failure_Log_Gathering"></span>HP Systems<span data-mw-comment-end="h-HP_Systems-Hardware_Failure_Log_Gathering"></span></h4></div>
+<ul id="mwNw"><li id="mwOA">Only use the ilom directions below if the OS is offline and you cannot simply run: sudo ipmi-sel</li>
+<li id="mwOQ">login via https to the mgmt/drac interface of the system.
+<ul id="mwOg"><li id="mwOw">Logging into the https mgmt interface requires you setup a <a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Proxy_access_to_cluster" title="Proxy access to cluster" id="mwPA">https proxy</a> via a cluster management host.  You can do this by using a proxy extension (like FoxyProxy) or just setting your browser to route all traffic via localhost:8080 and running the following command (requires shell access to the cluster management host be already functioning): ssh -D 8080 cumin1001.eqiad.wmnet.</li>
+<li id="mwPQ">Your browser will warn you that the https certificate is not configured properly (it is self signed by the vendor for the ilom interface) and you will have to click 'Advanced' and then confirm the exception and add the certificate.  Once you do this, it will load the ilom login screen.</li>
+<li id="mwPg">You will need to provide the mgmt password, which is stored in <a rel="mw:ExtLink" href="https://office.wikimedia.org/wiki/Pwstore" class="external text" id="mwPw">pwstore</a></li>
+<li id="mwQA">Once https mgmt interface loads, click 'iLO event log', 'View CSV' and then copy/paste the CSV as a comment on the hardware troubleshooting task for the host.</li></ul></li></ul>
+
+</section></section></section><section data-mw-section-id="7" id="mwQQ" aria-labelledby="iLom_Command_Failures"><div class="mw-heading mw-heading2 ext-discussiontools-init-section"><h2 id="iLom_Command_Failures" data-mw-thread-id="h-iLom_Command_Failures-Part_1:_All_SRE_Teams"><span data-mw-comment-start="" id="h-iLom_Command_Failures-Part_1:_All_SRE_Teams"></span>iLom Command Failures<span data-mw-comment-end="h-iLom_Command_Failures-Part_1:_All_SRE_Teams"></span></h2></div>
+<ul id="mwQg"><li id="mwQw">System will sometimes have drac command failures (failure to reboot psu, failure to connect to serial port)</li>
+<li id="mwRA">first try a racadm racreset to soft reset the idrac.</li>
+<li id="mwRQ">If that fails, then sometimes this can be fixed by a full power removal of the host.</li>
+<li id="mwRg">The host will need to schedule time to be taken offline for troubleshooting.</li>
+<li id="mwRw">Pull up the host and its .mgmt interface in <a rel="mw:ExtLink" href="https://icinga.wikimedia.org" class="external text" id="mwSA">icinga</a> &amp; set system and mgmt interface to maint mode (no checks/alarms on services) for 5 business days (this will often result in 7 calendar days due to weekends).  Set the comment for this change to point to the troubleshooting phabicator task.
+<ul id="mwSQ"><li id="mwSg">Please note if a system cannot be offline that long, the person filing the task will need to coordinate with the on-site engineer for the datacenter in question.  This coordination is the responsibility of the person filing the task.  IE: They need to provide acceptable maintenance windows on the task.</li></ul></li>
+<li id="mwSw">Poll syslog and/or /var/log/messages for error messages &amp; paste them into the task comments.</li>
+<li id="mwTA">Pull the hardware failure logs from the system ilom &amp; paste into task comments.  (Directions on how to do that below.)</li>
+<li id="mwTQ">Put task in the 'Hardware Repair / Troubleshooting' column for the appropriate onsite phabricator queue and the on-site engineer for that site will triage its repair.</li></ul>
+
+</section><section data-mw-section-id="8" id="mwTg" aria-labelledby="Power_Supply_Failures"><div class="mw-heading mw-heading2 ext-discussiontools-init-section"><h2 id="Power_Supply_Failures" data-mw-thread-id="h-Power_Supply_Failures-Part_1:_All_SRE_Teams"><span data-mw-comment-start="" id="h-Power_Supply_Failures-Part_1:_All_SRE_Teams"></span>Power Supply Failures<span data-mw-comment-end="h-Power_Supply_Failures-Part_1:_All_SRE_Teams"></span></h2></div>
+<p id="mwTw">Power supply replacements/repair/troubleshooting can most often be done without any resulting downtime to the system.  For these hosts, you won't need to put the host in to a maintenance window.</p>
+<ul id="mwUA"><li id="mwUQ">Most often, this is simply the power cord becoming unseated on the server or the PDU in the rack.</li>
+<li id="mwUg">Do not offline the host or services.</li></ul>
+
+<ul id="mwUw"><li id="mwVA">Basic log gathering steps from earlier should show the power supply failure (if not, are you sure its failed or you pulled the info correctly?)</li>
+<li id="mwVQ">Put task in the 'Hardware Repair / Troubleshooting' column for the appropriate onsite phabricator queue and the on-site engineer for that site will triage its repair.</li></ul>
+
+</section><section data-mw-section-id="9" id="mwVg" aria-labelledby="HDD_&amp;_SSD_Failures"><div class="mw-heading mw-heading2 ext-discussiontools-init-section"><h2 id="HDD_&amp;_SSD_Failures" data-mw-thread-id="h-HDD_&amp;_SSD_Failures-Part_1:_All_SRE_Teams"><span data-mw-comment-start="" id="h-HDD_&amp;_SSD_Failures-Part_1:_All_SRE_Teams"></span><span id="HDD_.26_SSD_Failures" typeof="mw:FallbackId"></span>HDD &amp; SSD Failures<span data-mw-comment-end="h-HDD_&amp;_SSD_Failures-Part_1:_All_SRE_Teams"></span></h2></div>
+
+<p id="mwVw">Hard drive and solid state drive can most often be done without any resulting downtime to the system.  For these hosts, you won't need to put the host in to a maintenance window.</p>
+
+<p id="mwWA">Please note that HDD and SSD failures will need further information gathered from the systems.  How this is gathered depends on if it is software raid or hardware raid (and then what hardware raid controller is in use.)</p>
+
+<p id="mwWQ">We'll often use software raid on systems with 4 or less disks.  Anything with more disks tends to be hardware raid.  Full details can be gathered on host via the usual means, or can be referenced via <a rel="mw:ExtLink" href="https://netbox.wikimedia.org/" class="external text" id="mwWg">netbox</a> which shows what phabricator task a system was ordered on, and that task includes hardware raid controller details (if included) or software raid being specified.</p>
+
+<p id="mwWw">You will need to determine if a system uses software or hardware raid before you can follow the rest of the runbook.</p>
+
+<section data-mw-section-id="10" id="mwXA" aria-labelledby="Determining_type_of_disk_raid"><div class="mw-heading mw-heading3"><h3 id="Determining_type_of_disk_raid" data-mw-thread-id="h-Determining_type_of_disk_raid-HDD_&amp;_SSD_Failures"><span data-mw-comment-start="" id="h-Determining_type_of_disk_raid-HDD_&amp;_SSD_Failures"></span>Determining type of disk raid<span data-mw-comment-end="h-Determining_type_of_disk_raid-HDD_&amp;_SSD_Failures"></span></h3></div>
+<ul id="mwXQ"><li id="mwXg">login to os, run cat /proc/mdstat
+<ul id="mwXw"><li id="mwYA">If there is 0 output on arrays, its <a rel="mw:ExtLink" href="https://wikitech.wikimedia.org/w/index.php?title=SRE/Dc-operations/Hardware_Troubleshooting_Runbook&amp;action=edit&amp;section=6" class="external text" id="mwYQ">hardware raid</a>.</li></ul></li></ul>
+
+</section><section data-mw-section-id="11" id="mwYg" aria-labelledby="Software_Raid_Information_Gathering"><div class="mw-heading mw-heading3"><h3 id="Software_Raid_Information_Gathering" data-mw-thread-id="h-Software_Raid_Information_Gathering-HDD_&amp;_SSD_Failures"><span data-mw-comment-start="" id="h-Software_Raid_Information_Gathering-HDD_&amp;_SSD_Failures"></span>Software Raid Information Gathering<span data-mw-comment-end="h-Software_Raid_Information_Gathering-HDD_&amp;_SSD_Failures"></span></h3></div>
+
+<ul id="mwYw"><li id="mwZA">Login to the system OS via SSH</li>
+<li id="mwZQ">Check the syslog and/or /var/log/messages and parse for info on which disk has failed.  Paste the failures as a comment on the task.</li>
+<li id="mwZg">Check cat /proc/mdstat and paste output into task.</li>
+<li id="mwZw">Check sudo mdadm --detail /dev/mdX (Where x is the number of the failed mdadm array) and paste onto task.</li>
+<li id="mwaA">If the system is in warranty, please see the steps for '<a rel="mw:WikiLink" href="#Gathering_Support_Logs_for_Warranty_Replacement" class="mw-selflink-fragment" id="mwaQ">Gathering Support Logs for Warranty Replacement</a>'</li>
+<li id="mwag">Put task in the 'Hardware Repair / Troubleshooting' column for the appropriate onsite phabricator queue and the on-site engineer for that site will triage its repair, see <a rel="mw:ExtLink" href="https://phabricator.wikimedia.org/maniphest/task/edit/form/55/" class="external free" id="mwaw">https://phabricator.wikimedia.org/maniphest/task/edit/form/55/</a> for details.</li></ul>
+
+</section><section data-mw-section-id="12" id="mwbA" aria-labelledby="Hardware_Raid_Information_Gathering"><div class="mw-heading mw-heading3"><h3 id="Hardware_Raid_Information_Gathering" data-mw-thread-id="h-Hardware_Raid_Information_Gathering-HDD_&amp;_SSD_Failures"><span data-mw-comment-start="" id="h-Hardware_Raid_Information_Gathering-HDD_&amp;_SSD_Failures"></span>Hardware Raid Information Gathering<span data-mw-comment-end="h-Hardware_Raid_Information_Gathering-HDD_&amp;_SSD_Failures"></span></h3></div>
+<ul id="mwbQ"><li id="mwbg">Determine system manufacturer via <a rel="mw:ExtLink" href="https://netbox.wikimedia.org/" class="external text" id="mwbw">netbox</a>.</li>
+<li id="mwcA">If the system is in warranty, please see the steps for '<a rel="mw:WikiLink" href="#Gathering_Support_Logs_for_Warranty_Replacement" class="mw-selflink-fragment" id="mwcQ">Gathering Support Logs for Warranty Replacement</a>'</li></ul>
+
+<section data-mw-section-id="13" id="mwcg" aria-labelledby="Dell_Hardware_Raid_Information_Gathering"><div class="mw-heading mw-heading4"><h4 id="Dell_Hardware_Raid_Information_Gathering" data-mw-thread-id="h-Dell_Hardware_Raid_Information_Gathering-Hardware_Raid_Information_Gathering"><span data-mw-comment-start="" id="h-Dell_Hardware_Raid_Information_Gathering-Hardware_Raid_Information_Gathering"></span>Dell Hardware Raid Information Gathering<span data-mw-comment-end="h-Dell_Hardware_Raid_Information_Gathering-Hardware_Raid_Information_Gathering"></span></h4></div>
+<span class="mw-empty-elt" about="#mwt8" typeof="mw:Transclusion" id="mwcw" data-mw="{&quot;parts&quot;:[{&quot;template&quot;:{&quot;target&quot;:{&quot;wt&quot;:&quot;See also&quot;,&quot;href&quot;:&quot;./Template:See_also&quot;},&quot;params&quot;:{&quot;altphrase&quot;:{&quot;wt&quot;:&quot;For the 2022 Dell PowerEdge RAID cli, see&quot;},&quot;1&quot;:{&quot;wt&quot;:&quot;PERCCli&quot;}},&quot;i&quot;:0}}]}"><style data-mw-deduplicate="TemplateStyles:r2199624" typeof="mw:Extension/templatestyles" about="#mwt9" data-mw="{&quot;name&quot;:&quot;templatestyles&quot;,&quot;attrs&quot;:{&quot;src&quot;:&quot;Template:See/styles.css&quot;}}">.mw-parser-output .mw-tpl-rellink{font-style:italic;padding-bottom:0.4em;padding-left:0;margin-bottom:0.4em;color:#555;border-bottom:1px solid var(--border-color-base,#a2a9b1)}</style></span><div class="rellink mw-tpl-rellink" about="#mwt8" id="mwdA">For the 2022 Dell PowerEdge RAID cli, see: <a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/PERCCli" title="PERCCli">PERCCli</a></div>
+<ul id="mwdQ"><li id="mwdg">Dell uses the megacli utility to interface with the hardware raid controllers.</li>
+<li id="mwdw">All of our Dell Systems use the Perc H730P controller for internal raid arrays.
+<ul id="mweA"><li id="mweQ">External disk arrays are controlled by either the Perc H830 or H840 controllers.</li></ul></li>
+<li id="mweg">Login to the system OS.</li>
+<li id="mwew">Run the following to poll the raid controller log and then paste output via comment to task:</li></ul>
+<pre id="mwfA">sudo megacli -AdpEventLog -GetEvents -f events.log -aALL &amp;&amp; cat events.log</pre>
+<ul id="mwfQ"><li id="mwfg">Run the following to poll the summary data for the virtual disks and determine which has a depreciated array:</li></ul>
+<pre id="mwfw">sudo megacli -LDInfo -Lall -aALL</pre>
+<ul id="mwgA"><li id="mwgQ">Run the following to list ALL physical disks, which includes their raid state:</li></ul>
+<pre id="mwgg">sudo megacli -PDList -aALL</pre>
+<ul id="mwgw"><li id="mwhA">You'll want to copy/paste the disk info for the disk with a firmware state other than Firmware state: Online, Spun Up.   Anything else is likely a bad disk, and should be copied via comment to the task.</li>
+<li id="mwhQ">If the system is in warranty, please see the steps for '<a rel="mw:WikiLink" href="#Gathering_Support_Logs_for_Warranty_Replacement" class="mw-selflink-fragment" id="mwhg">Gathering Support Logs for Warranty Replacement</a>'</li>
+<li id="mwhw">Put task in the 'Hardware Repair / Troubleshooting' column for the appropriate onsite phabricator queue and the on-site engineer for that site will triage its repair.</li></ul>
+
+</section><section data-mw-section-id="14" id="mwiA" aria-labelledby="HP_Hardware_Raid_Information_Gathering"><div class="mw-heading mw-heading4"><h4 id="HP_Hardware_Raid_Information_Gathering" data-mw-thread-id="h-HP_Hardware_Raid_Information_Gathering-Hardware_Raid_Information_Gathering"><span data-mw-comment-start="" id="h-HP_Hardware_Raid_Information_Gathering-Hardware_Raid_Information_Gathering"></span>HP Hardware Raid Information Gathering<span data-mw-comment-end="h-HP_Hardware_Raid_Information_Gathering-Hardware_Raid_Information_Gathering"></span></h4></div>
+<ul id="mwiQ"><li id="mwig">HP uses the hpssacli utlity to interface with ALL HP system's hardware raid controllers.</li>
+<li id="mwiw">Login to the system OS.</li>
+<li id="mwjA">Run the following to poll the raid controller's config &amp; paste into task:</li></ul>
+<pre id="mwjQ">hpssacli ctrl all show config</pre>
+<ul id="mwjg"><li id="mwjw">Run the following to poll raid controller status &amp; paste into task:</li></ul>
+<pre id="mwkA">hpssacli ctrl all show status</pre>
+<ul id="mwkQ"><li id="mwkg">Run the following to show disk status &amp; paste into task:</li></ul>
+<pre id="mwkw">hpssacli ctrl slot=&lt;controller slot number from show config command, typically 1&gt; pd all show status</pre>
+<ul id="mwlA"><li id="mwlQ"><ul id="mwlg"><li id="mwlw">Any failed disk should have its detailed information gathered and pasted onto task:</li></ul></li></ul>
+<pre id="mwmA">hpssacli ctrl slot=slot=&lt;controller slot number from show config command, typically 1&gt; pd all show detail.  Example: sudo hpssacli ctrl slot=1 pd all show detail</pre>
+<ul id="mwmQ"><li id="mwmg">If the system is in warranty, please see the steps for '<a rel="mw:WikiLink" href="#Gathering_Support_Logs_for_Warranty_Replacement" class="mw-selflink-fragment" id="mwmw">Gathering Support Logs for Warranty Replacement</a>'</li>
+<li id="mwnA">Put task in the 'Hardware Repair / Troubleshooting' column for the appropriate onsite phabricator queue and the on-site engineer for that site will triage its repair, see <a rel="mw:ExtLink" href="https://phabricator.wikimedia.org/maniphest/task/edit/form/55/" class="external free" id="mwnQ">https://phabricator.wikimedia.org/maniphest/task/edit/form/55/</a> for details.</li></ul>
+
+</section></section></section><section data-mw-section-id="15" id="mwng" aria-labelledby="All_Other_Failures"><div class="mw-heading mw-heading2 ext-discussiontools-init-section"><h2 id="All_Other_Failures" data-mw-thread-id="h-All_Other_Failures-Part_1:_All_SRE_Teams"><span data-mw-comment-start="" id="h-All_Other_Failures-Part_1:_All_SRE_Teams"></span>All Other Failures<span data-mw-comment-end="h-All_Other_Failures-Part_1:_All_SRE_Teams"></span></h2></div>
+<p id="mwnw">These failures include memory, mainboard, or any other unspecified system hardware errors.</p>
+
+<p id="mwoA">Any of the below failures will require multiple troubleshooting steps, resulting in downtime to the system. For these hosts, you must put the host in to a maintenance window in <a rel="mw:ExtLink" href="https://icinga.wikimedia.org" class="external text" id="mwoQ">icinga</a>.</p>
+
+<ul id="mwog"><li id="mwow">Pull up the host and its .mgmt interface in <a rel="mw:ExtLink" href="https://icinga.wikimedia.org" class="external text" id="mwpA">icinga</a> &amp; set system and mgmt interface to maint mode (no checks/alarms on services) for 5 business days (this will often result in 7 calendar days due to weekends).  Set the comment for this change to point to the troubleshooting phabicator task.
+<ul id="mwpQ"><li id="mwpg">Please note if a system cannot be offline that long, the person filing the task will need to coordinate with the on-site engineer for the datacenter in question.  This coordination is the responsibility of the person filing the task.  IE: They need to provide acceptable maintenance windows on the task.</li></ul></li>
+<li id="mwpw">Poll syslog and/or /var/log/messages for error messages &amp; paste them into the task comments.</li>
+<li id="mwqA">Pull the hardware failure logs from the system ilom &amp; paste into task comments.  (Directions on how to do that below.)</li>
+<li id="mwqQ">Put task in the 'Hardware Repair / Troubleshooting' column for the appropriate onsite phabricator queue and the on-site engineer for that site will triage its repair.</li></ul>
+
+<section data-mw-section-id="16" id="mwqg" aria-labelledby="Hardware_Failure_Log_Gathering_2"><div class="mw-heading mw-heading3"><h3 id="Hardware_Failure_Log_Gathering_2" data-mw-thread-id="h-Hardware_Failure_Log_Gathering_2-All_Other_Failures"><span data-mw-comment-start="" id="h-Hardware_Failure_Log_Gathering_2-All_Other_Failures"></span>Hardware Failure Log Gathering<span data-mw-comment-end="h-Hardware_Failure_Log_Gathering_2-All_Other_Failures"></span></h3></div>
+<ul id="mwqw"><li id="mwrA">Please note the following directions require root and mgmt access to the system in question.  This limits the steps to the SRE team and very few outside of it.</li>
+<li id="mwrQ">The system hardware log sometimes shows disk failures, and sometimes does not.  There are additional log gathering steps later in the runbook for disk logging.</li></ul>
+
+<section data-mw-section-id="17" id="mwrg" aria-labelledby="Dell_Systems_2"><div class="mw-heading mw-heading4"><h4 id="Dell_Systems_2" data-mw-thread-id="h-Dell_Systems_2-Hardware_Failure_Log_Gathering_2"><span data-mw-comment-start="" id="h-Dell_Systems_2-Hardware_Failure_Log_Gathering_2"></span>Dell Systems<span data-mw-comment-end="h-Dell_Systems_2-Hardware_Failure_Log_Gathering_2"></span></h4></div>
+<ul id="mwrw"><li id="mwsA">login via ssh to the mgmt/drac interface of the system.
+<ul id="mwsQ"><li id="mwsg">You will need to have basic shell access to the cluster (via a bastion host) setup, all mgmt ssh access is restricted to bastions and cumin hosts.</li>
+<li id="mwsw">the mgmt address is hostname.mgmt.sitename.wmnet.  Example: bast1001 = bast1001.mgmt.eqiad.wmnet.  So ssh root@bast1001.mgmt.eqiad.wmnet to login to it.</li>
+<li id="mwtA">You will need to provide the mgmt password, which is stored in <a rel="mw:ExtLink" href="https://office.wikimedia.org/wiki/Pwstore" class="external text" id="mwtQ">pwstore</a>.</li></ul></li>
+<li id="mwtg">Once logged in, run: racadm getsel
+<ul id="mwtw"><li id="mwuA">Save the output and paste as comment on the hardware repair/troubleshooting task.</li></ul></li></ul>
+
+</section><section data-mw-section-id="18" id="mwuQ" aria-labelledby="HP_Systems_2"><div class="mw-heading mw-heading4"><h4 id="HP_Systems_2" data-mw-thread-id="h-HP_Systems_2-Hardware_Failure_Log_Gathering_2"><span data-mw-comment-start="" id="h-HP_Systems_2-Hardware_Failure_Log_Gathering_2"></span>HP Systems<span data-mw-comment-end="h-HP_Systems_2-Hardware_Failure_Log_Gathering_2"></span></h4></div>
+<ul id="mwug"><li id="mwuw">login via https to the mgmt/drac interface of the system.
+<ul id="mwvA"><li id="mwvQ">Logging into the https mgmt interface requires you setup a <a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Proxy_access_to_cluster" title="Proxy access to cluster" id="mwvg">https proxy</a> via a cluster management host.  You can do this by using a proxy extension (like FoxyProxy) or just setting your browser to route all traffic via localhost:8080 and running the following command (requires shell access to the cluster management host be already functioning): ssh -D 8080 cumin1001.eqiad.wmnet.</li>
+<li id="mwvw">Your browser will warn you that the https certificate is not configured properly (it is self signed by the vendor for the ilom interface) and you will have to click 'Advanced' and then confirm the exception and add the certificate.  Once you do this, it will load the ilom login screen.</li>
+<li id="mwwA">You will need to provide the mgmt password, which is stored in [ <a rel="mw:ExtLink" href="https://office.wikimedia.org/wiki/Pwstore" class="external free" id="mwwQ">https://office.wikimedia.org/wiki/Pwstore</a> | pwstore ].</li>
+<li id="mwwg">Once https mgmt interface loads, click 'iLO event log', 'View CSV' and then copy/paste the CSV as a comment on the hardware troubleshooting task for the host.</li></ul></li></ul>
+
+</section></section></section><section data-mw-section-id="19" id="mwww" aria-labelledby="Gathering_Support_Logs_for_Warranty_Replacement"><div class="mw-heading mw-heading2 ext-discussiontools-init-section"><h2 id="Gathering_Support_Logs_for_Warranty_Replacement" data-mw-thread-id="h-Gathering_Support_Logs_for_Warranty_Replacement-Part_1:_All_SRE_Teams"><span data-mw-comment-start="" id="h-Gathering_Support_Logs_for_Warranty_Replacement-Part_1:_All_SRE_Teams"></span>Gathering Support Logs for Warranty Replacement<span data-mw-comment-end="h-Gathering_Support_Logs_for_Warranty_Replacement-Part_1:_All_SRE_Teams"></span></h2></div>
+<ul id="mwxA"><li id="mwxQ">Logging into the https mgmt interface requires you setup a <a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/Proxy_access_to_cluster" title="Proxy access to cluster" id="mwxg">https proxy</a> via a cluster management host.  You can do this by using a proxy extension (like FoxyProxy) or just setting your browser to route all traffic via localhost:8080 and running the following command (requires shell access to the cluster management host be already functioning): ssh -D 8080 cumin1001.eqiad.wmnet.</li></ul>
+<span class="mw-empty-elt" about="#mwt10" typeof="mw:Transclusion" id="mwxw" data-mw="{&quot;parts&quot;:[{&quot;template&quot;:{&quot;target&quot;:{&quot;wt&quot;:&quot;note&quot;,&quot;href&quot;:&quot;./Template:Note&quot;},&quot;params&quot;:{&quot;1&quot;:{&quot;wt&quot;:&quot;This is how [[User:Jcrespo|Jaime]] does it:\n* <code>ssh -L 8080:db2001.mgmt.codfw.wmnet:443 cumin2002.codfw.wmnet</code> (change the target management host and the cluster management according to the right host and datacenter)\n* Point your browser to <code>https://localhost:8080</code>\n* If your browser complains about a wrong certificate, just press \&quot;I accept the risk and continue\&quot; (traffic to the cluster is ssh-tunneled)&quot;}},&quot;i&quot;:0}}]}"><style data-mw-deduplicate="TemplateStyles:r2381534" typeof="mw:Extension/templatestyles" about="#mwt11" data-mw="{&quot;name&quot;:&quot;templatestyles&quot;,&quot;attrs&quot;:{&quot;src&quot;:&quot;Note/styles.css&quot;}}">.mw-parser-output .note{background-position:left 7px top 50%;padding:0.5em 0.5em 0.5em 40px;margin:0.5em 0;overflow:hidden;background-color:#f8f9fa;color:#333;background-repeat:no-repeat;border:1px solid #ddd}.mw-parser-output .note-inline{display:inline-block;vertical-align:middle}.mw-parser-output .note-info{background-color:#e8eeff;color:#333;background-image:url("https://upload.wikimedia.org/wikipedia/commons/e/ec/OOjs_UI_icon_information-progressive.svg");background-size:25px;border-color:#36c;padding-left:40px;min-height:25px}.mw-parser-output .note-reminder{background-color:#fff9ea;color:#333;background-image:url("https://upload.wikimedia.org/wikipedia/commons/a/a8/OOjs_UI_icon_lightbulb-yellow.svg");background-size:25px;border-color:#fc3;min-height:25px}.mw-parser-output .note-warn{background-color:#fff9ea;color:#333;background-image:url("https://upload.wikimedia.org/wikipedia/commons/3/3b/OOjs_UI_icon_alert-warning.svg");background-size:25px;border-color:#fc3;min-height:25px}.mw-parser-output .note-error{background-color:#fee7e6;color:#333;background-image:url("https://upload.wikimedia.org/wikipedia/commons/b/bf/OOjs_UI_icon_notice-destructive.svg");background-size:25px;border-color:#c33;min-height:25px}@media screen{html.skin-theme-clientpref-night .mw-parser-output .note{background-color:transparent;color:inherit}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .note{background-color:transparent;color:inherit}}</style></span><div role="note" class="note note-info " about="#mwt10" id="mwyA">This is how <a rel="mw:WikiLink" href="https://wikitech.wikimedia.org/wiki/User:Jcrespo" title="User:Jcrespo" class="mw-redirect">Jaime</a> does it:
+<ul><li><code>ssh -L 8080:db2001.mgmt.codfw.wmnet:443 cumin2002.codfw.wmnet</code> (change the target management host and the cluster management according to the right host and datacenter)</li>
+<li>Point your browser to <code><a rel="mw:ExtLink nofollow" href="https://localhost:8080" class="external free">https://localhost:8080</a></code></li>
+<li>If your browser complains about a wrong certificate, just press "I accept the risk and continue" (traffic to the cluster is ssh-tunneled)</li></ul>
+</div>
+<ul id="mwyQ"><li id="mwyg"><ul id="mwyw"><li id="mwzA">Your browser will warn you that the https certificate is not configured properly (it is self signed by the vendor for the ilom interface) and you will have to click 'Advanced' and then confirm the exception and add the certificate.  Once you do this, it will load the ilom login screen.</li>
+<li id="mwzQ">You will need to provide the mgmt password, which is stored in <a rel="mw:ExtLink" href="https://office.wikimedia.org/wiki/Pwstore" class="external text" id="mwzg">pwstore</a>.</li></ul></li></ul>
+
+<section data-mw-section-id="20" id="mwzw" aria-labelledby="Dell_Support_Assist_Report"><div class="mw-heading mw-heading3"><h3 id="Dell_Support_Assist_Report" data-mw-thread-id="h-Dell_Support_Assist_Report-Gathering_Support_Logs_for_Warranty_Replacement"><span data-mw-comment-start="" id="h-Dell_Support_Assist_Report-Gathering_Support_Logs_for_Warranty_Replacement"></span>Dell Support Assist Report<span data-mw-comment-end="h-Dell_Support_Assist_Report-Gathering_Support_Logs_for_Warranty_Replacement"></span></h3></div>
+<ul id="mw0A"><li id="mw0Q">Login to the https interface of the system, using the root mgmt login credentials.</li>
+<li id="mw0g">What you click next depends on iLom Version
+<ul id="mw0w"><li id="mw1A">Older verisons: Navbar on left, click on Overview &gt; Server &gt; Troubleshooting &gt; Support Assist
+<ul id="mw1Q"><li id="mw1g">Click 'Export SupportAssist Collection'  It will take a few minutes, and then allow you to click Ok to download it to your local machine to attach to the task.</li></ul></li>
+<li id="mw1w">New versions will have navbar along top, click on Maintainaince &gt; Support Assist
+<ul id="mw2A"><li id="mw2Q">Cancel their automated wizard, as we dont use it.</li>
+<li id="mw2g">Click on 'Start a Collection' and check 'System Information', 'Storage Logs', 'Debug Logs' and click Ok.  It will take 2-10 minutes to run, and then allow you to download it to your local machine to attach to the task.  The new systems show a progress meter of the collection service running the report.</li></ul></li></ul></li></ul>
+ 
+</section><section data-mw-section-id="21" id="mw2w" aria-labelledby="HP"><div class="mw-heading mw-heading3"><h3 id="HP" data-mw-thread-id="h-HP-Gathering_Support_Logs_for_Warranty_Replacement"><span data-mw-comment-start="" id="h-HP-Gathering_Support_Logs_for_Warranty_Replacement"></span>HP<span data-mw-comment-end="h-HP-Gathering_Support_Logs_for_Warranty_Replacement"></span></h3></div>
+<ul id="mw3A"><li id="mw3Q">Login to the https interface of the system, using the root mgmt login credentials.</li>
+<li id="mw3g">Click on Information &gt; Active Health System Log
+<ul id="mw3w"><li id="mw4A">Enter the date range (usually last 90 days, but longer if needed), and click download.</li>
+<li id="mw4Q">System will prompt to download 'HPE_systemserial_dategenerated.ahs' file, download and attach via comment to task.</li></ul></li></ul>
+
+</section></section></section><section data-mw-section-id="22" id="mw4g" aria-labelledby="Part_2:_DC_Operations_Team_Steps"><div class="mw-heading mw-heading1"><h1 id="Part_2:_DC_Operations_Team_Steps" data-mw-thread-id="h-Part_2:_DC_Operations_Team_Steps"><span data-mw-comment-start="" id="h-Part_2:_DC_Operations_Team_Steps"></span>Part 2: DC Operations Team Steps<span data-mw-comment-end="h-Part_2:_DC_Operations_Team_Steps"></span></h1></div>
+
+<p id="mw4w">All of the following steps are taken by the DC Ops or onsite engineer for hardware troubleshooting.</p>
+
+<p id="mw5A">Please note that warranty replacements are handed differently depending on vendor.  All of the below steps outline how to test for the hardware failure, and then will need to follow the steps for the vendor in question.</p>
+
+<section data-mw-section-id="23" id="mw5Q" aria-labelledby="iLom_Command_Failures_2"><div class="mw-heading mw-heading2 ext-discussiontools-init-section"><h2 id="iLom_Command_Failures_2" data-mw-thread-id="h-iLom_Command_Failures_2-Part_2:_DC_Operations_Team_Steps"><span data-mw-comment-start="" id="h-iLom_Command_Failures_2-Part_2:_DC_Operations_Team_Steps"></span>iLom Command Failures<span data-mw-comment-end="h-iLom_Command_Failures_2-Part_2:_DC_Operations_Team_Steps"></span></h2></div>
+<ul id="mw5g"><li id="mw5w">System will sometimes have drac command failures (failure to reboot psu, failure to connect to serial port)</li>
+<li id="mw6A">first try a racadm racreset to soft reset the idrac.</li>
+<li id="mw6Q">If that fails, then sometimes this can be fixed by a full power removal of the host.</li>
+<li id="mw6g">Ensure task has noted the system is offline, confirm system offline status before proceeding.</li>
+<li id="mw6w">Fully remove all power cables, as a full power removal can resolve most iLom issues.</li>
+<li id="mw7A">Check all cable connections within the chassis.</li>
+<li id="mw7Q">If firmware can be updated, update across the host.</li>
+<li id="mw7g">Open case with Vendor for hardware support replacement.</li></ul>
+
+</section><section data-mw-section-id="24" id="mw7w" aria-labelledby="Power_Supply_Failures_2"><div class="mw-heading mw-heading2 ext-discussiontools-init-section"><h2 id="Power_Supply_Failures_2" data-mw-thread-id="h-Power_Supply_Failures_2-Part_2:_DC_Operations_Team_Steps"><span data-mw-comment-start="" id="h-Power_Supply_Failures_2-Part_2:_DC_Operations_Team_Steps"></span>Power Supply Failures<span data-mw-comment-end="h-Power_Supply_Failures_2-Part_2:_DC_Operations_Team_Steps"></span></h2></div>
+<ul id="mw8A"><li id="mw8Q">Check the PDU outlet, re-seat all power cables, and see if error clears.
+<ul id="mw8g"><li id="mw8w">Test outlet with multimeter, ensure outlet and power cable are functional.</li></ul></li>
+<li id="mw9A">Re-seat the power supply.</li>
+<li id="mw9Q">The hardware logs should be attached to the task already.  If it is not, you will have to follow the steps on <a rel="mw:WikiLink" href="#Gathering_Support_Logs_for_Warranty_Replacement" class="mw-selflink-fragment" id="mw9g">SRE/Dc-operations/Hardware_Troubleshooting_Runbook#Gathering_Support_Logs_for_Warranty_Replacement</a>.</li>
+<li id="mw9w">If system in in warranty, move down to the steps for opening a <a rel="mw:WikiLink" href="#Warranty_Support_w/_Vendor" class="mw-selflink-fragment" id="mw-A">SRE/Dc-operations/Hardware_Troubleshooting_Runbook#Warranty_Support_w/_Vendor</a> case with the vendor.
+<ul id="mw-Q"><li id="mw-g">You'll likely need to update all firmware versions of bios, idrac, and power supplies.</li></ul></li>
+<li id="mw-w">If system is out of warranty, it will need to be reviewed for replacement.</li></ul>
+
+</section><section data-mw-section-id="25" id="mw_A" aria-labelledby="HDD_&amp;_SSD_Failures_2"><div class="mw-heading mw-heading2 ext-discussiontools-init-section"><h2 id="HDD_&amp;_SSD_Failures_2" data-mw-thread-id="h-HDD_&amp;_SSD_Failures_2-Part_2:_DC_Operations_Team_Steps"><span data-mw-comment-start="" id="h-HDD_&amp;_SSD_Failures_2-Part_2:_DC_Operations_Team_Steps"></span><span id="HDD_.26_SSD_Failures_2" typeof="mw:FallbackId"></span>HDD &amp; SSD Failures<span data-mw-comment-end="h-HDD_&amp;_SSD_Failures_2-Part_2:_DC_Operations_Team_Steps"></span></h2></div>
+<ul id="mw_Q"><li id="mw_g">There is not much to test here, confirm logs and support case info are on the task to submit to the vendor.</li>
+<li id="mw_w">If system is in warranty, move down to the steps for opening a <a rel="mw:WikiLink" href="#Warranty_Support_w/_Vendor" class="mw-selflink-fragment" id="mwAQA">SRE/Dc-operations/Hardware_Troubleshooting_Runbook#Warranty_Support_w/_Vendor</a> case with the vendor.
+<ul id="mwAQE"><li id="mwAQI">You'll likely need to update all firmware versions of bios, idrac, and power supplies.</li></ul></li>
+<li id="mwAQM">If system is out of warranty, it will need to be reviewed for replacement.</li></ul>
+
+</section><section data-mw-section-id="26" id="mwAQQ" aria-labelledby="All_Other_Failures_2"><div class="mw-heading mw-heading2 ext-discussiontools-init-section"><h2 id="All_Other_Failures_2" data-mw-thread-id="h-All_Other_Failures_2-Part_2:_DC_Operations_Team_Steps"><span data-mw-comment-start="" id="h-All_Other_Failures_2-Part_2:_DC_Operations_Team_Steps"></span>All Other Failures<span data-mw-comment-end="h-All_Other_Failures_2-Part_2:_DC_Operations_Team_Steps"></span></h2></div>
+
+<section data-mw-section-id="27" id="mwAQU" aria-labelledby="Memory_Failures"><div class="mw-heading mw-heading3"><h3 id="Memory_Failures" data-mw-thread-id="h-Memory_Failures-All_Other_Failures_2"><span data-mw-comment-start="" id="h-Memory_Failures-All_Other_Failures_2"></span>Memory Failures<span data-mw-comment-end="h-Memory_Failures-All_Other_Failures_2"></span></h3></div>
+<ul id="mwAQY"><li id="mwAQc">Ensure a copy of the ilom log is saved to the task before troubleshooting begins.</li>
+<li id="mwAQg">Ensure system has been set to offline for testing.</li>
+<li id="mwAQk">Re-seat any defective dimms and flash firmware bios updates.
+<ul id="mwAQo"><li id="mwAQs">Run memtest post re-seating to check for errors.</li></ul></li>
+<li id="mwAQw">Swap dimm to another slot, see if error follows dimm or stays with slot.
+<ul id="mwAQ0"><li id="mwAQ4">If it moves with dimm, replace the dimm.  If it stays with the slot, replace the main board.</li></ul></li>
+<li id="mwAQ8">Before opening a case with the vendor, follow <a rel="mw:WikiLink" href="#Gathering_Support_Logs_for_Warranty_Replacement" class="mw-selflink-fragment" id="mwARA">SRE/Dc-operations/Hardware_Troubleshooting_Runbook#Gathering_Support_Logs_for_Warranty_Replacement</a> AFTER you have attempted to migrate the memory to another slot.  They will want to see that testing took place to determine if the memory or main board is bad.</li>
+<li id="mwARE">Open a support case with the vendor via <a rel="mw:WikiLink" href="#Warranty_Support_w/_Vendor" class="mw-selflink-fragment" id="mwARI">SRE/Dc-operations/Hardware_Troubleshooting_Runbook#Warranty_Support_w/_Vendor</a>.</li></ul>
+
+</section></section><section data-mw-section-id="28" id="mwARM" aria-labelledby="Warranty_Support_w/_Vendor"><div class="mw-heading mw-heading2 ext-discussiontools-init-section"><h2 id="Warranty_Support_w/_Vendor" data-mw-thread-id="h-Warranty_Support_w/_Vendor-Part_2:_DC_Operations_Team_Steps"><span data-mw-comment-start="" id="h-Warranty_Support_w/_Vendor-Part_2:_DC_Operations_Team_Steps"></span><span id="Warranty_Support_w.2F_Vendor" typeof="mw:FallbackId"></span>Warranty Support w/ Vendor<span data-mw-comment-end="h-Warranty_Support_w/_Vendor-Part_2:_DC_Operations_Team_Steps"></span></h2></div>
+<section data-mw-section-id="29" id="mwARQ" aria-labelledby="Dell"><div class="mw-heading mw-heading3"><h3 id="Dell" data-mw-thread-id="h-Dell-Warranty_Support_w/_Vendor"><span data-mw-comment-start="" id="h-Dell-Warranty_Support_w/_Vendor"></span>Dell<span data-mw-comment-end="h-Dell-Warranty_Support_w/_Vendor"></span></h3></div>
+<ul id="mwARU"><li id="mwARY">All DC Ops personnel will have an account setup with <a rel="mw:ExtLink nofollow" href="https://techdirect.dell.com/Portal/Login.aspx" class="external text" id="mwARc">Dell Tech Direct</a></li>
+<li id="mwARg">You will need to ensure you have the full logs via <a rel="mw:WikiLink" href="#Gathering_Support_Logs_for_Warranty_Replacement" class="mw-selflink-fragment" id="mwARk">SRE/Dc-operations/Hardware_Troubleshooting_Runbook#Gathering_Support_Logs_for_Warranty_Replacement</a></li></ul>
+
+</section><section data-mw-section-id="30" id="mwARo" aria-labelledby="HP_2"><div class="mw-heading mw-heading3"><h3 id="HP_2" data-mw-thread-id="h-HP_2-Warranty_Support_w/_Vendor"><span data-mw-comment-start="" id="h-HP_2-Warranty_Support_w/_Vendor"></span>HP<span data-mw-comment-end="h-HP_2-Warranty_Support_w/_Vendor"></span></h3></div>
+<ul id="mwARs"><li id="mwARw">HP Support must be called directly, as there is no self dispatch.</li></ul>
+
+</section></section></section><section data-mw-section-id="31" id="mwAR0" aria-labelledby="Part_3:_All_SRE_Teams"><div class="mw-heading mw-heading1"><h1 id="Part_3:_All_SRE_Teams" data-mw-thread-id="h-Part_3:_All_SRE_Teams"><span data-mw-comment-start="" id="h-Part_3:_All_SRE_Teams"></span>Part 3: All SRE Teams<span data-mw-comment-end="h-Part_3:_All_SRE_Teams"></span></h1></div>
+<section data-mw-section-id="32" id="mwAR4" aria-labelledby="Getting_your_server_back"><div class="mw-heading mw-heading2 ext-discussiontools-init-section"><h2 id="Getting_your_server_back" data-mw-thread-id="h-Getting_your_server_back-Part_3:_All_SRE_Teams"><span data-mw-comment-start="" id="h-Getting_your_server_back-Part_3:_All_SRE_Teams"></span>Getting your server back<span data-mw-comment-end="h-Getting_your_server_back-Part_3:_All_SRE_Teams"></span></h2></div>
+<p id="mwAR8">Once your system has been repaired and given back to you to be put back in service:</p>
+<ul id="mwASA"><li id="mwASE">Set its <a rel="mw:ExtLink" href="https://netbox.wikimedia.org/" class="external text" id="mwASI">Netbox</a> status back to "active"</li>
+<li id="mwASM">Run the <code id="mwASQ">sre.dns.netbox</code> cookbook</li></ul>
+
+<link rel="mw:PageProp/Category" href="./Category:Runbooks" id="mwASU"></section></section>
+<!-- 
+NewPP limit report
+Parsed by mw‐web.eqiad.main‐5b6b5d4c67‐hzc9f
+Cached time: 20261221235114
+Cache expiry: 2592000
+Reduced expiry: false
+Complications: [show‐toc, use‐parsoid]
+CPU time usage: 0.189 seconds
+Real time usage: 0.214 seconds
+Preprocessor visited node count: 462/1000000
+Revision size: 21076/2097152 bytes
+Post‐expand include size: 13633/2097152 bytes
+Template argument size: 3876/2097152 bytes
+Highest expansion depth: 8/100
+Expensive parser function count: 0/500
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 7149/5000000 bytes
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%  120.848      1 -total
+  5.21%    6.291      1 Template:Navigation_Wikimedia_infrastructure
+  4.68%    5.657      1 Template:SRE/Dc-operations/Header
+  3.49%    4.223      1 Template:Navigation_sidebar
+  3.27%    3.953      1 Template:See_also
+  2.40%    2.904      1 Template:Note
+  1.37%    1.656      1 Template:See
+  1.06%    1.276      1 Template:Irc
+-->
+
+<!-- Render ID 67e3d4e8-fd99-11f1-865a-b3e8300db098 -->
+
+<!-- Saved in parser cache with key labswiki:parsoid-pcache:443364:|#|:idhash:useParsoid=1 and timestamp 20261221235114 and revision id 2080003. Rendering was triggered because: page_view
+ -->
+
+<!-- Parsoid 0.25.0.0-alpha7 -->
+</div><!--
+Post‐processing cache key labswiki:postproc‐parsoid‐pcache:443364:|#|:idhash:enableSectionEditLinks=0!injectTOC=0!postproc=1!skin=vector‐2022!useParsoid=1, generated at 20261221235114
+--><noscript><img src="https://wikitech.wikimedia.org/wiki/Special:CentralAutoLogin/start?useformat=desktop&amp;type=1x1&amp;usesul3=1" alt="" width="1" height="1" style="border: none; position: absolute;"></noscript>
+<div class="printfooter" data-nosnippet="">Retrieved from "<a dir="ltr" href="https://wikitech.wikimedia.org/w/index.php?title=SRE/Dc-operations/Hardware_Troubleshooting_Runbook&amp;oldid=2080003">https://wikitech.wikimedia.org/w/index.php?title=SRE/Dc-operations/Hardware_Troubleshooting_Runbook&amp;oldid=2080003</a>"</div></div>
+					<div id="catlinks" class="catlinks" data-mw-interface=""><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Special:Categories" title="Special:Categories">Category</a>: <ul><li><a href="/wiki/Category:Runbooks" title="Category:Runbooks">Runbooks</a></li></ul></div></div>
+				</div>
+			</main>
+			
+		</div>
+		<div class="mw-footer-container">
+			<footer id="footer" class="mw-footer" >
+				<ul id="footer-info" class="mw-portlet mw-portlet-footer-info">
+	<li id="footer-info-lastmod"> This page was last edited on 25 May 2023, at 11:13.</li>
+	<li id="footer-info-renderedwith">Page was rendered with <a href="https://www.mediawiki.org/wiki/Special:MyLanguage/Parsoid" class="extiw" title="mw:Special:MyLanguage/Parsoid">Parsoid</a>.</li>
+	<li id="footer-info-copyright">Text is available under the <a rel="nofollow" class="external text" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike License</a>;
+additional terms may apply.
+See <a class="external text" href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Terms_of_Use">Terms of Use</a> for details.</li>
+</ul>
+
+				<ul id="footer-places" class="mw-portlet mw-portlet-footer-places">
+	<li id="footer-places-privacy"><a href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Privacy_policy">Privacy policy</a></li>
+	<li id="footer-places-about"><a href="/wiki/Main_Page">About Wikitech</a></li>
+	<li id="footer-places-disclaimers"><a href="https://foundation.wikimedia.org/wiki/General_disclaimer">Disclaimers</a></li>
+	<li id="footer-places-wm-codeofconduct"><a href="https://www.mediawiki.org/wiki/Special:MyLanguage/Code_of_Conduct">Code of Conduct</a></li>
+	<li id="footer-places-developers"><a href="https://developer.wikimedia.org">Developers</a></li>
+	<li id="footer-places-statslink"><a href="https://stats.wikimedia.org/#/wikitech.wikimedia.org">Statistics</a></li>
+	<li id="footer-places-cookiestatement"><a href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Cookie_statement">Cookie statement</a></li>
+	<li id="footer-places-mobileview"><a href="//wikitech.wikimedia.org/w/index.php?title=SRE/Dc-operations/Hardware_Troubleshooting_Runbook&amp;mobileaction=toggle_view_mobile" class="noprint stopMobileRedirectToggle">Mobile view</a></li>
+</ul>
+
+				<ul id="footer-icons" class="mw-portlet mw-portlet-footer-icons noprint">
+	<li id="footer-copyrightico"><a href="https://www.wikimedia.org/" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><picture><source media="(min-width: 500px)" srcset="/static/images/footer/wikimedia-button.svg" width="84" height="29"><img src="/static/images/footer/wikimedia.svg" width="25" height="25" alt="Wikimedia Foundation" lang="en" loading="lazy"></picture></a></li>
+	<li id="footer-poweredbyico"><a href="https://www.mediawiki.org/" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><picture><source media="(min-width: 500px)" srcset="/w/resources/assets/poweredby_mediawiki.svg" width="88" height="31"><img src="/w/resources/assets/mediawiki_compact.svg" alt="Powered by MediaWiki" lang="en" width="25" height="25" loading="lazy"></picture></a></li>
+</ul>
+
+			</footer>
+		</div>
+	</div> 
+</div> 
+<div class="vector-header-container vector-sticky-header-container no-font-mode-scale">
+	<div id="vector-sticky-header" class="vector-sticky-header">
+		<div class="vector-sticky-header-start">
+			<div class="vector-sticky-header-icon-start vector-button-flush-left" aria-hidden="true">
+				<button class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-sticky-header-search-toggle" tabindex="-1" data-event-name="ui.vector-sticky-search-form.icon"><span class="vector-icon mw-ui-icon-search mw-ui-icon-wikimedia-search cdx-button__icon"></span>
+
+<span>Search</span>
+			</button>
+		</div>
+			
+		<div role="search" class="vector-search-box-vue vector-search-box">
+			<div class="vector-typeahead-search-container">
+				<div class="cdx-typeahead-search">
+					<form action="/w/index.php" id="vector-sticky-search-form" class="cdx-search-input cdx-search-input--has-end-button">
+						<div  class="cdx-search-input__input-wrapper"  data-search-loc="header-moved">
+							<div class="cdx-text-input cdx-text-input--has-start-icon">
+								<input
+									class="cdx-text-input__input mw-searchInput" autocomplete="off"
+									
+									type="search" name="search" placeholder="Search Wikitech">
+								<span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
+							</div>
+							<input type="hidden" name="title" value="Special:Search">
+						</div>
+						<button class="cdx-button cdx-search-input__end-button">Search</button>
+					</form>
+				</div>
+			</div>
+		</div>
+		<div class="vector-sticky-header-context-bar">
+				<nav aria-label="Contents" class="vector-toc-landmark">
+						
+					<div id="vector-sticky-header-toc" class="vector-dropdown mw-portlet mw-portlet-sticky-header-toc vector-sticky-header-toc vector-button-flush-left"  >
+						<input type="checkbox" id="vector-sticky-header-toc-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-sticky-header-toc" class="vector-dropdown-checkbox "  aria-label="Toggle the table of contents"   >
+						<label id="vector-sticky-header-toc-label" for="vector-sticky-header-toc-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-listBullet mw-ui-icon-wikimedia-listBullet cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Toggle the table of contents</span>
+						</label>
+						<div class="vector-dropdown-content">
+					
+						<div id="vector-sticky-header-toc-unpinned-container" class="vector-unpinned-container">
+						</div>
+					
+						</div>
+					</div>
+			</nav>
+				<div class="vector-sticky-header-context-bar-primary" aria-hidden="true" ><span lang="en" dir="ltr"><span class="mw-page-title-main">SRE/Dc-operations/Hardware Troubleshooting Runbook</span></span></div>
+			</div>
+		</div>
+		<div class="vector-sticky-header-end" aria-hidden="true">
+			<div class="vector-sticky-header-icons">
+				<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-talk-sticky-header" tabindex="-1" data-event-name="talk-sticky-header"><span class="vector-icon mw-ui-icon-speechBubbles mw-ui-icon-wikimedia-speechBubbles cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-subject-sticky-header" tabindex="-1" data-event-name="subject-sticky-header"><span class="vector-icon mw-ui-icon-article mw-ui-icon-wikimedia-article cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-history-sticky-header" tabindex="-1" data-event-name="history-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-history mw-ui-icon-wikimedia-wikimedia-history cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only mw-watchlink" id="ca-watchstar-sticky-header" tabindex="-1" data-event-name="watch-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-star mw-ui-icon-wikimedia-wikimedia-star cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-edit-sticky-header" tabindex="-1" data-event-name="wikitext-edit-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-wikiText mw-ui-icon-wikimedia-wikimedia-wikiText cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-ve-edit-sticky-header" tabindex="-1" data-event-name="ve-edit-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-edit mw-ui-icon-wikimedia-wikimedia-edit cdx-button__icon"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-viewsource-sticky-header" tabindex="-1" data-event-name="ve-edit-protected-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-editLock mw-ui-icon-wikimedia-wikimedia-editLock cdx-button__icon"></span>
+
+<span></span>
+			</a>
+		</div>
+			<div class="vector-sticky-header-buttons">
+				<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--action-progressive" id="ca-addsection-sticky-header" tabindex="-1" data-event-name="addsection-sticky-header"><span class="vector-icon mw-ui-icon-speechBubbleAdd-progressive mw-ui-icon-wikimedia-speechBubbleAdd-progressive cdx-button__icon"></span>
+
+<span>Add topic</span>
+			</a>
+		</div>
+			<div class="vector-sticky-header-icon-end">
+				<div class="vector-user-links">
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="mw-portlet mw-portlet-dock-bottom emptyPortlet" id="p-dock-bottom">
+	<ul>
+		
+	</ul>
+</div>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgHostname":"mw-web.codfw.main-6b4d75d44b-wgmzk","wgBackendResponseTime":93,"wgDiscussionToolsPageThreads":[{"headingLevel":1,"name":"h-","type":"heading","level":0,"id":"h-Part_1:_All_SRE_Teams","replies":[{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-All_Hardware-Part_1:_All_SRE_Teams","replies":[{"headingLevel":3,"name":"h-","type":"heading","level":0,"id":"h-Hardware_Failure_Log_Gathering-All_Hardware","replies":[{"headingLevel":4,"name":"h-","type":"heading","level":0,"id":"h-Any_System_with_OS_running-Hardware_Failure_Log_Gathering","replies":[]},{"headingLevel":4,"name":"h-","type":"heading","level":0,"id":"h-Dell_Systems-Hardware_Failure_Log_Gathering","replies":[]},{"headingLevel":4,"name":"h-","type":"heading","level":0,"id":"h-HP_Systems-Hardware_Failure_Log_Gathering","replies":[]}]}]},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-iLom_Command_Failures-Part_1:_All_SRE_Teams","replies":[]},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Power_Supply_Failures-Part_1:_All_SRE_Teams","replies":[]},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-HDD_\u0026_SSD_Failures-Part_1:_All_SRE_Teams","replies":[{"headingLevel":3,"name":"h-","type":"heading","level":0,"id":"h-Determining_type_of_disk_raid-HDD_\u0026_SSD_Failures","replies":[]},{"headingLevel":3,"name":"h-","type":"heading","level":0,"id":"h-Software_Raid_Information_Gathering-HDD_\u0026_SSD_Failures","replies":[]},{"headingLevel":3,"name":"h-","type":"heading","level":0,"id":"h-Hardware_Raid_Information_Gathering-HDD_\u0026_SSD_Failures","replies":[{"headingLevel":4,"name":"h-","type":"heading","level":0,"id":"h-Dell_Hardware_Raid_Information_Gathering-Hardware_Raid_Information_Gathering","replies":[]},{"headingLevel":4,"name":"h-","type":"heading","level":0,"id":"h-HP_Hardware_Raid_Information_Gathering-Hardware_Raid_Information_Gathering","replies":[]}]}]},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-All_Other_Failures-Part_1:_All_SRE_Teams","replies":[{"headingLevel":3,"name":"h-","type":"heading","level":0,"id":"h-Hardware_Failure_Log_Gathering_2-All_Other_Failures","replies":[{"headingLevel":4,"name":"h-","type":"heading","level":0,"id":"h-Dell_Systems_2-Hardware_Failure_Log_Gathering_2","replies":[]},{"headingLevel":4,"name":"h-","type":"heading","level":0,"id":"h-HP_Systems_2-Hardware_Failure_Log_Gathering_2","replies":[]}]}]},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Gathering_Support_Logs_for_Warranty_Replacement-Part_1:_All_SRE_Teams","replies":[{"headingLevel":3,"name":"h-","type":"heading","level":0,"id":"h-Dell_Support_Assist_Report-Gathering_Support_Logs_for_Warranty_Replacement","replies":[]},{"headingLevel":3,"name":"h-","type":"heading","level":0,"id":"h-HP-Gathering_Support_Logs_for_Warranty_Replacement","replies":[]}]}]},{"headingLevel":1,"name":"h-","type":"heading","level":0,"id":"h-Part_2:_DC_Operations_Team_Steps","replies":[{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-iLom_Command_Failures_2-Part_2:_DC_Operations_Team_Steps","replies":[]},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Power_Supply_Failures_2-Part_2:_DC_Operations_Team_Steps","replies":[]},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-HDD_\u0026_SSD_Failures_2-Part_2:_DC_Operations_Team_Steps","replies":[]},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-All_Other_Failures_2-Part_2:_DC_Operations_Team_Steps","replies":[{"headingLevel":3,"name":"h-","type":"heading","level":0,"id":"h-Memory_Failures-All_Other_Failures_2","replies":[]}]},{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Warranty_Support_w/_Vendor-Part_2:_DC_Operations_Team_Steps","replies":[{"headingLevel":3,"name":"h-","type":"heading","level":0,"id":"h-Dell-Warranty_Support_w/_Vendor","replies":[]},{"headingLevel":3,"name":"h-","type":"heading","level":0,"id":"h-HP_2-Warranty_Support_w/_Vendor","replies":[]}]}]},{"headingLevel":1,"name":"h-","type":"heading","level":0,"id":"h-Part_3:_All_SRE_Teams","replies":[{"headingLevel":2,"name":"h-","type":"heading","level":0,"id":"h-Getting_your_server_back-Part_3:_All_SRE_Teams","replies":[]}]}],"wgPageParseReport":{"limitreport":{"cputime":"0.189","walltime":"0.214","ppvisitednodes":{"value":462,"limit":1000000},"revisionsize":{"value":21076,"limit":2097152},"postexpandincludesize":{"value":13633,"limit":2097152},"templateargumentsize":{"value":3876,"limit":2097152},"expansiondepth":{"value":8,"limit":100},"expensivefunctioncount":{"value":0,"limit":500},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":7149,"limit":5000000},"timingprofile":["100.00%  120.848      1 -total","  5.21%    6.291      1 Template:Navigation_Wikimedia_infrastructure","  4.68%    5.657      1 Template:SRE/Dc-operations/Header","  3.49%    4.223      1 Template:Navigation_sidebar","  3.27%    3.953      1 Template:See_also","  2.40%    2.904      1 Template:Note","  1.37%    1.656      1 Template:See","  1.06%    1.276      1 Template:Irc"]},"cachereport":{"origin":"mw-web.eqiad.main-5b6b5d4c67-hzc9f","timestamp":"20261221235114","ttl":2592000,"transientcontent":false},"discussiontools":{"limitreport-timeusage":"0.018"}}});});</script>
+</body>
+</html>

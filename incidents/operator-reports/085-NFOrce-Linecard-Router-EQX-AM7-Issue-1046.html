@@ -1,0 +1,150 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+		<title>NFOrce Entertainment B.V. - Network Operation Center</title>
+		<meta name="author" content="Jurgen Meijer" />
+		<meta name="description" content="NFOrce Entertainment B.V. Network Operations center" />
+		<meta name="keywords" content="noc, network, network operation center, nforce, notifications" />
+		<meta name="robots" content="index/follow" />
+		<meta http-equiv="content-type" content="application/xhtml+xml; charset=UTF-8" />
+		<link href="/css/index.css" type="text/css" rel="stylesheet" />
+		<link href="/css/common.css" type="text/css" rel="stylesheet" />
+
+		<script type="text/javascript" src="/javascript/jquery.js"></script>
+		<script type="text/javascript" src="/javascript/jquery.ihavecookies.js"></script>
+		<script type="text/javascript" src="https://www.google.com/recaptcha/api.js" defer></script>
+		<script type="text/javascript" src="/javascript/app.js?version=1.0"></script>
+
+		
+<script type="text/javascript" charset="UTF-8">
+/* <![CDATA[ */
+try { if (undefined == xajax.config) xajax.config = {}; } catch (e) { xajax = {}; xajax.config = {}; };
+xajax.config.requestURI = "https\u003a\u002f\u002fnoc\u002enforce\u002ecom\u002fnotifications\u002fitem\u002f1046\u003fpage\u003dnotifications\u0026module\u003ditem\u0026id\u003d1046";
+xajax.config.statusMessages = false;
+xajax.config.waitCursor = true;
+xajax.config.version = "xajax 0.5";
+xajax.config.legacy = false;
+xajax.config.defaultMode = "asynchronous";
+xajax.config.defaultMethod = "POST";
+/* ]]> */
+</script>
+<script type="text/javascript" src="/includes/classes/xajax/xajax_js/xajax_core.js" charset="UTF-8"></script>
+<script type="text/javascript" charset="UTF-8">
+/* <![CDATA[ */
+window.setTimeout(
+ function() {
+  var scriptExists = false;
+  try { if (xajax.isLoaded) scriptExists = true; }
+  catch (e) {}
+  if (!scriptExists) {
+   alert("Error: the xajax Javascript component could not be included. Perhaps the URL is incorrect?\nURL: /includes/classes/xajax/xajax_js/xajax_core.js");
+  }
+ }, 2000);
+/* ]]> */
+</script>
+
+<script type='text/javascript' charset='UTF-8'>
+/* <![CDATA[ */
+xajax_signup = function() { return xajax.request( { xjxfun: 'signup' }, { parameters: arguments } ); };
+/* ]]> */
+</script>
+
+		
+		
+		<script type="text/javascript">
+			setTimeout(function(){location.reload()}, 3600000);
+		</script>
+		
+	</head>
+	<body>
+		<div class="header">
+			<div class="headercontentholder">
+				<div class="sitesnav"><a href="https://www.nforce.com">Shop</a> <a href="https://ssc.nforce.com">ssc</a> <span class="siteactive"><a href="/">noc</a></span></div>
+				<div class="menu">
+					<ul>
+						<li><a href="/index.php" >Home</a></li>
+						<li><a href="/notifications/" class="active">Notifications</a></li>
+						<li><a href="http://mirror.nforce.com/pub/speedtests/">Speedtest</a></li>
+						<li><a href="/info" >Info</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div class="contentholder">
+			<div class="content">
+			<div class="submenu"><ul class="menu">
+	<li ><a href="/notifications/" >All Notifications</a></li>
+	<li ><a href="/notifications/informational" >Informational</a></li>
+	<li ><a href="/notifications/status" >Status</a></li>
+	<li ><a href="/notifications/maintenance">Maintenance</a></li>
+	<li ><a href="/notifications/adjustments">Adjustments</a></li>
+	
+</ul>
+</div>
+						<h2 style="float: left;">Linecard Router EQX-AM7 Issue (Status)</h2>
+		<h2 style="float: right;"><a href="javascript: window.history.back();">&laquo; Back</a></h2>
+		<div class="spacer"></div>		
+		<div >
+<div class="message">
+<div class="spacer"></div>
+	<div class="timeframe">
+		<h3>[#1046] Linecard Router EQX-AM7 Issue (Status) </h3>
+		<b>Posted: </b> 2025-10-22 05:35 <br /><br />
+		<b>Start:</b> 2025-10-22 05:06:00<br />
+		<b>End	:</b> 2026-02-19 13:10:00<br /><br />
+		
+		<b>Affects:</b> AMS-IX peering with AM7<br /><br />
+	</div>
+We've observed at 05:06, NL time, that a linecard responsible for AMS-IX connectivity on our EQX-AM7 router went down. After checking that the linecard indeed was unresponsive, we powercycled it. We saw the ports come back up at 05:25 and BGP sessions over AMS-IX were restored. This proved not to remain stable and we are looking at replacing the linecard.<br />
+<br />
+The AMS-IX sessions with our other router are not affected by this.<br />
+<br />
+Update 2025-10-23, 7:26 We have replaced the linecard and are monitoring the situation. AMS-IX port is not coming up despite showing good lightlevels. We will follow-up with AMS-IX to resolve this.<br />
+<br />
+Update 2026-02-19, 13:10 Optic has been replaced and we saw the link coming back up. BGP is re-established.
+<div class="spacer"></div>
+</div>
+</div>
+
+<div class="spacer"></div>
+		
+		</div>
+		<div class="footer">
+			<div class="footercontent">
+				<div class="contact left">				
+					<img src="/images/logo_grey.png" alt="NFOrce Entertainment B.V. Logo" height="61" width="192" />
+					<p>Phone +31 20 6919299<br />
+					<a href="mailto:noc@nforce.com">noc@nforce.com</a>
+					</p>
+				</div>
+				<div class="services left">
+				<ul class="services left">
+					<li><strong>Network</strong></li>
+					<li><a href="/notifications/informational">Informational</a></li>
+					<li><a href="/notifications/status">Network status</a></li>
+					<li><a href="/notifications/maintenance">Maintenance</a></li>
+				</ul>
+				<ul class="services left">
+					<li><strong>Service</strong></li>
+					<li><a href="https://lg.nforce.com">Looking Glass</a></li>
+					<li><a href="http://mirror.nforce.com/pub/speedtests/">Speedtests</a></li>
+					<li><a href="http://smokeping.dbn.nforce.com/traces.php">Traceroutes</a></li>
+				</ul>
+				<ul class="services left">
+					<li><strong>Company</strong></li>
+					<li><a href="https://www.nforce.com/about">About us</a></li>
+					<li><a href="https://www.nforce.com/contact">Contact</li>
+					<li><a href="/info/network">Infrastructure</a></li>
+				</ul>
+				<div class="spacer"></div>
+				</div>
+
+				<div class="spacer">&nbsp;</div>
+				<div class="left">NFOrce Entertainment B.V. &copy; 2026 | current time: 00:34 CET | By ordering and/or using the services and products provided by NE, you agree and will comply with all applicable agreements, policies and guidelines - published at: <a href="https://www.nforce.com/legal">https://www.nforce.com/legal</a></div>
+				<div class="spacer">&nbsp;</div>
+				<div class="spacer">&nbsp;</div>
+				<div class="right"></div>
+			</div>
+		</div>
+	</body>
+</html>

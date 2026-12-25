@@ -1,0 +1,398 @@
+
+
+
+ <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="[Post-mortem] **Management Summary**
+
+On 2019-07-01 between 10:15 and 10:23 CEST, requests to our object storage had been answered with an HTTP error code 503. At the same time, I/O operations to bulk volumes were partially blocked as well. After 10:23 CEST, access to our bulk and object storage was fully restored.
+
+**Detailed Report**
+
+On 2019-07-01 at 09:07 CEST, we began working on the scheduled maintenance of our bulk and object storage nodes as previously announced in [https://cloudscale-status.net/incident/48](https://cloudscale-status.net/incident/48).
+
+At 10:16 CEST, our monitoring system reported an issue with our object storage.
+
+An immediate analysis showed that the Ceph cluster had blocked access to some PGs (placement groups) belonging to the bulk and object storage pools because Ceph&#39;s hard limit of the PG per OSD (object storage device) ratio had been exceeded. This had triggered a bug as outlined in [https://tracker.ceph.com/issues/23117](https://tracker.ceph.com/issues/23117).
+
+At 10:23 CEST, we decided to stop all OSDs on the recently upgraded storage node, allowing Ceph to recover and permit full access again, effectively resolving this issue for our users.
+
+After thorough analysis, we decided to increase the PG per OSD ratio and then restarted all OSDs on the upgraded node. After the increase, all OSDs were starting to backfill as expected.
+
+We will keep this increased PG per OSD ratio for the remainder of the scheduled maintenance while upgrading the rest of the storage nodes.
+
+Please accept our apologies for the inconvenience this service disruption may have caused you and your customers.">
+
+
+
+
+
+      <link rel="canonical" href="https://www.cloudscale-status.net/incidents/71488">
+
+    <link rel="shortcut icon" href="https://statushq-eu-container.s3.eu-west-par.io.cloud.ovh.net/uploads/status_pages/favicon/original/4101-cloudscale_circle_rgb_color_with_padding.png">
+
+    <title>
+Minor incident: Bulk and Object Storage Unavailable | cloudscale.ch AG Status
+    </title>
+    <link rel="stylesheet" href="https://statuspal.eu/css/status_page-1583e45756ce5c853e3c7e40df17ef37.css?vsn=d">
+<style>
+    /* basic styles */
+  a {
+    color: #21AB94;
+  }
+  .service-status .service-status--toggle-children {
+    color: #21AB94;
+    border-color: #21AB94;
+  }
+  header {
+    background: linear-gradient(to right, #F5F5F5, #F5F5F5);
+  }
+  .theme-big-logo header {
+    background: none;
+  }
+  /* {{bg_image_preview}} */
+
+  .theme-big-logo .header-container {
+    background: linear-gradient(to right, #F5F5F5, #F5F5F5);
+  }
+  header a {
+    color: #3B3B3B;
+  }
+  h1.incident-title, .incidents-table a {
+    display: inline;
+    color: #3B3B3B;
+  }
+
+  /* system status colors */
+
+  .system-status.type-none { background: #21AB94; }
+  .system-status.type-scheduled { background: #0057B0; }
+  .system-status.type-minor { background: #FCA37C; }
+  .system-status.type-major { background: #BA445F; }
+
+  /* service status colors */
+
+  .status-type-major > .service-status--info .service-status--status,
+  .status-type-major > .service-status--info .service-status--icon {
+    color: #BA445F;
+  }
+  .status-type-minor > .service-status--info .service-status--status,
+  .status-type-minor > .service-status--info .service-status--icon {
+    color: #FCA37C;
+  }
+  .status-type-scheduled > .service-status--info .service-status--status,
+  .status-type-scheduled > .service-status--info .service-status--icon {
+    color: #0057B0;
+  }
+  .status-type-none > .service-status--info .service-status--status,
+  .status-type-none > .service-status--info .service-status--icon {
+    color: #21AB94;
+  }
+
+  /* left border colors */
+
+  .service-status.status-type-major { border-left-color: #BA445F; }
+  .service-status.status-type-minor { border-left-color: #FCA37C; }
+  .service-status.status-type-scheduled { border-left-color: #0057B0; }
+  .service-status.status-type-none { border-left-color: #21AB94; }
+
+  /* status page's incident per status colors */
+
+  .status-type-major .status-column { background: #BA445F; }
+  .status-type-minor .status-column { background: #FCA37C; }
+  .status-type-scheduled .status-column { background: #0057B0; }
+  .status-type-none .status-column { background: #21AB94; }
+
+  /* incident time elapsed colors */
+
+  .incident--type-name-tag.status-type-major {
+    border-color: #BA445F;
+    color: #BA445F
+  }
+  .incident--type-name-tag.status-type-minor {
+    border-color: #FCA37C;
+    color: #FCA37C
+  }
+  .incident--type-name-tag.status-type-scheduled {
+    border-color: #0057B0;
+    color: #0057B0
+  }
+  .incident--type-name-tag.status-type-none {
+    border-color: #21AB94;
+    color: #21AB94
+  }
+  .tabs a.active {
+    background: #21AB94;
+    color:  white;
+  }
+</style>
+<style>
+    main a:hover {
+        color: #1a8976;
+    }
+    .services-status > .service-status > .service-status--info > .service-status--name {
+        font-size: 1.2em;
+        line-height: 1.5em;
+    }
+    .services-status > .service-status.active > .service-status--info > .service-status--status {
+        display: none;
+    }
+    .service-status .service-status--info {
+        line-height: 1.4em;
+    }
+    .service-child > .service-status--info > .service-status--name {
+        font-weight: 400;
+    }
+    .service-child > .service-status--description {
+        font-size: 0.8em;
+        font-weight: 500;
+        color: #888
+    }
+    .incidents-table a {
+        color: #21ab94;
+    }
+    .modal button {
+        background: #21ab94;
+    }
+    .modal button:hover {
+        background: #1a8976;
+    }
+    /* Mattermost can also be used for Rocket.Chat */
+    a[data-target="mattermost-tab"]::after {
+        content: " / Rocket.Chat";
+    }
+    footer {
+        background-color: #333;
+    }
+    footer a, footer a.powered-by {
+        color: #aaa
+    }
+</style>
+
+    <script>
+      window.dateFormatEnforceEverywhere = false;
+    </script>
+  </head>
+
+  <body class="status-page status-page__incident theme-default">
+<!-- container -->
+<div class="container-fluid">
+<div class="header-container header">
+  <!-- .header for backwards compatibility only -->
+
+    <header class="nav">
+      <div class="container">
+        <div class="brand-name-container">
+<a class="brand-name" href="https://www.cloudscale-status.net">
+
+<img src="https://statushq-eu-container.s3.eu-west-par.io.cloud.ovh.net/uploads/status_pages/logo/original/4101-cloudscale_circle_rgb_color.png">
+
+            <!-- {{logo_preview}} -->
+Status
+</a>
+        </div>
+
+          <div class="menu-items">
+
+  <a href="#subscribe" class="subscribe">
+Subscribe
+    <span class="hidden-sm">to updates</span>
+  </a>
+
+          </div>
+
+      </div>
+    </header>
+
+
+
+</div>
+
+<div class="container">
+
+
+
+</div>
+  <main role="main ">
+    <div class="container">
+<div class="container incident--full-page">
+  <h1 class="incident-title">
+Bulk and Object Storage Unavailable
+
+  </h1>
+
+  <div class="incident--header">
+    <div class="incident--services">
+      <span class="incident--type-name-tag status-type-minor">
+Minor incident
+      </span>
+
+        <span class="incident--service">Region RMA (Rümlang, ZH, Switzerland)</span>
+
+        <span class="incident--service">Linux Cloud Servers (RMA1)</span>
+
+        <span class="incident--service">Object Storage Service (RMA)</span>
+
+    </div>
+
+    <span class="incident--time-elapsed float-right">
+      <span data-js-date="2019-07-01T08:15:00" data-js-date-format="YYYY-MM-DD" data-js-time-format="24-hour">
+2019-07-01 10:15 CEST
+      </span>
+      · 8 minutes
+    </span>
+  </div>
+
+  <hr>
+
+  <div class="d-lg-flex align-items-center justify-content-between mb-1">
+    <h3 class="text-muted m-0">Updates</h3>
+    <div class="timezone-notice"></div>
+  </div>
+
+  <div class="activities">
+
+      <div class="activity">
+<a class="activity--type" href="#activity-id-83316" id="activity-id-83316">
+          <span>Post-mortem</span>
+<svg width="1.2em" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
+</svg>
+
+</a>
+        <div class="activity--description markdown">
+<p>
+<strong>Management Summary</strong></p>
+<p>
+On 2019-07-01 between 10:15 and 10:23 CEST, requests to our object storage had been answered with an HTTP error code 503. At the same time, I/O operations to bulk volumes were partially blocked as well. After 10:23 CEST, access to our bulk and object storage was fully restored.</p>
+<p>
+<strong>Detailed Report</strong></p>
+<p>
+On 2019-07-01 at 09:07 CEST, we began working on the scheduled maintenance of our bulk and object storage nodes as previously announced in <a target="_blank" href="https://cloudscale-status.net/incident/48">https://cloudscale-status.net/incident/48</a>.</p>
+<p>
+At 10:16 CEST, our monitoring system reported an issue with our object storage.</p>
+<p>
+An immediate analysis showed that the Ceph cluster had blocked access to some PGs (placement groups) belonging to the bulk and object storage pools because Ceph’s hard limit of the PG per OSD (object storage device) ratio had been exceeded. This had triggered a bug as outlined in <a target="_blank" href="https://tracker.ceph.com/issues/23117">https://tracker.ceph.com/issues/23117</a>.</p>
+<p>
+At 10:23 CEST, we decided to stop all OSDs on the recently upgraded storage node, allowing Ceph to recover and permit full access again, effectively resolving this issue for our users.</p>
+<p>
+After thorough analysis, we decided to increase the PG per OSD ratio and then restarted all OSDs on the upgraded node. After the increase, all OSDs were starting to backfill as expected.</p>
+<p>
+We will keep this increased PG per OSD ratio for the remainder of the scheduled maintenance while upgrading the rest of the storage nodes.</p>
+<p>
+Please accept our apologies for the inconvenience this service disruption may have caused you and your customers.</p>
+
+        </div>
+        <span class="activity--date" data-js-date="2019-07-02T14:26:00" data-js-time-format="24-hour">
+July  2, 2019 · 16:26 CEST
+        </span>
+      </div>
+
+      <div class="activity">
+<a class="activity--type" href="#activity-id-83161" id="activity-id-83161">
+          <span>Resolved</span>
+<svg width="1.2em" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
+</svg>
+
+</a>
+        <div class="activity--description markdown">
+<p>
+The root cause has been identified and a workaround is in place. Recovery is in progress. We will follow up with a detailed root cause analysis.</p>
+
+        </div>
+        <span class="activity--date" data-js-date="2019-07-01T09:40:00" data-js-time-format="24-hour">
+July  1, 2019 · 11:40 CEST
+        </span>
+      </div>
+
+      <div class="activity">
+<a class="activity--type" href="#activity-id-83159" id="activity-id-83159">
+          <span>Issue</span>
+<svg width="1.2em" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
+</svg>
+
+</a>
+        <div class="activity--description markdown">
+<p>
+The bulk and object storage are operational again, however in degraded redundancy state. We will keep investigating the root cause of this outage.</p>
+
+        </div>
+        <span class="activity--date" data-js-date="2019-07-01T08:27:00" data-js-time-format="24-hour">
+July  1, 2019 · 10:27 CEST
+        </span>
+      </div>
+
+      <div class="activity">
+<a class="activity--type" href="#activity-id-83157" id="activity-id-83157">
+          <span>Issue</span>
+<svg width="1.2em" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
+</svg>
+
+</a>
+        <div class="activity--description markdown">
+<p>
+We were notified by our monitoring system that the bulk and object storage are currently not available. We are investigating the issue.</p>
+
+        </div>
+        <span class="activity--date" data-js-date="2019-07-01T08:18:00" data-js-time-format="24-hour">
+July  1, 2019 · 10:18 CEST
+        </span>
+      </div>
+
+  </div>
+
+  <br>
+<a class="back-button" href="https://www.cloudscale-status.net">← Back</a>
+</div>
+
+<script>
+  window.incidentId = 71488
+  window.locale = 'en';
+  window.localization = {
+    ...(window.localization ? window.localization : {}),
+    timezone_notice: "Times are shown in <strong>{{timezone}}</strong> timezone",
+  };
+</script>
+    </div>
+  </main>
+</div>
+<!-- /container -->
+
+
+
+  <footer class="footer">
+    <div class="container">
+
+<a href="//www.cloudscale.ch">cloudscale.ch AG</a>
+
+
+<a href="//twitter.com/cloudscale_ch" target="_blank">Twitter</a>
+
+
+<a href="mailto:support@cloudscale.ch">Support</a>
+
+
+
+    </div>
+  </footer>
+
+<div class="modal subscribe-modal" id="subscribe-modal"></div>
+<div class="modal-backdrop"></div>
+
+<script>
+  window.statusPageRoot = 'https://www.cloudscale-status.net';
+</script>
+<script src="https://statuspal.eu/js/status_page-6761977466fb261bd510efbd8ddd319f.js?vsn=d">
+</script>
+<script async defer src="https://hcaptcha.com/1/api.js"></script>
+
+
+  </body>
+</html>

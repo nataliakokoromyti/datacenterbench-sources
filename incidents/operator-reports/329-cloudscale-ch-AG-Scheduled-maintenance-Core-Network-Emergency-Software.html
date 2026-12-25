@@ -1,0 +1,414 @@
+
+
+
+ <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="[Post-mortem] **Post Mortem**  
+During the scheduled emergency maintenance of our core routers on Monday, 2023-09-18, an unfortunate combination of issues led to an outage of IPv6 traffic in our LPG1 zone between 20:39 and 20:56 CEST, followed by a complete loss of Internet connectivity for about 160 seconds between 21:00 and 21:03 CEST at the same location. While the scheduled maintenance work also included the routers in our RMA1 zone, we stopped and reverted our changes before services in RMA1 were impacted.
+
+**Timeline**  
+At 20:00 CEST, we started the maintenance work as announced, and upgraded the first core router at our LPG1 zone. Once this router had been upgraded and was ready to take over customer traffic, we shifted traffic away from the second router to the first one in our LPG1 zone. Up to this point, everything worked as intended, and the newly upgraded router handled the traffic as expected.
+
+At 20:39 CEST, we rebooted the second, now-idle router at our LPG1 zone for upgrading. Upon the reboot, we immediately started to see IPv6 issues. This unexpected effect seemed to be triggered by the reboot of the second router, and we therefore suspected a bug in the overall setup.
+
+Since we had not seen this behavior when testing the upgrade in our lab, we decided to cancel the upgrade and revert everything to the previous, working state. Therefore, we did not proceed with installing the new software version on the second router, but booted it up on the existing, old version again. Once back up, the second router did not fully load its configuration, which is a reproducible malfunction of the old software version and required additional manual intervention, further delaying the recovery.
+
+By 20:56 CEST, IPv6 connectivity in our LPG1 zone was restored.
+
+At 21:00 CEST, we decided to reload the configuration on the second, now-active router once again to be sure that all relevant parts were active. By mistake, the service was restarted instead of reloaded, which caused a full outage of Internet traffic for about 160 seconds in our LPG1 zone.
+
+By 21:03 CEST, traffic at our LPG1 zone was stable again and remained so thereafter.
+
+Once sure that no further issues were open, we started reverting the first, already upgraded router to its old software version. The rollback to the previous overall state was completed shortly before midnight (CEST), with no further impact for our customers.
+
+&lt;br /&gt;
+We sincerely apologize for the inconvenience these issues have caused you and your customers.
+
+We are further investigating the root cause which had led to the unexpected behavior when rebooting the second router. Once we are confident that this issue is understood and mitigated, we will announce a new maintenance window for installing the required upgrade to our core routers.">
+
+
+
+
+
+      <link rel="canonical" href="https://www.cloudscale-status.net/incidents/80191">
+
+    <link rel="shortcut icon" href="https://statushq-eu-container.s3.eu-west-par.io.cloud.ovh.net/uploads/status_pages/favicon/original/4101-cloudscale_circle_rgb_color_with_padding.png">
+
+    <title>
+Scheduled maintenance: Core Network: Emergency Software Upgrade | cloudscale.ch AG Status
+    </title>
+    <link rel="stylesheet" href="https://statuspal.eu/css/status_page-1583e45756ce5c853e3c7e40df17ef37.css?vsn=d">
+<style>
+    /* basic styles */
+  a {
+    color: #21AB94;
+  }
+  .service-status .service-status--toggle-children {
+    color: #21AB94;
+    border-color: #21AB94;
+  }
+  header {
+    background: linear-gradient(to right, #F5F5F5, #F5F5F5);
+  }
+  .theme-big-logo header {
+    background: none;
+  }
+  /* {{bg_image_preview}} */
+
+  .theme-big-logo .header-container {
+    background: linear-gradient(to right, #F5F5F5, #F5F5F5);
+  }
+  header a {
+    color: #3B3B3B;
+  }
+  h1.incident-title, .incidents-table a {
+    display: inline;
+    color: #3B3B3B;
+  }
+
+  /* system status colors */
+
+  .system-status.type-none { background: #21AB94; }
+  .system-status.type-scheduled { background: #0057B0; }
+  .system-status.type-minor { background: #FCA37C; }
+  .system-status.type-major { background: #BA445F; }
+
+  /* service status colors */
+
+  .status-type-major > .service-status--info .service-status--status,
+  .status-type-major > .service-status--info .service-status--icon {
+    color: #BA445F;
+  }
+  .status-type-minor > .service-status--info .service-status--status,
+  .status-type-minor > .service-status--info .service-status--icon {
+    color: #FCA37C;
+  }
+  .status-type-scheduled > .service-status--info .service-status--status,
+  .status-type-scheduled > .service-status--info .service-status--icon {
+    color: #0057B0;
+  }
+  .status-type-none > .service-status--info .service-status--status,
+  .status-type-none > .service-status--info .service-status--icon {
+    color: #21AB94;
+  }
+
+  /* left border colors */
+
+  .service-status.status-type-major { border-left-color: #BA445F; }
+  .service-status.status-type-minor { border-left-color: #FCA37C; }
+  .service-status.status-type-scheduled { border-left-color: #0057B0; }
+  .service-status.status-type-none { border-left-color: #21AB94; }
+
+  /* status page's incident per status colors */
+
+  .status-type-major .status-column { background: #BA445F; }
+  .status-type-minor .status-column { background: #FCA37C; }
+  .status-type-scheduled .status-column { background: #0057B0; }
+  .status-type-none .status-column { background: #21AB94; }
+
+  /* incident time elapsed colors */
+
+  .incident--type-name-tag.status-type-major {
+    border-color: #BA445F;
+    color: #BA445F
+  }
+  .incident--type-name-tag.status-type-minor {
+    border-color: #FCA37C;
+    color: #FCA37C
+  }
+  .incident--type-name-tag.status-type-scheduled {
+    border-color: #0057B0;
+    color: #0057B0
+  }
+  .incident--type-name-tag.status-type-none {
+    border-color: #21AB94;
+    color: #21AB94
+  }
+  .tabs a.active {
+    background: #21AB94;
+    color:  white;
+  }
+</style>
+<style>
+    main a:hover {
+        color: #1a8976;
+    }
+    .services-status > .service-status > .service-status--info > .service-status--name {
+        font-size: 1.2em;
+        line-height: 1.5em;
+    }
+    .services-status > .service-status.active > .service-status--info > .service-status--status {
+        display: none;
+    }
+    .service-status .service-status--info {
+        line-height: 1.4em;
+    }
+    .service-child > .service-status--info > .service-status--name {
+        font-weight: 400;
+    }
+    .service-child > .service-status--description {
+        font-size: 0.8em;
+        font-weight: 500;
+        color: #888
+    }
+    .incidents-table a {
+        color: #21ab94;
+    }
+    .modal button {
+        background: #21ab94;
+    }
+    .modal button:hover {
+        background: #1a8976;
+    }
+    /* Mattermost can also be used for Rocket.Chat */
+    a[data-target="mattermost-tab"]::after {
+        content: " / Rocket.Chat";
+    }
+    footer {
+        background-color: #333;
+    }
+    footer a, footer a.powered-by {
+        color: #aaa
+    }
+</style>
+
+    <script>
+      window.dateFormatEnforceEverywhere = false;
+    </script>
+  </head>
+
+  <body class="status-page status-page__incident theme-default">
+<!-- container -->
+<div class="container-fluid">
+<div class="header-container header">
+  <!-- .header for backwards compatibility only -->
+
+    <header class="nav">
+      <div class="container">
+        <div class="brand-name-container">
+<a class="brand-name" href="https://www.cloudscale-status.net">
+
+<img src="https://statushq-eu-container.s3.eu-west-par.io.cloud.ovh.net/uploads/status_pages/logo/original/4101-cloudscale_circle_rgb_color.png">
+
+            <!-- {{logo_preview}} -->
+Status
+</a>
+        </div>
+
+          <div class="menu-items">
+
+  <a href="#subscribe" class="subscribe">
+Subscribe
+    <span class="hidden-sm">to updates</span>
+  </a>
+
+          </div>
+
+      </div>
+    </header>
+
+
+
+</div>
+
+<div class="container">
+
+
+
+</div>
+  <main role="main ">
+    <div class="container">
+<div class="container incident--full-page">
+  <h1 class="incident-title">
+Core Network: Emergency Software Upgrade
+
+from
+      <span data-js-date="2023-09-18T18:00:00" data-js-date-format="YYYY-MM-DD" data-js-time-format="24-hour">
+2023-09-18 20:00 CEST
+      </span>
+
+to
+        <span data-js-date="2023-09-18T21:11:10" data-js-date-format="YYYY-MM-DD" data-js-time-format="24-hour">
+2023-09-18 23:11 CEST
+        </span>
+
+
+  </h1>
+
+  <div class="incident--header">
+    <div class="incident--services">
+      <span class="incident--type-name-tag status-type-scheduled">
+Scheduled maintenance
+      </span>
+
+        <span class="incident--service">General</span>
+
+        <span class="incident--service">Core Network Infrastructure</span>
+
+        <span class="incident--service">Region LPG (Lupfig, AG, Switzerland)</span>
+
+        <span class="incident--service">Network Infrastructure (LPG)</span>
+
+        <span class="incident--service">Region RMA (Rümlang, ZH, Switzerland)</span>
+
+        <span class="incident--service">Network Infrastructure (RMA)</span>
+
+    </div>
+
+    <span class="incident--time-elapsed float-right">
+      <span data-js-date="2023-09-18T18:00:00" data-js-date-format="YYYY-MM-DD" data-js-time-format="24-hour">
+2023-09-18 20:00 CEST
+      </span>
+      · 3 hours, 11 minutes
+    </span>
+  </div>
+
+  <hr>
+
+  <div class="d-lg-flex align-items-center justify-content-between mb-1">
+    <h3 class="text-muted m-0">Updates</h3>
+    <div class="timezone-notice"></div>
+  </div>
+
+  <div class="activities">
+
+      <div class="activity">
+<a class="activity--type" href="#activity-id-103378" id="activity-id-103378">
+          <span>Post-mortem</span>
+<svg width="1.2em" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
+</svg>
+
+</a>
+        <div class="activity--description markdown">
+<p>
+<strong>Post Mortem</strong>  <br />
+During the scheduled emergency maintenance of our core routers on Monday, 2023-09-18, an unfortunate combination of issues led to an outage of IPv6 traffic in our LPG1 zone between 20:39 and 20:56 CEST, followed by a complete loss of Internet connectivity for about 160 seconds between 21:00 and 21:03 CEST at the same location. While the scheduled maintenance work also included the routers in our RMA1 zone, we stopped and reverted our changes before services in RMA1 were impacted.</p>
+<p>
+<strong>Timeline</strong>  <br />
+At 20:00 CEST, we started the maintenance work as announced, and upgraded the first core router at our LPG1 zone. Once this router had been upgraded and was ready to take over customer traffic, we shifted traffic away from the second router to the first one in our LPG1 zone. Up to this point, everything worked as intended, and the newly upgraded router handled the traffic as expected.</p>
+<p>
+At 20:39 CEST, we rebooted the second, now-idle router at our LPG1 zone for upgrading. Upon the reboot, we immediately started to see IPv6 issues. This unexpected effect seemed to be triggered by the reboot of the second router, and we therefore suspected a bug in the overall setup.</p>
+<p>
+Since we had not seen this behavior when testing the upgrade in our lab, we decided to cancel the upgrade and revert everything to the previous, working state. Therefore, we did not proceed with installing the new software version on the second router, but booted it up on the existing, old version again. Once back up, the second router did not fully load its configuration, which is a reproducible malfunction of the old software version and required additional manual intervention, further delaying the recovery.</p>
+<p>
+By 20:56 CEST, IPv6 connectivity in our LPG1 zone was restored.</p>
+<p>
+At 21:00 CEST, we decided to reload the configuration on the second, now-active router once again to be sure that all relevant parts were active. By mistake, the service was restarted instead of reloaded, which caused a full outage of Internet traffic for about 160 seconds in our LPG1 zone.</p>
+<p>
+By 21:03 CEST, traffic at our LPG1 zone was stable again and remained so thereafter.</p>
+<p>
+Once sure that no further issues were open, we started reverting the first, already upgraded router to its old software version. The rollback to the previous overall state was completed shortly before midnight (CEST), with no further impact for our customers.</p>
+<br />
+<p>
+We sincerely apologize for the inconvenience these issues have caused you and your customers.</p>
+<p>
+We are further investigating the root cause which had led to the unexpected behavior when rebooting the second router. Once we are confident that this issue is understood and mitigated, we will announce a new maintenance window for installing the required upgrade to our core routers.</p>
+
+        </div>
+        <span class="activity--date" data-js-date="2023-09-21T17:00:00" data-js-time-format="24-hour">
+September 21, 2023 · 19:00 CEST
+        </span>
+      </div>
+
+      <div class="activity">
+<a class="activity--type" href="#activity-id-103137" id="activity-id-103137">
+          <span>Resolved</span>
+<svg width="1.2em" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
+</svg>
+
+</a>
+        <div class="activity--description markdown">
+<p>
+We had to revert our change since we were facing unexpected (IPv6) issues with the new software release. As a next step, we will have to go back to the lab and try to reproduce the issues we have seen tonight. We will follow up with an incident report later this week.</p>
+<p>
+Please accept our apologies for the inconvenience this may have caused you and your customers.</p>
+
+        </div>
+        <span class="activity--date" data-js-date="2023-09-18T21:09:04" data-js-time-format="24-hour">
+September 18, 2023 · 23:09 CEST
+        </span>
+      </div>
+
+      <div class="activity">
+<a class="activity--type" href="#activity-id-102936" id="activity-id-102936">
+          <span>Scheduled</span>
+<svg width="1.2em" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
+</svg>
+
+</a>
+        <div class="activity--description markdown">
+<p>
+<strong>Emergency Maintenance</strong>  <br />
+From Monday, 2023-09-18, 20:00 CEST to Tuesday, 2023-09-19, 02:00 CEST, we will perform an emergency software upgrade of our core network to fix a critical vulnerability in both our RMA (Rümlang) and LPG (Lupfig) regions (in sequential order). During this maintenance work you may experience short periods of packet loss (up to 1-2 minutes) or higher RTTs for connections from and towards the Internet. Connections between virtual servers at cloudscale.ch will not be affected by this maintenance work.</p>
+<p>
+<strong>Date / Time</strong>  <br />
+From Monday, 2023-09-18, 20:00 CEST to Tuesday, 2023-09-19, 02:00 CEST</p>
+<p>
+<strong>Expected Impact</strong>  <br />
+Short periods of packet loss (up to 1-2 minutes) or higher RTTs for Internet-facing connections. Thanks to our redundant setup we do not expect any further impact on already running virtual servers.</p>
+<p>
+We apologize for any inconvenience this may cause and thank you for your understanding.</p>
+
+        </div>
+        <span class="activity--date" data-js-date="2023-09-15T16:00:00" data-js-time-format="24-hour">
+September 15, 2023 · 18:00 CEST
+        </span>
+      </div>
+
+  </div>
+
+  <br>
+<a class="back-button" href="https://www.cloudscale-status.net">← Back</a>
+</div>
+
+<script>
+  window.incidentId = 80191
+  window.locale = 'en';
+  window.localization = {
+    ...(window.localization ? window.localization : {}),
+    timezone_notice: "Times are shown in <strong>{{timezone}}</strong> timezone",
+  };
+</script>
+    </div>
+  </main>
+</div>
+<!-- /container -->
+
+
+
+  <footer class="footer">
+    <div class="container">
+
+<a href="//www.cloudscale.ch">cloudscale.ch AG</a>
+
+
+<a href="//twitter.com/cloudscale_ch" target="_blank">Twitter</a>
+
+
+<a href="mailto:support@cloudscale.ch">Support</a>
+
+
+
+    </div>
+  </footer>
+
+<div class="modal subscribe-modal" id="subscribe-modal"></div>
+<div class="modal-backdrop"></div>
+
+<script>
+  window.statusPageRoot = 'https://www.cloudscale-status.net';
+</script>
+<script src="https://statuspal.eu/js/status_page-6761977466fb261bd510efbd8ddd319f.js?vsn=d">
+</script>
+<script async defer src="https://hcaptcha.com/1/api.js"></script>
+
+
+  </body>
+</html>

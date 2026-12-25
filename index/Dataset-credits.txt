@@ -1,0 +1,38 @@
+Dataset credits
+
+Dataset for: Performance evaluation of two-phase direct-to-chip liquid cooling combined with air cooling for data centers
+Vahid Ebrahimpour Ahmadi, Henrik A. Barestrand, Jon Summers and Cagatay Yilmaz. © 2026 RISE Research Institutes of Sweden and the authors. Version 1.0.
+https://zenodo.org/records/23237930
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+datasets/006-files/
+
+Operational data from the Luleå demosite in WEDISTRICT
+RISE Research Institutes of Sweden. Version 1.0.
+https://zenodo.org/records/14163174
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+datasets/003-files/
+
+Reproducibility package for "GPU Faults Across Cloud Providers: Characterization and Operational Insights at Scale" (SC26 2026)
+Kenneth Sebastian, Devendra Ayalasomayajula, Annu Jolly, Rashi Motwani, Abby Kuang, Giorgio Di Guardia, Aman Miryala, Sivakumar Arayandi Thottakara, Ranjitha Prasanna and Satvir Kooner. Version v1. Aggregate tables and reproducibility materials.
+https://zenodo.org/records/22104097
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+datasets/002-files/
+
+Dataset for Field Validation of KPI-Informed Energy Efficiency Improvements in Two Small Data Centers
+Simon Pommerencke Melgaard, Thomas Juul, Jesper Ellerbæk Nielsen, Wojciech Szeliga, Ariel Oleksiak, Mustafa Kuzay and Ender Demirel. Version v2.
+https://zenodo.org/records/24831920
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+datasets/004-files/
+
+DataCenter-Traces-Datasets
+Alejandro Fernández-Montes and Damián Fernández Cerero. Version v2. Aggregated data.
+https://zenodo.org/records/14564935
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+datasets/001-files/
+
+InfiniteHBD-Trace
+StepFun. Chenchen Shou et al., InfiniteHBD, SIGCOMM 2025. https://arxiv.org/abs/2502.03885
+https://github.com/stepfun-ai/InfiniteHBD-Trace
+Apache 2.0 · https://www.apache.org/licenses/LICENSE-2.0
+datasets/005-files/
+

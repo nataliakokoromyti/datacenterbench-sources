@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0" />
+<meta name="description" content="Before you begin to remove a transceiver from a device, ensure that you have taken the necessary precautions for safe handling of lasers (see Laser and LED Safety Guidelines and Warnings)." /><meta name="topicid" content="xi455525" /><meta name="branchId" content="1" /><meta name="jdoc-content-type" content="dita-topic" /><script type="application/ld+json">{"@context": "http://schema.org","@type": "WebPage","name": "Maintaining Transceivers and Fiber-Optic Cables on QFX10000 | Juniper Networks","@id": "https://www.juniper.net/documentation/us/en/hardware/qfx10008/topics/topic-map/qfx10000-optics-cables-maintenance.html#WebPage","url": "https://www.juniper.net/documentation/us/en/hardware/qfx10008/topics/topic-map/qfx10000-optics-cables-maintenance.html"}</script><title>Maintaining Transceivers and Fiber-Optic Cables on QFX10000 | Juniper Networks</title><link rel="icon" type="image/x-icon" href="/documentation/webstatic/favicon.ico" />
+<link rel="dns-prefetch" href="//h50007.www5.hpe.com" />
+<link rel="preconnect" href="https://h50007.www5.hpe.com" crossorigin />
+<link rel="stylesheet" href="https://h50007.www5.hpe.com/hfws-static/6/min/css/hpe-hfws-fontface-core.css" />
+<link rel="stylesheet" href="https://h50007.www5.hpe.com/hfws-static/6/min/css/hpe-hfws-hf.css" />
+<link rel="dns-prefetch" href="//www.hpe.com" />
+<link rel="preconnect" href="https://www.hpe.com" crossorigin />
+<link rel="preload" href="https://www.hpe.com/content/dam/hpe/fonts/graphik/HPEGraphik-Light-Web.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="https://www.hpe.com/content/dam/hpe/fonts/graphik/HPEGraphik-Regular-Web.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="https://www.hpe.com/content/dam/hpe/fonts/graphik/HPEGraphik-Medium-Web.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="https://www.hpe.com/content/dam/hpe/fonts/graphik/HPEGraphik-Semibold-Web.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/documentation/webstatic/fonts/swmaterialicon.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="modulepreload" crossorigin="" href="/documentation/webstatic/js/vue-core-l-iWq9by.js"><link rel="modulepreload" crossorigin="" href="/documentation/webstatic/js/vendor-DFCoHmNf.js"><link rel="modulepreload" crossorigin="" href="/documentation/webstatic/js/common-BgHZhXy0.js"><link rel="stylesheet" crossorigin="" href="/documentation/webstatic/css/common-BBuXl_Gn.css"><link rel="stylesheet" crossorigin="" href="/documentation/webstatic/css/dita-DK1p9Cjs.css"><script>
+	function insertcanonical() {
+		var canonicalexists = !!document.querySelector("link[rel='canonical']");
+		if (!canonicalexists) {
+			var tag = document.createElement("link");
+			var pathname = location.pathname;
+			var pattern = /\/$/;
+			if(pattern.test(pathname)){
+				pathname = pathname.replace(pattern,"/index.html");
+			}
+			// check if last character is slash else add / to be consistent
+			var href = "https://networkingdocs.hpe.com" + pathname;
+			tag.setAttribute("rel", "canonical");
+			tag.setAttribute("href", href);
+			document.head.appendChild(tag);
+		}
+	}
+	insertcanonical();
+</script>
+<!-- START ANALYTICS SCRIPT -->
+<script
+  type="text/javascript"
+  async
+  defer
+  src="https://www.hpe.com/global/metrics/easy/basic_measurement.js"
+></script>
+<!-- END ANALYTICS SCRIPT -->
+<script type="text/javascript" src="../../__toc.js?v+20251211T195209" basepath="../../" id="tocscript"></script></head>
+<body id="qfx10000-optics-cables-maintaining" style="visibility:hidden;">
+<!-- Google Tag Manager removed--><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@id": "https://www.hpe.com/#organization",
+    "@type": "Organization",
+    "name": "Hewlett Packard Enterprise",
+    "url": "https://www.hpe.com/",
+    "sameAs": [
+      "https://www.linkedin.com/company/hewlett-packard-enterprise/",
+      "https://www.youtube.com/@HPE"
+    ]
+  }
+</script>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@id": "https://networkingdocs.hpe.com/documentation/#website",
+    "@type": "WebSite",
+    "url": "https://networkingdocs.hpe.com/documentation/",
+    "name": "HPE Networking Documentation",
+    "alternateName": "HPE Juniper Networking Documentation",
+    "publisher": {
+      "@id": "https://www.hpe.com/#organization"
+    }
+  }
+</script><div id="app"><sw-app inline-template=""><div><sw-header></sw-header><sw-change-widget></sw-change-widget><div class="main wrapper"><sw-leftnav> </sw-leftnav><sw-rightnav><div class="minitoc desktop-only"><h5>ON THIS PAGE</h5><ul v-scrollspy=""><li><p><a href="#removing-a-transceiver">Removing a Transceiver</a></p></li><li><p><a href="#installing-a-transceiver">Install a Transceiver</a></p></li><li><p><a href="#cable-fiber-optic-disconnecting">Disconnect a Fiber-Optic Cable</a></p></li><li><p><a href="#cable-fiber-optic-connecting">Connect a Fiber-Optic Cable</a></p></li><li><p><a href="#cables-fiber-optic-maintaining">How to Handle Fiber-Optic Cables</a></p></li></ul></div></sw-rightnav><div class="l-body"><div class="page-options clearfix"><sw-breadcrumb> </sw-breadcrumb></div><div class="topicBody"><div id="topic-content">
+
+
+<h1 class="title topictitle1" id="ariaid-title1">Maintaining Transceivers and Fiber-Optic Cables on QFX10000</h1>
+<sw-topic-details date="2025-12-08"></sw-topic-details><div class="body conbody tmbody"></div>
+<div class="topic task nested1" aria-labelledby="ariaid-title2" xml:lang="en-US" lang="en-US" id="removing-a-transceiver">
+
+
+<h2 class="title topictitle2" id="ariaid-title2">Removing a Transceiver</h2>
+<div class="body taskbody"><div class="section prereq p" id="d17179e45"><p class="p">Before you begin to remove a transceiver from
+a device, ensure that you have taken the necessary precautions for
+safe handling of lasers (see <a class="xref" href="../task/../../../jrr200/topics/concept/laser-led-warnings.html">Laser and
+LED Safety Guidelines and Warnings</a>).</p>
+<p class="p">Ensure that you have the following parts and tools available:</p>
+<ul class="ul"><li class="li"><p class="p">An antistatic bag or an antistatic mat</p>
+</li>
+<li class="li"><p class="p">Rubber safety caps to cover the transceiver and fiber-optic
+cable connector</p>
+</li>
+<li class="li"><p class="p">A dust cover to cover the port or a replacement transceiver</p>
+</li>
+</ul>
+</div>
+<div class="section context" id="d17179e64"><p class="p">The transceivers for Juniper Networks devices are hot-removable
+and hot-insertable field-replaceable units (FRUs). You can remove
+and replace them without powering off the device or disrupting device
+functions.</p>
+<sw-admonition name=""><div class="note"><span class="notetitle">Note:</span> <p class="p">After you remove a transceiver or when you change the
+media-type configuration, wait for 6 seconds for the interface
+to display the operational commands.</p>
+</div>
+</sw-admonition><p class="p"><a class="xref" href="#removing-a-transceiver__d43e94">Figure 1</a> shows how
+to remove a QSFP+ transceiver. The procedure is the same for all types
+of transceivers except the QSFP28 and CFP transceivers.</p>
+<p class="p">To remove a transceiver from a device:</p>
+</div>
+<ol class="ol steps"><li class="li step stepexpand"><span class="ph cmd">Place the antistatic bag or antistatic mat on a flat,
+stable surface.</span></li>
+<li class="li step stepexpand"><span class="ph cmd">Wrap and fasten one end of the ESD wrist strap around
+your bare wrist, and connect the other end of the strap to the ESD
+point on the switch.</span></li>
+<li class="li step stepexpand"><span class="ph cmd">Label the cable connected to the transceiver so that you
+can reconnect it correctly.</span><div class="itemgroup info"><sw-admonition name="laser-warning"><div class="note"><span class="notetitle">Laser Warning:</span> <p class="p">Do not look directly into a fiber-optic
+transceiver or into the ends of fiber-optic cables. Fiber-optic transceivers
+and fiber-optic cables connected to transceivers emit laser light
+that can damage your eyes.</p>
+</div>
+</sw-admonition><sw-admonition name="laser-warning"><div class="note"><span class="notetitle">Laser Warning:</span> <p class="p">Do not leave a fiber-optic transceiver
+uncovered except when inserting or removing a cable. The rubber safety
+cap keeps the port clean and prevents accidental exposure to laser
+light.</p>
+</div>
+</sw-admonition><sw-admonition name="caution"><div class="cautiontitle">CAUTION:</div><div class="note caution"><p class="p">Do not bend fiber-optic cables beyond their minimum
+bend radius. An arc smaller than a few inches in diameter can damage
+the cables and cause problems that are difficult to diagnose.</p>
+</div>
+</sw-admonition></div></li>
+<li class="li step stepexpand"><span class="ph cmd">Remove the cable connected to the transceiver (see <a class="xref" href="../task/../../../srx4600/topics/topic-map/srx4600-maintaining-cables-connectors.html#id-replacing-fibre-optic-cable-on-an-srx4600-services-gateway">Disconnect a Fiber-Optic Cable</a>). Cover
+the transceiver and the end of each fiber-optic cable connector with
+a rubber safety cap immediately after disconnecting the fiber-optic
+cables.</span></li>
+<li class="li step stepexpand"><span class="ph cmd">To remove an SFP, SFP+, XFP, or a QSFP+ transceiver:</span><ol type="a" class="ol substeps"><li class="li substep substepexpand"><span class="ph cmd">By using your fingers, pull open the ejector lever on
+the transceiver to unlock the transceiver.</span><div class="itemgroup info"><sw-admonition name="caution"><div class="cautiontitle">CAUTION:</div><div class="note caution"><p class="p">Before removing the transceiver, make sure that you
+open the ejector lever completely until you hear it click. This prevents
+damage to the transceiver.</p>
+</div>
+</sw-admonition></div></li>
+<li class="li substep substepexpand"><span class="ph cmd">Grasp the transceiver ejector lever and gently slide the
+transceiver approximately 0.5 in. (1.3 cm) straight out
+of the port.</span><div class="itemgroup info"><sw-admonition name="caution"><div class="cautiontitle">CAUTION:</div><div class="note caution"><p class="p">To prevent electrostatic discharge (ESD) damage to
+the transceiver, do not touch the connector pins at the end of the
+transceiver.</p>
+</div>
+</sw-admonition><div class="fig fignone" id="removing-a-transceiver__d43e94"><span class="figcap"><span class="fig--title-label">Figure 1: </span>Removing an SFP, SFP+,
+XFP, or a QSFP+ Transceiver</span><span><img loading="lazy" data-width="212px" data-height="138px" class="image" src="../task/../../Other/g022144.gif" alt="Removing an SFP, SFP+, XFP, or a QSFP+ Transceiver" /></span><sw-table><table class="calloutTable"><tbody><tr valign="top"><td class="calloutCell" style="border-right:thin solid #5F5F5F;"><div><div class="calloutNumber"><strong>  1</strong></div><div class="calloutMdash">—</div><div class="calloutTxt"><p class="p">Ejector lever</p>
+</div></div></td><td class="calloutCell"> </td></tr></tbody></table></sw-table></div>
+</div></li>
+</ol>
+<div class="itemgroup info"><p class="p">To remove a CFP transceiver:</p>
+</div><ol type="a" class="ol substeps"><li class="li substep substepexpand"><span class="ph cmd">Loosen the screws on the transceiver by using your fingers.</span></li>
+<li class="li substep substepexpand"><span class="ph cmd">Grasp the screws on the transceiver and gently slide the
+transceiver approximately 0.5 in. (1.3 cm) straight out
+of the port.</span><div class="itemgroup info"><sw-admonition name="caution"><div class="cautiontitle">CAUTION:</div><div class="note caution"><p class="p">To prevent electrostatic discharge (ESD) damage to
+the transceiver, do not touch the connector pins at the end of the
+transceiver.</p>
+</div>
+</sw-admonition></div></li>
+</ol>
+</li>
+<li class="li step stepexpand"><span class="ph cmd">By using your fingers, grasp the body of the transceiver
+and pull it straight out of the port.</span></li>
+<li class="li step stepexpand"><span class="ph cmd">Place the transceiver in the antistatic bag or on the
+antistatic mat placed on a flat, stable surface.</span></li>
+<li class="li step stepexpand"><span class="ph cmd">Place the dust cover over the empty port or install the
+replacement transceiver.</span></li>
+</ol>
+</div>
+</div>
+<div class="topic task nested1" aria-labelledby="ariaid-title3" xml:lang="en-US" lang="en-US" id="installing-a-transceiver">
+
+
+<h2 class="title topictitle2" id="ariaid-title3">Install a Transceiver</h2>
+<div class="body taskbody"><div class="section prereq p" id="d17179e171"><p class="p">Before you install a transceiver in a device, ensure that you have taken the necessary
+                precautions for safe handling of lasers (see <a class="xref" href="https://www.juniper.net/documentation/us/en/hardware/juniper-safety-guide/topics/topic-map/safety_guide_english-EN.html#xd_aa00fe6cf9f1123b-195a0e2d-1821ed9fb3c--7f17__laser_LED_safety_guidelines_warnings_EN" target="_blank">Laser and LED Safety Guidelines and
+                    Warnings</a>).</p>
+<p class="p">Ensure that you have a rubber safety cap available to cover
+the transceiver.</p>
+</div>
+<div class="section context" id="d17179e180"><p class="p">The transceivers for Juniper Networks devices are hot-removable and hot-insertable
+                field-replaceable units (FRUs). You can remove and replace the transceivers without
+                powering off the device or disrupting the device functions.</p>
+<sw-admonition name=""><div class="note"><span class="notetitle">Note:</span> <p class="p">After you insert a transceiver or after you change the
+media-type configuration, wait for 6 seconds for the interface
+to display operational commands.</p>
+</div>
+</sw-admonition><sw-admonition name=""><div class="note"><span class="notetitle">Note:</span> <p class="p">We recommend that you use only optical transceivers and
+optical connectors purchased from Juniper Networks with your Juniper
+Networks device.</p>
+</div>
+</sw-admonition><sw-admonition name="caution"><div class="cautiontitle">CAUTION:</div><div class="note caution">
+                                    
+                                    <p class="p">The Juniper Networks Technical Assistance Center (JTAC)
+                                        provides complete support for Juniper-supplied optical
+                                        modules and cables. However, JTAC does not provide support
+                                        for third-party optical modules and cables that are not
+                                        qualified or supplied by Juniper Networks. If you face a
+                                        problem running a Juniper device that uses third-party
+                                        optical modules or cables, JTAC may help you diagnose
+                                        host-related issues if the observed issue is not, in the
+                                        opinion of JTAC, related to the use of the third-party
+                                        optical modules or cables. Your JTAC engineer will likely
+                                        request that you check the third-party optical module or
+                                        cable and, if required, replace it with an equivalent
+                                        Juniper-qualified component.</p>
+
+                                    <p class="p">Use of third-party optical modules with high-power
+                                        consumption (for example, coherent ZR or ZR+) can
+                                        potentially cause thermal damage to or reduce the lifespan
+                                        of the host equipment. Any damage to the host equipment due
+                                        to the use of third-party optical modules or cables is the
+                                        users’ responsibility. Juniper Networks will accept no
+                                        liability for any damage caused due to such use.</p>
+
+                                </div>
+</sw-admonition><p class="p"><a class="xref" href="#installing-a-transceiver__d34e131">Figure 2</a> shows how to install a QSFP+
+                transceiver. The procedure is the same for all types of transceivers except the
+                QSFP28 and CFP transceivers.</p>
+<p class="p">To install a transceiver:</p>
+<sw-admonition name="caution"><div class="cautiontitle">CAUTION:</div><div class="note caution"><p class="p">To prevent electrostatic discharge (ESD) damage to
+the transceiver, do not touch the connector pins at the end of the
+transceiver.</p>
+</div>
+</sw-admonition></div>
+<ol class="ol steps"><li class="li step stepexpand">
+                <span class="ph cmd">Wrap and fasten one end of the ESD wrist strap around your bare wrist, and
+                    connect the other end of the strap to a site ESD point or to the ESD point on
+                    the device.</span>
+            </li>
+<li class="li step stepexpand"><span class="ph cmd">Remove the transceiver from its bag.</span></li>
+<li class="li step stepexpand"><span class="ph cmd">Check to see whether the transceiver is covered with a
+rubber safety cap. If it is not, cover the transceiver with a rubber
+safety cap.</span><div class="itemgroup info"><sw-admonition name="laser-warning"><div class="note"><span class="notetitle">Laser Warning:</span> <p class="p">Do not leave a fiber-optic transceiver uncovered except when inserting or removing a cable. The
+                            rubber safety cap keeps the port clean and protects your eyes from
+                            accidental exposure to laser light.</p>
+</div>
+</sw-admonition></div></li>
+<li class="li step stepexpand"><span class="ph cmd">If the port in which you want to install the transceiver
+is covered with a dust cover, remove the dust cover and save it in
+case you need to cover the port later. If you are hot-swapping a transceiver,
+wait for at least 10 seconds after removing the transceiver from
+the port before installing a new transceiver.</span></li>
+<li class="li step stepexpand"><span class="ph cmd">Using both hands, carefully place the transceiver in the
+empty port. The connectors must face the chassis.</span><div class="itemgroup info"><sw-admonition name="caution"><div class="cautiontitle">CAUTION:</div><div class="note caution"><p class="p">Before you slide the transceiver into the port, ensure
+that the transceiver is aligned correctly. Misalignment might cause
+the pins to bend, making the transceiver unusable.</p>
+</div>
+</sw-admonition></div></li>
+<li class="li step stepexpand">
+                <span class="ph cmd">Slide the transceiver in gently until it is fully seated. If you are installing
+                    a CFP transceiver, use your fingers to tighten the captive screws on the
+                    transceiver.</span>
+            </li>
+<li class="li step stepexpand"><span class="ph cmd">Remove the rubber safety cap from the transceiver and
+the end of the cable, and insert the cable into the transceiver.</span><div class="itemgroup info"><sw-admonition name="laser-warning"><div class="note"><span class="notetitle">Laser Warning:</span> <p class="p">Do not look directly into a fiber-optic
+transceiver or into the ends of fiber-optic cables. Fiber-optic transceivers
+and fiber-optic cable connected to a transceiver emit laser light
+that can damage your eyes.</p>
+</div>
+</sw-admonition><sw-admonition name="caution"><div class="cautiontitle">CAUTION:</div><div class="note caution"><p class="p">Do not leave a fiber-optic transceiver uncovered except when inserting or removing cable. The
+                            safety cap keeps the port clean and protects your eyes from accidental
+                            exposure to laser light.</p>
+</div>
+</sw-admonition></div></li>
+<li class="li step stepexpand">
+                <span class="ph cmd">If there is a cable management system, arrange the cable in the cable
+                    management system to prevent the cable from dislodging or developing stress
+                    points. Secure the cable so that it does not support its own weight as it hangs
+                    toward the floor. Place excess cable out of the way in a neatly coiled loop in
+                    the cable management system. Placing fasteners on the loop helps to maintain its
+                    shape.</span>
+                <div class="itemgroup info">
+                    <sw-admonition name="caution"><div class="cautiontitle">CAUTION:</div><div class="note caution">
+                        <p class="p">Do not let fiber-optic cable hang free from the connector. Do not allow
+                            fastened loops of cable to dangle, which stresses the cable at the
+                            fastening point.</p>
+
+                    </div>
+</sw-admonition>
+                    <sw-admonition name="caution"><div class="cautiontitle">CAUTION:</div><div class="note caution">
+                        <p class="p">Avoid bending the fiber-optic cable beyond its minimum bend radius. An
+                            arc smaller than a few inches in diameter can damage the cable and cause
+                            problems that are difficult to diagnose.</p>
+
+                    </div>
+</sw-admonition>
+                    <sw-admonition name=""><div class="note" id="installing-a-transceiver__d34e111"><span class="notetitle">Note:</span> 
+                        <p class="p">When you install SFP-DD transceivers, push it hard until you hear a click
+                            sound. Use a long nose plier to pull the SFP-DD transceiver connected on
+                            the top and bottom rows of the chassis where the pull tabs face each
+                            other.</p>
+
+                    </div>
+</sw-admonition>
+                    <sw-admonition name=""><div class="note" id="installing-a-transceiver__d34e117"><span class="notetitle">Note:</span> 
+                        <p class="p">Make sure to use a dust cap to cover ports that are unused.</p>
+
+                    </div>
+</sw-admonition>
+                    <sw-admonition name=""><div class="note" id="installing-a-transceiver__d34e123"><span class="notetitle">Note:</span> 
+                        <p class="p">While using Finisar AOC SFP+ optical module with the QFX5130-48C switch,
+                            you may need to pull the module upwards to pull out the module smoothly
+                            from the cage.</p>
+
+                    </div>
+</sw-admonition>
+                </div>
+            </li>
+</ol>
+<div class="section result" id="d17179e288"><div class="fig fignone" id="installing-a-transceiver__d34e131"><span class="figcap"><span class="fig--title-label">Figure 2: </span>Install a Transceiver</span>
+                
+                <span><img loading="lazy" data-width="3000px" data-height="1100px" class="image" id="installing-a-transceiver__d34e136" src="../../ex2300/topics/task/../../../ptx10002-36qdd/images/g022143.png" alt="Install a Transceiver" /></span>
+                <sw-table><table class="calloutTable"><tbody><tr valign="top"><td class="calloutCell" style="border-right:thin solid #5F5F5F;"><div><div class="calloutNumber"><strong>  1</strong></div><div class="calloutMdash">—</div><div class="calloutTxt"><p class="p">Ejector lever</p>
+</div></div></td><td class="calloutCell"><div><div class="calloutNumber"><strong>  3</strong></div><div class="calloutMdash">—</div><div class="calloutTxt"><p class="p">Port</p>
+</div></div></td></tr><tr valign="top"><td class="calloutCell" style="border-right:thin solid #5F5F5F;"><div><div class="calloutNumber"><strong>  2</strong></div><div class="calloutMdash">—</div><div class="calloutTxt"><p class="p">Transceiver</p>
+</div></div></td><td class="calloutCell"> </td></tr></tbody></table></sw-table>
+            </div>
+</div>
+</div>
+</div>
+<div class="topic task nested1" aria-labelledby="ariaid-title4" xml:lang="en-US" lang="en-US" id="cable-fiber-optic-disconnecting">
+
+
+<h2 class="title topictitle2" id="ariaid-title4">Disconnect a Fiber-Optic Cable</h2>
+<div class="body taskbody"><div class="section prereq p" id="d17179e330"><p class="p">Before you disconnect a fiber-optic cable from an optical transceiver, ensure that you have taken
+                the necessary precautions for safe handling of lasers. See <a class="xref" href="https://www.juniper.net/documentation/us/en/hardware/juniper-safety-guide/topics/topic-map/safety_guide_english-EN.html#xd_aa00fe6cf9f1123b-195a0e2d-1821ed9fb3c--7f17__laser_LED_safety_guidelines_warnings_EN" target="_blank">Laser and LED Safety Guidelines and
+                    Warnings</a>.</p>
+<p class="p">Ensure that you have the following parts and tools available:</p>
+<ul class="ul"><li class="li"><p class="p">A rubber safety cap to cover the transceiver</p>
+</li>
+<li class="li"><p class="p">A rubber safety cap to cover the fiber-optic cable connector</p>
+</li>
+</ul>
+</div>
+<div class="section context" id="d17179e346"><p class="p">Juniper Networks devices have optical transceivers to which
+you can connect fiber-optic cables.</p>
+<p class="p">To disconnect a fiber-optic cable from an optical transceiver
+installed in the device:</p>
+</div>
+<ol class="ol steps"><li class="li step stepexpand"><span class="ph cmd">Disable the port in which the transceiver is installed by issuing the following
+                        command:</span><div class="itemgroup info"><sw-code><template v-pre=""><pre>[edit interfaces]
+user@device# <kbd class="ph userinput">set</kbd> <var class="keyword varname">interface-name</var> <kbd class="ph userinput">disable</kbd></pre></template></sw-code><sw-admonition name="laser-warning"><div class="note"><span class="notetitle">Laser Warning:</span> <p class="p">Do not look directly into a fiber-optic
+transceiver or into the ends of fiber-optic cables. Fiber-optic transceivers
+and fiber-optic cables connected to transceivers emit laser light
+that can damage your eyes.</p>
+</div>
+</sw-admonition></div></li>
+<li class="li step stepexpand"><span class="ph cmd">Carefully unplug the fiber-optic cable connector from
+the transceiver.</span></li>
+<li class="li step stepexpand"><span class="ph cmd">Cover the transceiver with a rubber safety cap.</span><div class="itemgroup info"><sw-admonition name="laser-warning"><div class="note"><span class="notetitle">Laser Warning:</span> <p class="p">Do not leave a fiber-optic transceiver uncovered except when inserting or removing a cable. The
+                            rubber safety cap keeps the port clean and protects your eyes from
+                            accidental exposure to laser light.</p>
+</div>
+</sw-admonition></div></li>
+<li class="li step stepexpand"><span class="ph cmd">Cover the fiber-optic cable connector with the rubber
+safety cap.</span></li>
+</ol>
+</div>
+</div>
+<div class="topic task nested1" aria-labelledby="ariaid-title5" xml:lang="en-US" lang="en-US" id="cable-fiber-optic-connecting">
+
+
+<h2 class="title topictitle2" id="ariaid-title5">Connect a Fiber-Optic Cable</h2>
+<div class="body taskbody"><div class="section prereq p" id="d17179e404"><p class="p">Before you connect a fiber-optic cable to an optical transceiver installed in a device, take the
+                necessary precautions for safe handling of lasers (see <a class="xref" href="https://www.juniper.net/documentation/us/en/hardware/juniper-safety-guide/topics/topic-map/safety_guide_english-EN.html#xd_aa00fe6cf9f1123b-195a0e2d-1821ed9fb3c--7f17__laser_LED_safety_guidelines_warnings_EN" target="_blank">Laser and LED Safety Guidelines and
+                    Warnings</a>).</p>
+</div>
+<div class="section context" id="d17179e411"><p class="p">To connect a fiber-optic cable to an optical transceiver
+installed in a device:</p>
+<sw-admonition name="laser-warning"><div class="note"><span class="notetitle">Laser Warning:</span> <p class="p">Do not look directly into a fiber-optic
+transceiver or into the ends of fiber-optic cables. Fiber-optic transceivers
+and fiber-optic cables connected to transceivers emit laser light
+that can damage your eyes.</p>
+</div>
+</sw-admonition></div>
+<ol class="ol steps"><li class="li step stepexpand"><span class="ph cmd">If the fiber-optic cable connector is covered with a rubber
+safety cap, remove the cap. Save the cap.</span></li>
+<li class="li step stepexpand"><span class="ph cmd">Remove the rubber safety cap from the optical transceiver. Save the cap.</span></li>
+<li class="li step stepexpand">
+                <span class="ph cmd">Insert the cable connector into the optical
+                    transceiver.</span>
+                <div class="itemgroup info">
+                    <div class="fig fignone" id="cable-fiber-optic-connecting__d45e49">
+                        
+                        <span><img loading="lazy" data-width="251.077px" data-height="108.839px" class="image" src="../../srx4600/topics/task/../../images/g000704.svg" alt="" /></span>
+                    </div>
+
+                </div>
+            </li>
+<li class="li step stepexpand"><span class="ph cmd">Secure the cables so that they do not support their own weight. Place excess cable out of the
+                    way in a neatly coiled loop. Placing fasteners on a loop helps cables maintain
+                    their shape.</span><div class="itemgroup info"><sw-admonition name="caution"><div class="cautiontitle">CAUTION:</div><div class="note caution"><p class="p">Do not bend fiber-optic cables beyond their minimum
+bend radius. An arc smaller than a few inches in diameter can damage
+the cables and cause problems that are difficult to diagnose.</p>
+<p class="p">Do not let fiber-optic cables hang free from the connector.
+Do not allow fastened loops of cables to dangle, which stresses the
+cables at the fastening point.</p>
+</div>
+</sw-admonition></div></li>
+</ol>
+</div>
+</div>
+<div class="topic task nested1" aria-labelledby="ariaid-title6" xml:lang="en-US" lang="en-US" id="cables-fiber-optic-maintaining">
+
+
+<h2 class="title topictitle2" id="ariaid-title6">How to Handle Fiber-Optic Cables</h2>
+<div class="body taskbody"><div class="section context" id="d17179e466"><p class="p">Fiber-optic cables connect to optical transceivers that are installed in Juniper Networks
+                    devices.</p>
+<p class="p">Follow these guidelines when handling fiber-optic cables:</p>
+<ul class="ul"><li class="li"><p class="p">When you unplug a fiber-optic cable from a transceiver,
+place rubber safety caps over the transceiver and on the end of the
+cable.</p>
+</li>
+<li class="li"><p class="p">Anchor fiber-optic cables to prevent stress on the connectors. When attaching a fiber-optic cable
+                                                  to a transceiver, secure the fiber-optic cable so
+                                                  that it does not support its own weight as it
+                                                  hangs to the floor. Never let a fiber-optic cable
+                                                  hang free from the connector.</p>
+</li>
+<li class="li"><p class="p">Avoid bending the fiber-optic cables beyond their minimum bend radius. Bending fiber-optic cables
+                                                  into arcs smaller than a few inches in diameter
+                                                  can damage the cables and cause problems that are
+                                                  difficult to diagnose.</p>
+</li>
+<li class="li"><p class="p">Frequent plugging and unplugging of fiber-optic cables in and out of optical instruments can
+                                                  damage the instruments, which are expensive to
+                                                  repair. To prevent damage from overuse, attach a
+                                                  short fiber extension to the optical equipment.
+                                                  The short fiber extension absorbs wear and tear
+                                                  due to frequent plugging and unplugging. It is
+                                                  easier and more cost-efficient to replace the
+                                                  short fiber extension than to replace the
+                                                  instruments.</p>
+</li>
+<li class="li"><p class="p">Keep fiber-optic cable connections clean. Microdeposits
+of oil and dust in the canal of the transceiver or cable connector
+can cause loss of light, reduction in signal power, and possibly intermittent
+problems with the optical connection.</p>
+<ul class="ul"><li class="li"><p class="p">To clean the transceiver canal, use an appropriate fiber-cleaning
+device such as RIFOCS Fiber Optic Adaptor Cleaning Wands (part number
+946). Follow the instructions in the cleaning kit you use.</p>
+</li>
+<li class="li"><p class="p">After cleaning the transceiver, make sure that the connector tip of the fiber-optic cable is
+                                                  clean. Use only an approved alcohol-free
+                                                  fiber-optic cable cleaning kit such as the Opptex
+                                                  Cletop-S<sup class="ph sup">®</sup> Fiber Cleaner. Follow the
+                                                  instructions in the cleaning kit you use.</p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="l-aside-box related-links"><h3 class="related-links-title">Related Documentation</h3><div class="related-links-body"><ul><li><div><a class="link" href="../../../jrr200/topics/concept/laser-led-warnings.html">Laser and LED Safety Guidelines
+and Warnings</a></div>
+</li></ul></div></div></div><sw-prev-next> </sw-prev-next></div><sw-comments> </sw-comments></div></div><sw-pop-over></sw-pop-over><sw-footer></sw-footer></div></sw-app></div><script type="module" crossorigin="" src="/documentation/webstatic/js/dita-BtikFpmO.js"></script><!-- Analytics removed --></body>
+</html>

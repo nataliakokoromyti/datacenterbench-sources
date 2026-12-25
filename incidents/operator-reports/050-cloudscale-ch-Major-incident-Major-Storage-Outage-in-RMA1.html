@@ -1,0 +1,417 @@
+
+
+
+ <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="[Post-mortem] **Post Mortem**  
+After replacing a defective network interface card (NIC) in one of our storage servers on Thursday, 2023-11-09, a chain reaction led to an outage of the entire storage cluster in our RMA1 zone between 13:35 and 13:51 CET.
+
+
+**Technical Background Information**  
+The storage clusters at cloudscale.ch are powered by Ceph. On the one hand, Ceph enables distributed storage, meaning that data is split into small chunks and distributed across multiple physical disks and storage servers, allowing for higher total data throughput. On the other hand, Ceph provides storage replication: in our case, for each chunk of data 3 copies are kept in 3 different racks, making sure that individual failing hardware components do not affect the availability of the data itself. In addition to a set of monitoring daemons, the cluster consists of several storage servers that are running a number of object storage daemons (OSDs). Each OSD is a process managing a local disk/partition and contributing its storage space to the overall cluster.
+
+
+**Timeline**  
+On Wednesday, 2023-11-08, one of our storage nodes in the RMA1 zone [experienced hardware issues](https://www.cloudscale-status.net/incidents/158029). It turned out that one of the two NICs in the server had failed and torn down the NVMe host bus adapter (HBA) in the same host along with it. While the loss of network redundancy did not have a direct impact for our customers, the disruption of the HBA led to decreased performance and, in some cases and for a very short time, hanging I/O requests when accessing our object storage. We isolated the server from the cluster and planned to go on-site the next day in order to replace the defective NIC with a spare part.
+
+On Thursday morning, 2023-11-09, we replaced the defective NIC, which also restored proper operation of the HBA. We then added the storage server back to the cluster, so it could catch up on the delta to the current storage data. In this phase, no adverse impact was noticed, but network redundancy had yet to be restored.
+
+In the early afternoon, 3-fold replication was fully restored and the storage cluster was no longer degraded. In order to restore network redundancy, we deployed a necessary update of the network configuration, which took into account the change of MAC addresses due to the replacement of the NIC. We then rebooted the storage server for the new network configuration to take effect.
+
+At 13:35 CET, once the server had rebooted and applied the updated network configuration, a mismatch between the configuration on the server and the switches caused some connections to stay down, while other connections came up with an incorrect configuration, leaving the server partly unreachable.
+
+As a subsequent fault, large amounts of unreachability notifications within the storage cluster led to a safety shutdown of actually healthy OSDs. Once the number of available OSDs for a particular chunk of data is 1, that data becomes read-only as a protective measure; with no available OSDs, the data becomes unavailable as well. As more and more OSDs within the storage cluster shut down, the outage grew to larger and larger parts of the overall storage cluster.
+
+We quickly suspected the rebooted storage server to be causing this chain reaction. At 13:39 CET, we decided to shut down this server again, followed by a manual command to start all the OSDs on the healthy servers at 13:48 CET. By 13:51 CET, the storage cluster was fully available again.
+
+Based on further analysis, we were able to re-establish full network connectivity on the repaired storage server, and add it back to the cluster without further impact.
+
+
+**Next Steps**  
+We sincerely apologize for the inconvenience this outage has caused you and your customers.
+
+While the direct cause and effect of this outage became clear very quickly, we are continuing our analysis to better understand all factors involved. We will research in detail what led to the mismatch between network configurations and also look into the Ceph mechanisms which kicked in and how they react to partly failing network connections.
+
+Based on our findings, we will take appropriate measures, e.g. to avoid potential mistakes, detect problems earlier, or find configurations making the involved parts more resilient.">
+
+
+
+
+
+      <link rel="canonical" href="https://www.cloudscale-status.net/incidents/158080">
+
+    <link rel="shortcut icon" href="https://statushq-eu-container.s3.eu-west-par.io.cloud.ovh.net/uploads/status_pages/favicon/original/4101-cloudscale_circle_rgb_color_with_padding.png">
+
+    <title>
+Major incident: Major Storage Outage in RMA1 | cloudscale.ch AG Status
+    </title>
+    <link rel="stylesheet" href="https://statuspal.eu/css/status_page-1583e45756ce5c853e3c7e40df17ef37.css?vsn=d">
+<style>
+    /* basic styles */
+  a {
+    color: #21AB94;
+  }
+  .service-status .service-status--toggle-children {
+    color: #21AB94;
+    border-color: #21AB94;
+  }
+  header {
+    background: linear-gradient(to right, #F5F5F5, #F5F5F5);
+  }
+  .theme-big-logo header {
+    background: none;
+  }
+  /* {{bg_image_preview}} */
+
+  .theme-big-logo .header-container {
+    background: linear-gradient(to right, #F5F5F5, #F5F5F5);
+  }
+  header a {
+    color: #3B3B3B;
+  }
+  h1.incident-title, .incidents-table a {
+    display: inline;
+    color: #3B3B3B;
+  }
+
+  /* system status colors */
+
+  .system-status.type-none { background: #21AB94; }
+  .system-status.type-scheduled { background: #0057B0; }
+  .system-status.type-minor { background: #FCA37C; }
+  .system-status.type-major { background: #BA445F; }
+
+  /* service status colors */
+
+  .status-type-major > .service-status--info .service-status--status,
+  .status-type-major > .service-status--info .service-status--icon {
+    color: #BA445F;
+  }
+  .status-type-minor > .service-status--info .service-status--status,
+  .status-type-minor > .service-status--info .service-status--icon {
+    color: #FCA37C;
+  }
+  .status-type-scheduled > .service-status--info .service-status--status,
+  .status-type-scheduled > .service-status--info .service-status--icon {
+    color: #0057B0;
+  }
+  .status-type-none > .service-status--info .service-status--status,
+  .status-type-none > .service-status--info .service-status--icon {
+    color: #21AB94;
+  }
+
+  /* left border colors */
+
+  .service-status.status-type-major { border-left-color: #BA445F; }
+  .service-status.status-type-minor { border-left-color: #FCA37C; }
+  .service-status.status-type-scheduled { border-left-color: #0057B0; }
+  .service-status.status-type-none { border-left-color: #21AB94; }
+
+  /* status page's incident per status colors */
+
+  .status-type-major .status-column { background: #BA445F; }
+  .status-type-minor .status-column { background: #FCA37C; }
+  .status-type-scheduled .status-column { background: #0057B0; }
+  .status-type-none .status-column { background: #21AB94; }
+
+  /* incident time elapsed colors */
+
+  .incident--type-name-tag.status-type-major {
+    border-color: #BA445F;
+    color: #BA445F
+  }
+  .incident--type-name-tag.status-type-minor {
+    border-color: #FCA37C;
+    color: #FCA37C
+  }
+  .incident--type-name-tag.status-type-scheduled {
+    border-color: #0057B0;
+    color: #0057B0
+  }
+  .incident--type-name-tag.status-type-none {
+    border-color: #21AB94;
+    color: #21AB94
+  }
+  .tabs a.active {
+    background: #21AB94;
+    color:  white;
+  }
+</style>
+<style>
+    main a:hover {
+        color: #1a8976;
+    }
+    .services-status > .service-status > .service-status--info > .service-status--name {
+        font-size: 1.2em;
+        line-height: 1.5em;
+    }
+    .services-status > .service-status.active > .service-status--info > .service-status--status {
+        display: none;
+    }
+    .service-status .service-status--info {
+        line-height: 1.4em;
+    }
+    .service-child > .service-status--info > .service-status--name {
+        font-weight: 400;
+    }
+    .service-child > .service-status--description {
+        font-size: 0.8em;
+        font-weight: 500;
+        color: #888
+    }
+    .incidents-table a {
+        color: #21ab94;
+    }
+    .modal button {
+        background: #21ab94;
+    }
+    .modal button:hover {
+        background: #1a8976;
+    }
+    /* Mattermost can also be used for Rocket.Chat */
+    a[data-target="mattermost-tab"]::after {
+        content: " / Rocket.Chat";
+    }
+    footer {
+        background-color: #333;
+    }
+    footer a, footer a.powered-by {
+        color: #aaa
+    }
+</style>
+
+    <script>
+      window.dateFormatEnforceEverywhere = false;
+    </script>
+  </head>
+
+  <body class="status-page status-page__incident theme-default">
+<!-- container -->
+<div class="container-fluid">
+<div class="header-container header">
+  <!-- .header for backwards compatibility only -->
+
+    <header class="nav">
+      <div class="container">
+        <div class="brand-name-container">
+<a class="brand-name" href="https://www.cloudscale-status.net">
+
+<img src="https://statushq-eu-container.s3.eu-west-par.io.cloud.ovh.net/uploads/status_pages/logo/original/4101-cloudscale_circle_rgb_color.png">
+
+            <!-- {{logo_preview}} -->
+Status
+</a>
+        </div>
+
+          <div class="menu-items">
+
+  <a href="#subscribe" class="subscribe">
+Subscribe
+    <span class="hidden-sm">to updates</span>
+  </a>
+
+          </div>
+
+      </div>
+    </header>
+
+
+
+</div>
+
+<div class="container">
+
+
+
+</div>
+  <main role="main ">
+    <div class="container">
+<div class="container incident--full-page">
+  <h1 class="incident-title">
+Major Storage Outage in RMA1
+
+  </h1>
+
+  <div class="incident--header">
+    <div class="incident--services">
+      <span class="incident--type-name-tag status-type-major">
+Major incident
+      </span>
+
+        <span class="incident--service">Region RMA (Rümlang, ZH, Switzerland)</span>
+
+        <span class="incident--service">Linux Cloud Servers (RMA1)</span>
+
+        <span class="incident--service">Object Storage Service (RMA)</span>
+
+    </div>
+
+    <span class="incident--time-elapsed float-right">
+      <span data-js-date="2023-11-09T12:47:13" data-js-date-format="YYYY-MM-DD" data-js-time-format="24-hour">
+2023-11-09 13:47 CET
+      </span>
+      · 1 hour, 11 minutes
+    </span>
+  </div>
+
+  <hr>
+
+  <div class="d-lg-flex align-items-center justify-content-between mb-1">
+    <h3 class="text-muted m-0">Updates</h3>
+    <div class="timezone-notice"></div>
+  </div>
+
+  <div class="activities">
+
+      <div class="activity">
+<a class="activity--type" href="#activity-id-334510" id="activity-id-334510">
+          <span>Post-mortem</span>
+<svg width="1.2em" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
+</svg>
+
+</a>
+        <div class="activity--description markdown">
+<p>
+<strong>Post Mortem</strong>  <br />
+After replacing a defective network interface card (NIC) in one of our storage servers on Thursday, 2023-11-09, a chain reaction led to an outage of the entire storage cluster in our RMA1 zone between 13:35 and 13:51 CET.</p>
+<p>
+<strong>Technical Background Information</strong>  <br />
+The storage clusters at cloudscale.ch are powered by Ceph. On the one hand, Ceph enables distributed storage, meaning that data is split into small chunks and distributed across multiple physical disks and storage servers, allowing for higher total data throughput. On the other hand, Ceph provides storage replication: in our case, for each chunk of data 3 copies are kept in 3 different racks, making sure that individual failing hardware components do not affect the availability of the data itself. In addition to a set of monitoring daemons, the cluster consists of several storage servers that are running a number of object storage daemons (OSDs). Each OSD is a process managing a local disk/partition and contributing its storage space to the overall cluster.</p>
+<p>
+<strong>Timeline</strong>  <br />
+On Wednesday, 2023-11-08, one of our storage nodes in the RMA1 zone <a target="_blank" href="https://www.cloudscale-status.net/incidents/158029">experienced hardware issues</a>. It turned out that one of the two NICs in the server had failed and torn down the NVMe host bus adapter (HBA) in the same host along with it. While the loss of network redundancy did not have a direct impact for our customers, the disruption of the HBA led to decreased performance and, in some cases and for a very short time, hanging I/O requests when accessing our object storage. We isolated the server from the cluster and planned to go on-site the next day in order to replace the defective NIC with a spare part.</p>
+<p>
+On Thursday morning, 2023-11-09, we replaced the defective NIC, which also restored proper operation of the HBA. We then added the storage server back to the cluster, so it could catch up on the delta to the current storage data. In this phase, no adverse impact was noticed, but network redundancy had yet to be restored.</p>
+<p>
+In the early afternoon, 3-fold replication was fully restored and the storage cluster was no longer degraded. In order to restore network redundancy, we deployed a necessary update of the network configuration, which took into account the change of MAC addresses due to the replacement of the NIC. We then rebooted the storage server for the new network configuration to take effect.</p>
+<p>
+At 13:35 CET, once the server had rebooted and applied the updated network configuration, a mismatch between the configuration on the server and the switches caused some connections to stay down, while other connections came up with an incorrect configuration, leaving the server partly unreachable.</p>
+<p>
+As a subsequent fault, large amounts of unreachability notifications within the storage cluster led to a safety shutdown of actually healthy OSDs. Once the number of available OSDs for a particular chunk of data is 1, that data becomes read-only as a protective measure; with no available OSDs, the data becomes unavailable as well. As more and more OSDs within the storage cluster shut down, the outage grew to larger and larger parts of the overall storage cluster.</p>
+<p>
+We quickly suspected the rebooted storage server to be causing this chain reaction. At 13:39 CET, we decided to shut down this server again, followed by a manual command to start all the OSDs on the healthy servers at 13:48 CET. By 13:51 CET, the storage cluster was fully available again.</p>
+<p>
+Based on further analysis, we were able to re-establish full network connectivity on the repaired storage server, and add it back to the cluster without further impact.</p>
+<p>
+<strong>Next Steps</strong>  <br />
+We sincerely apologize for the inconvenience this outage has caused you and your customers.</p>
+<p>
+While the direct cause and effect of this outage became clear very quickly, we are continuing our analysis to better understand all factors involved. We will research in detail what led to the mismatch between network configurations and also look into the Ceph mechanisms which kicked in and how they react to partly failing network connections.</p>
+<p>
+Based on our findings, we will take appropriate measures, e.g. to avoid potential mistakes, detect problems earlier, or find configurations making the involved parts more resilient.</p>
+
+        </div>
+        <span class="activity--date" data-js-date="2023-11-10T20:55:04" data-js-time-format="24-hour">
+November 10, 2023 · 21:55 CET
+        </span>
+      </div>
+
+      <div class="activity">
+<a class="activity--type" href="#activity-id-334444" id="activity-id-334444">
+          <span>Resolved</span>
+<svg width="1.2em" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
+</svg>
+
+</a>
+        <div class="activity--description markdown">
+<p>
+We found the root-cause and are taking steps to fully resolve the issue. The cluster has been fully operational for over an hour, and we expect it to remain so.</p>
+
+        </div>
+        <span class="activity--date" data-js-date="2023-11-09T13:52:51" data-js-time-format="24-hour">
+November  9, 2023 · 14:52 CET
+        </span>
+      </div>
+
+      <div class="activity">
+<a class="activity--type" href="#activity-id-334441" id="activity-id-334441">
+          <span>Monitoring</span>
+<svg width="1.2em" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
+</svg>
+
+</a>
+        <div class="activity--description markdown">
+<p>
+The storage cluster is back online, but we are still monitoring the situation and investigating the root cause. Until we have a better understanding of what happened we consider this an ongoing incident.</p>
+
+        </div>
+        <span class="activity--date" data-js-date="2023-11-09T12:59:24" data-js-time-format="24-hour">
+November  9, 2023 · 13:59 CET
+        </span>
+      </div>
+
+      <div class="activity">
+<a class="activity--type" href="#activity-id-334438" id="activity-id-334438">
+          <span>Issue</span>
+<svg width="1.2em" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
+</svg>
+
+</a>
+        <div class="activity--description markdown">
+<p>
+We are currently experiencing a major incident in RMA1 with our storage cluster.</p>
+
+        </div>
+        <span class="activity--date" data-js-date="2023-11-09T12:47:13" data-js-time-format="24-hour">
+November  9, 2023 · 13:47 CET
+        </span>
+      </div>
+
+  </div>
+
+  <br>
+<a class="back-button" href="https://www.cloudscale-status.net">← Back</a>
+</div>
+
+<script>
+  window.incidentId = 158080
+  window.locale = 'en';
+  window.localization = {
+    ...(window.localization ? window.localization : {}),
+    timezone_notice: "Times are shown in <strong>{{timezone}}</strong> timezone",
+  };
+</script>
+    </div>
+  </main>
+</div>
+<!-- /container -->
+
+
+
+  <footer class="footer">
+    <div class="container">
+
+<a href="//www.cloudscale.ch">cloudscale.ch AG</a>
+
+
+<a href="//twitter.com/cloudscale_ch" target="_blank">Twitter</a>
+
+
+<a href="mailto:support@cloudscale.ch">Support</a>
+
+
+
+    </div>
+  </footer>
+
+<div class="modal subscribe-modal" id="subscribe-modal"></div>
+<div class="modal-backdrop"></div>
+
+<script>
+  window.statusPageRoot = 'https://www.cloudscale-status.net';
+</script>
+<script src="https://statuspal.eu/js/status_page-6761977466fb261bd510efbd8ddd319f.js?vsn=d">
+</script>
+<script async defer src="https://hcaptcha.com/1/api.js"></script>
+
+
+  </body>
+</html>
